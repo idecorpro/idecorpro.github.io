@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="iDecor PRO"><meta name="theme-color" content="#0B0B0F"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><script src="ios.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>iDecor PRO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#F8FAFC;font-family:system-ui,sans-serif;height:100vh;width:100vw;overflow:hidden}
+#arCanvas,#lOv{position:fixed;left:0;width:100vw;display:block}
+#arCanvas{background:#000}#lOv{pointer-events:none;z-index:5}
+#top{position:fixed;top:0;left:0;right:0;z-index:40;background:linear-gradient(#050507,#0B0B0F);border-bottom:2px solid #D4AF37;padding:6px 8px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#logoImg{height:34px;max-width:62vw;object-fit:contain}
+.ib{width:38px;height:38px;border-radius:50%;border:2px solid #D4AF37;background:#111;color:#FFD700;font-size:18px;font-weight:900;flex-shrink:0}
+.rw{display:flex;gap:5px;margin-bottom:5px;align-items:center}
+.g{display:flex;gap:5px;flex:1}.g .btn{flex:1}
+.btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;padding:7px 4px;border-radius:10px;font-size:11px;font-weight:800;white-space:nowrap;font-family:inherit}
+.btn.act{background:linear-gradient(#FFD700,#E0A800);color:#111;border-color:#FFD700}
+.lt{flex:1;height:42px;border-radius:10px;border:2px solid transparent;color:#fff;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+.lt b{font-size:13px}.lt.act{border-color:#3B9CFF;box-shadow:0 0 8px #3B9CFF}
+#bs{position:fixed;left:8px;width:46px;height:190px;z-index:30;background:rgba(15,23,42,.85);border:1px solid #D4AF37;border-radius:14px;color:#FFD700;font-size:11px;font-weight:800;text-align:center;padding-top:5px}
+#bs input{position:absolute;width:140px;height:28px;left:-47px;top:80px;transform:rotate(-90deg);accent-color:#FFD700}
+#bsV{position:absolute;bottom:4px;left:0;right:0}
+#ba{position:fixed;right:8px;z-index:30;width:56px;height:56px;border-radius:50%;background:rgba(15,23,42,.9);border:2px solid #D4AF37;color:#fff;font-size:9px;font-weight:800;line-height:1.2}
+#ba.act{background:#FFD700;color:#111}
+#hint{position:fixed;left:50%;transform:translateX(-50%);background:rgba(9,13,22,.9);border:1px solid #D4AF37;font-size:11px;padding:4px 12px;border-radius:14px;z-index:25;pointer-events:none;white-space:nowrap}
+.ret{position:fixed;top:44%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;border:3px solid #00F5D4;z-index:25;pointer-events:none;display:none;align-items:center;justify-content:center}
+.ret::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff}
+.btm{position:fixed;bottom:8px;left:8px;right:8px;z-index:40;background:rgba(10,12,18,.94);border:2px solid #D4AF37;border-radius:18px;padding:8px 10px;max-height:42vh;overflow-y:auto}
+.pnl{display:none}.pnl.act{display:block}
+.row{display:flex;gap:6px;overflow-x:auto;padding:3px 2px;scrollbar-width:none}
+#colName{font-size:11px;color:#FFD700;font-weight:800;padding:2px 4px 4px}
+.sw{min-width:46px;height:46px;border-radius:11px;border:2px solid rgba(255,255,255,.3);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;font-size:8px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000;flex-shrink:0}
+.sw.act{transform:scale(1.1);border-color:#FFD700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inp label{display:block;font-size:11px;color:#94A3B8;margin-bottom:2px}
+.inp input{width:100%;padding:7px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:14px}
+.res{margin-top:8px;padding:8px;border-radius:10px;background:rgba(212,175,55,.15);border:1px solid #D4AF37;font-size:13px;font-weight:700;text-align:center}
+#sheet{position:fixed;inset:0;z-index:100;background:#0B0B0F;display:none;overflow-y:auto}
+.sh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#0B0B0F;border-bottom:2px solid #D4AF37;font-size:16px;font-weight:800;color:#FFD700;z-index:2}
+.sb{padding:12px}.sb h4{color:#FFD700;margin:14px 0 8px;font-size:14px}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gr3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sw.big{min-width:0;height:64px;font-size:8px;text-align:center}
+.gi{position:relative}.gi img{width:100%;border-radius:8px;border:1px solid #D4AF37;display:block}
+.gi button{position:absolute;top:4px;right:4px;background:#000b;border:none;border-radius:8px;padding:4px 7px;font-size:14px}
+.mut{color:#94A3B8;font-size:12px;margin-top:14px}.wide{width:100%;padding:10px}
+#toast{position:fixed;bottom:250px;left:50%;transform:translateX(-50%);background:#000d;border:1px solid #D4AF37;padding:8px 16px;border-radius:14px;z-index:120;display:none;font-size:13px;max-width:90vw;text-align:center}
+</style><style>#boot{position:fixed;top:0;left:0;right:0;bottom:0;z-index:300;background:#09090c;display:flex;align-items:center;justify-content:center}#boot i{width:34px;height:34px;border:3px solid rgba(212,175,55,.25);border-top-color:#D4AF37;border-radius:50%;animation:bs .8s linear infinite}@keyframes bs{to{transform:rotate(360deg)}}</style></head><body><div id="itP" style="position:fixed;inset:0;z-index:2147483646;background:radial-gradient(circle at 50% 44%,#1D212A 0%,#11141A 46%,#08090C 100%);animation:itPx .3s 6s forwards"></div><style>@keyframes itPx{to{opacity:0;visibility:hidden}}</style><div id="boot"><i></i></div><script>setTimeout(function(){var b=document.getElementById("boot");if(b)b.remove()},4500)</script>
+<canvas id="arCanvas"></canvas>
+<video id="v" autoplay playsinline muted style="display:none"></video>
+<div id="lOv"></div>
+<div id="top">
+ <div class="hd"><button class="ib" onclick="openSheet('cat')">☰</button><img id="logoImg" alt="iDecor PRO"><button class="ib" onclick="openSheet('set')">⚙</button></div>
+ <div class="rw"><div class="g">
+  <button class="btn act" id="b_ar" data-i="🖌" data-k="paint" onclick="setMode('ar')"></button>
+  <button class="btn" id="b_pk" data-i="🎯" data-k="pick" onclick="setMode('pk')"></button>
+  <button class="btn" id="b_cl" data-i="🧮" data-k="calc" onclick="setMode('cl')"></button>
+  <button class="btn" data-i="💾" data-k="save" onclick="saveImg()"></button></div></div>
+ <div class="rw"><div class="g">
+  <button class="btn act" id="b_rm" data-i="🏠" data-k="room" onclick="startDemo()"></button>
+  <button class="btn" id="b_cm" data-i="📷" data-k="cam" onclick="startCam()"></button>
+  <button class="btn" id="b_fz" data-i="❄" data-k="freeze" onclick="freezeCam()"></button></div>
+  <button class="btn" id="b_lg" style="color:#00F5D4;border-color:#00F5D4;padding:7px 12px" onclick="nextLang()">AR</button></div>
+ <div class="rw">
+  <div class="lt" style="background:linear-gradient(#7a5418,#2a1c08)" onclick="setLight('rgba(255,170,60,0.22)',this)"><b>3000K</b><span data-k="warmL"></span></div>
+  <div class="lt" style="background:linear-gradient(#3a5f8f,#101c2c)" onclick="setLight('rgba(150,200,255,0.2)',this)"><b>6500K</b><span data-k="coolL"></span></div>
+  <div class="lt act" style="background:linear-gradient(#6b645a,#26231f)" onclick="setLight('transparent',this)"><b>4000K</b><span data-k="natL"></span></div></div>
+</div>
+<div id="bs">☀<input type="range" min="50" max="130" value="100" oninput="setBright(this.value)"><span id="bsV">100%</span></div>
+<button id="ba" onclick="toggleBefore()">👁<br><span data-k="before"></span></button>
+<div id="hint"></div><div class="ret" id="ret"></div>
+<div class="btm">
+ <div class="pnl act" id="p_ar">
+  <div id="colName" onclick="openSheet('cat')"></div>
+  <div class="row" id="swRow"></div>
+  <div class="row" id="decRow">
+   <button class="btn act" data-k="matte" onclick="setDec('flat',this)"></button>
+   <button class="btn" onclick="setDec('sable',this)">Sablé</button>
+   <button class="btn" onclick="setDec('sylvia',this)">Sylvia</button>
+   <button class="btn" onclick="setDec('mawj',this)">Mawj</button>
+   <button class="btn" onclick="setDec('astral',this)">Astral</button>
+   <button class="btn" data-i="↩" data-k="undo" onclick="undoLast()"></button>
+   <button class="btn" data-i="🎨" data-k="clear" onclick="clearAll()"></button>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px">
+   <span data-k="sens"></span><input type="range" id="tol" min="12" max="68" value="34" style="flex:1;accent-color:#FFD700" oninput="retol()"><span id="tolV">34</span></div>
+ </div>
+ <div class="pnl" id="p_pk"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+  <div id="pkBox" style="width:45px;height:45px;border-radius:10px;border:2px solid #fff;background:#D8C3B0"></div>
+  <div style="flex:1"><div id="pkHex" style="font-weight:800">#D8C3B0</div><div id="pkName" style="font-size:11px;color:#FFD700"></div></div>
+  <button class="btn act" style="padding:8px 14px" data-k="apply" onclick="applyPick()"></button></div></div>
+ <div class="pnl" id="p_cl"><div class="grid">
+  <div class="inp"><label data-k="len"></label><input type="number" id="cL" value="5" oninput="calc()"></div>
+  <div class="inp"><label data-k="wid"></label><input type="number" id="cW" value="4" oninput="calc()"></div>
+  <div class="inp"><label data-k="hei"></label><input type="number" id="cH" value="2.8" oninput="calc()"></div>
+  <div class="inp"><label data-k="opn"></label><input type="number" id="cO" value="4" oninput="calc()"></div>
+  <div class="inp"><label data-k="coats"></label><input type="number" id="cC" value="2" oninput="calc()"></div>
+  <div class="inp"><label data-k="cov"></label><input type="number" id="cV" value="10" oninput="calc()"></div>
+ </div><div class="res" id="cRes"></div></div>
+</div>
+<div id="sheet"></div><div id="toast"></div>
+<script src="logo.js"></script><script src="catalog.js"></script><script src="catalog2.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script>
+<script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="b1.js"></script><script src="b3.js"></script><script src="b4.js"></script><script src="b5.js"></script><script src="b6.js"></script><script src="b7.js"></script><script src="b8.js"></script><script src="b10.js"></script><script src="b11.js"></script><script src="b12.js"></script><script src="b13.js"></script><script src="b14.js"></script><script src="b15.js"></script><script src="i18n.js"></script><script src="b16.js"></script><script src="b18.js"></script><script src="rooms.js"></script><script src="b19.js"></script><script src="b20.js"></script><script src="b21.js"></script><script src="b22.js"></script><script src="b23.js"></script>
+</body></html>

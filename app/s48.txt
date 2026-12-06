@@ -1,0 +1,12 @@
+ // 8) ISLAND48: wall seen through gaps (radiator fins, chair backs) - small islands of the same wall colour right next to the painted wall
+ if(window.wallTest){let R=Math.max(6,Math.round(W/50)),D=dil(M,R),ref={r:CR,g:CG,l:LM},tw=.016+(+$('tol').value||34)*.0006;
+  let mnY=new Int32Array(W).fill(1e9),mxY=new Int32Array(W).fill(-1),lo=new Int32Array(W),hi=new Int32Array(W);
+  for(let i=0;i<N;i++)if(M[i]){let x=i%W,y=(i/W)|0;if(y<mnY[x])mnY[x]=y;if(y>mxY[x])mxY[x]=y}
+  for(let x=0;x<W;x++){let a=1e9,b2=-1;for(let k=Math.max(0,x-40);k<=Math.min(W-1,x+40);k++){if(mnY[k]<a)a=mnY[k];if(mxY[k]>b2)b2=mxY[k]}lo[x]=a;hi[x]=b2}
+  let C=new Uint8Array(N);
+  for(let i=0;i<N;i++){if(M[i]||!D[i]||mask[i])continue;let x=i%W,y=(i/W)|0;if(y<lo[x]||y>hi[x])continue;
+   if(ai&&(cls[i]===2||cls[i]===3||cls[i]===4||cls[i]===5))continue;
+   if(window.wallTest(b[i*4],b[i*4+1],b[i*4+2],ref,tw)>0)C[i]=1}
+  let V2=new Uint8Array(N),lim=Math.max(40,area*.03);
+  for(let i=0;i<N;i++){if(!C[i]||V2[i])continue;let c=comp(C,i,1,V2);if(c.n>=4&&c.n<=lim)for(let k=0;k<c.list.length;k++)M[c.list[k]]=1}
+ }

@@ -1,0 +1,134 @@
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #ffffff;
+    --accent-color: #00adb5;
+    --muted-text: #b3b3b3;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* الشريط العلوي */
+header {
+    background-color: var(--card-bg);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--accent-color);
+}
+
+.dev-name {
+    font-size: 0.8rem;
+    color: var(--muted-text);
+}
+
+.lang-selector select {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--accent-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* منطقة المحاكي */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+}
+
+.simulator-box {
+    width: 100%;
+    max-width: 500px;
+    height: 60vh;
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #444;
+    position: relative;
+    overflow: hidden;
+}
+
+.preview-wall {
+    width: 100%;
+    height: 100%;
+    background-color: #e0e0e0; /* لون الحائط الافتراضي */
+    transition: background-color 0.5s ease;
+}
+
+.instruction-text {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* شريط الألوان السفلي */
+footer {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-top: 1px solid #333;
+}
+
+.palette-title {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.color-palette {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.color-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+    border: 3px solid transparent;
+    transition: transform 0.2s;
+}
+
+.color-circle:hover, .color-circle.active {
+    transform: scale(1.1);
+    border-color: var(--text-color);
+}
+
+.privacy-bar {
+    font-size: 0.75rem;
+    color: var(--muted-text);
+    text-align: center;
+    margin-top: 10px;
+    border-top: 1px solid #333;
+    padding-top: 8px;
+}

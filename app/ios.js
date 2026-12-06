@@ -7,7 +7,7 @@
  window.IDECOR_PWA=1;window.IDECOR_IOS=IOS?1:0;
  var lang=(function(){try{var l=localStorage.getItem('lang')||'';if(/^(ar|fr|en)$/.test(l))return l}catch(e){}return (navigator.language||'').slice(0,2)==='fr'?'fr':'ar'})();
  var SV=+((ua.match(/Version\/(\d+)/)||[])[1]||0);
- var TX=function(a){return lang==='fr'?a[2]:lang==='en'?a[1]:a[0]};
+ var TX=function(a){try{var l=localStorage.getItem('lang');if(/^(ar|fr|en)$/.test(l))lang=l}catch(e){}return lang==='fr'?a[2]:lang==='en'?a[1]:a[0]};
 
  /* ---- no APK update offers here: the web version updates itself ---- */
  var F0=window.fetch;if(F0)window.fetch=function(u,o){var s=String(u&&u.url||u);if(/idecor-releases\/[^?]*version(_beta)?\.json/.test(s))return Promise.resolve(new Response('{"build":0}',{headers:{'Content-Type':'application/json'}}));return F0.apply(this,arguments)};
@@ -37,19 +37,21 @@
  function sheet(name,text){var o=document.getElementById('iosSv');if(o)o.remove();var f=FILES[name];if(!f)return;
   var tp=f.type,url=URL.createObjectURL(f),isI=/^image/.test(tp),isV=/^video/.test(tp);
   o=document.createElement('div');o.id='iosSv';o.dir=lang==='ar'?'rtl':'ltr';
-  o.innerHTML=(isI?'<img class="pv" src="'+url+'">':isV?'<video class="pv" src="'+url+'" controls playsinline></video>':'<div class="fi">'+(/pdf/.test(tp)?'PDF':'FILE')+'</div>')+
+  o.innerHTML=(isI?'<img class="pv" src="'+url+'">':isV?'<video class="pv" src="'+url+'" controls playsinline></video>':'<div class="fi">'+(/pdf/.test(tp)?'PDF':/backup/i.test(name)?'BACKUP':'FILE')+'</div>')+
    '<b>'+TX(["جاهز","Ready","Prêt"])+'</b><p>'+(isI?TX(["اضغط «حفظ أو مشاركة» ثم «حفظ الصورة». أو اضغط مطولاً على الصورة.","Tap «Save or share», then «Save Image». Or long-press the picture.","Touchez « Enregistrer ou partager », puis « Enregistrer l'image ». Ou appui long sur l'image."]):isV?TX(["اضغط «حفظ أو مشاركة» ثم «حفظ الفيديو».","Tap «Save or share», then «Save Video».","Touchez « Enregistrer ou partager », puis « Enregistrer la vidéo »."]):TX(["اضغط «حفظ أو مشاركة» ثم «حفظ في الملفات» أو واتساب.","Tap «Save or share», then «Save to Files» or WhatsApp.","Touchez « Enregistrer ou partager », puis « Enregistrer dans Fichiers » ou WhatsApp."]))+'</p>'+
    '<button class="go">'+TX(["حفظ أو مشاركة","Save or share","Enregistrer ou partager"])+'</button><button class="cl">'+TX(["إغلاق","Close","Fermer"])+'</button>';
   document.body.appendChild(o);
   o.querySelector('.cl').onclick=function(){o.remove();setTimeout(function(){URL.revokeObjectURL(url)},3000)};
   o.querySelector('.go').onclick=function(){var file;try{file=new File([f],name,{type:tp})}catch(e){file=f}var d={files:[file]};if(text)d.text=text;
+   if(/backup/i.test(name)){try{localStorage.setItem('iosBkT',String(Date.now()))}catch(e){}}
    if(navigator.canShare&&navigator.canShare(d)&&navigator.share){navigator.share(d).catch(function(){})}
    else{var a=document.createElement('a');a.href=url;a.download=name;a.target='_blank';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}}}
  function keep(b64,name,type){name=String(name||'iDecor').split('/').pop();FILES[name]=b64blob(b64,type||typeOf(name));return name}
  function show(name,text){if(name===LASTN&&Date.now()-LASTT<2500&&document.getElementById('iosSv'))return;LASTN=name;LASTT=Date.now();sheet(name,text)}
 
  /* ---- backup file (written in pieces) ---- */
- var BK=null,BKN='';
+ var BK=null,BKN='',BKS=0,TAP=0;
+ document.addEventListener('pointerdown',function(){TAP=Date.now()},true);document.addEventListener('touchstart',function(){TAP=Date.now()},true);
 
  window.AndroidBridge={
   projSave:function(id,s){P[id]=s;put('proj',id,s);return 'ok'},
@@ -67,9 +69,10 @@
   shareVideo:function(name){name=String(name||'').split('/').pop();show(name);return 'ok'},
   savePdf:function(b64,name){var n=keep(b64,name,'application/pdf');show(n);return 'ok:'+n},
   sharePdf:function(name){name=String(name||'').split('/').pop();show(name);return 'ok'},
-  bkOpen:function(name){BK=[];BKN=String(name||'iDecor_backup.json').split('/').pop();return 'ok'},
+  /* the iPhone can't write a file by itself: only a backup the painter asked for is made, then «Save to Files» */
+  bkOpen:function(name){if(Date.now()-TAP>6000)return 'err:auto';BK=[];BKN=String(name||'iDecor_backup.json').split('/').pop();return 'ok'},
   bkWrite:function(t){if(!BK)return 'err:closed';BK.push(t);return 'ok'},
-  bkClose:function(){if(BK){FILES[BKN]=new Blob(BK,{type:'application/json'});BK=null}return 'ok'},
+  bkClose:function(){if(BK){FILES[BKN]=new Blob(BK,{type:'application/json'});BK=null;var n=BKN;setTimeout(function(){BKS=1;show(n)},400)}return 'ok'},
   bkShare:function(name){name=String(name||BKN).split('/').pop();if(!FILES[name])return 'err:none';show(name);return 'ok'},
   copyText:function(t){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:-100px;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);document.execCommand('copy');a.remove()}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(t)}catch(e){}return 'ok'},
   readClip:function(){return ''},
@@ -104,7 +107,13 @@
    '<p style="font-size:14px;line-height:1.8;color:#CBD5E1;margin:0 0 14px">'+TX(["في الأيفون، حذف أيقونة iDecor PRO يمسح مشاريعك وصورك واشتراكك معها. خذ نسخة احتياطية من الإعدادات من وقت لآخر.","On iPhone, deleting the iDecor PRO icon erases your projects, pictures and plan with it. Make a backup from Settings from time to time.","Sur iPhone, supprimer l'icône iDecor PRO efface vos projets, photos et abonnement. Faites une sauvegarde depuis les Réglages de temps en temps."])+'</p>'+
    '<button style="width:100%;height:52px;border-radius:16px;border:0;background:linear-gradient(180deg,#F5D06A,#E0B100);color:#17130A;font:inherit;font-weight:800;font-size:16px">'+TX(["فهمت","Got it","Compris"])+'</button></div>';
   document.body.appendChild(o);o.querySelector('button').onclick=function(){try{localStorage.setItem('iosKeep1','1')}catch(e){}o.remove()}}
- function start(){guide();setTimeout(notice,6500)}
+ var BKW=TX(["على الأيفون: اضغط «احفظ الآن» ثم «حفظ في الملفات» (iCloud). تبقى حتى لو حُذف التطبيق.","On iPhone: tap «Save now», then «Save to Files» (iCloud). It stays even if the app is deleted.","Sur iPhone : touchez « Enregistrer », puis « Enregistrer dans Fichiers » (iCloud). Elle reste même si l'app est supprimée."]);
+ function fixBk(){var c=document.getElementById('bk_box');if(!c)return;c.querySelectorAll('small').forEach(function(e){var t=e.textContent;if(/Download\/iDecor/.test(t))e.textContent=BKW;else if(/^(تلقائية|Automatic|Automatique)/.test(t))e.style.display='none'})}
+ function remind(){if(!SA)return;var t=0;try{t=+(localStorage.getItem('iosBkT')||0)}catch(e){}if(!Object.keys(P).length||Date.now()-t<7*864e5)return;
+  var o=document.createElement('div');o.dir=lang==='ar'?'rtl':'ltr';o.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483620;background:rgba(18,18,23,.94);border:1px solid rgba(224,177,0,.6);border-radius:18px;padding:12px 14px;color:#F1F5F9;font:14px/1.6 system-ui,-apple-system,sans-serif;display:flex;gap:10px;align-items:center;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)';
+  o.innerHTML='<span style="flex:1">'+TX(["مرّ أسبوع بدون نسخة احتياطية. الإعدادات ← النسخ الاحتياطي ← «احفظ الآن» ثم «حفظ في الملفات».","A week without a backup. Settings › Backup › «Save now», then «Save to Files».","Une semaine sans sauvegarde. Réglages › Sauvegarde › « Enregistrer », puis « Enregistrer dans Fichiers »."])+'</span><button style="flex:none;border:0;background:#E0B100;color:#17130A;font:inherit;font-weight:800;border-radius:12px;padding:8px 14px">'+TX(["حسناً","OK","OK"])+'</button>';
+  document.body.appendChild(o);o.querySelector('button').onclick=function(){try{localStorage.setItem('iosBkT',String(Date.now()-5*864e5))}catch(e){}o.remove()}}
+ function start(){guide();setTimeout(notice,6500);try{new MutationObserver(fixBk).observe(document.body,{childList:true,subtree:true})}catch(e){}if(ready)setTimeout(remind,15000);else waits.push(function(){setTimeout(remind,15000)})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 
  /* ---- offline + updates ---- */

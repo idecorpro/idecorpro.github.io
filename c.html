@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0F">
+<title>iDecor PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="iDecor PRO: تطبيق الدهّان — جرّب الألوان، قِس الجدران بالكاميرا وأرسل عرض سعر PDF احترافي.">
+<style>
+:root{--g:#FFD700;--g2:#D4AF37;--bg:#0B0B0F;--card:#141419;--mut:#94A3B8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#F1F5F9;font-family:Tajawal,system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+h1,h2,h3,.cairo{font-family:Cairo,Tajawal,system-ui,sans-serif}
+body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px;background:radial-gradient(ellipse at top,rgba(212,175,55,.18),transparent 60%),var(--bg)}
+.w{width:100%;max-width:440px}
+.top{height:6px;border-radius:6px;background:linear-gradient(90deg,#C99A06,var(--g),#C99A06);margin-bottom:22px}
+.av{width:118px;height:118px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--bg);background:linear-gradient(180deg,#FFE066,#C99A06);border:4px solid rgba(255,215,0,.35)}
+h1{margin:0;text-align:center;font-size:26px}
+.shop{text-align:center;color:var(--g);font-weight:700;font-size:16px;margin-top:4px}
+.yrs{display:block;width:max-content;margin:10px auto 0;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#E2E8F0;font-size:13px}
+.sec{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px;margin-top:16px}
+.sec h2{margin:0 0 10px;font-size:13px;color:var(--mut);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,215,0,.6);background:rgba(255,215,0,.08);color:var(--g);font-size:13.5px;font-weight:700}
+.price{text-align:center;font-size:20px;font-weight:800;color:var(--bg);background:var(--g);border-radius:16px;padding:14px;margin-top:16px}
+.price small{display:block;font-size:12px;font-weight:600;opacity:.75}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px}
+.row:last-child{border:0}
+.row i{font-style:normal;width:26px;text-align:center}
+.row bdi{flex:1}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btns a,.btns button{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 10px;border-radius:16px;border:0;font:inherit;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer}
+.call{background:var(--g);color:var(--bg)}
+.wa{background:#22C55E;color:#04210f}
+.save{grid-column:1/-1;background:rgba(255,255,255,.08);color:#F1F5F9;border:1px solid rgba(255,215,0,.45)!important}
+.foot{text-align:center;color:#64748B;font-size:12px;margin-top:22px}
+.foot b{color:var(--g2)}
+.err{text-align:center;color:var(--mut);margin-top:40px}
+.lp .brand{display:flex;align-items:center;justify-content:center;gap:8px;font-family:Cairo,Tajawal,sans-serif;font-weight:900;font-size:20px;color:var(--g);letter-spacing:.5px}
+.lp .brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#FFE066,#C99A06);display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:var(--bg);font-size:18px}
+.lp h1{font-size:28px;line-height:1.35;margin:18px 0 8px}.lp h1 b{color:var(--g)}
+.lp .lead{text-align:center;color:#CBD5E1;font-size:15.5px;line-height:1.75;margin:0}
+.lp .dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:20px;padding:17px;border-radius:18px;background:var(--g);color:var(--bg);font-family:Cairo,Tajawal,sans-serif;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 10px 30px rgba(255,215,0,.25)}
+.lp .vr{text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px;min-height:18px}
+.lp .wa2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:14px;border-radius:16px;background:#22C55E;color:#04210f;font-weight:800;text-decoration:none}
+.lp .ft{display:grid;gap:10px}.lp .ft div{display:flex;gap:12px;align-items:flex-start}.lp .ft i{flex:none;width:38px;height:38px;border-radius:12px;background:rgba(255,215,0,.12);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:19px}.lp .ft b{display:block;font-size:15px}.lp .ft span{color:var(--mut);font-size:13px;line-height:1.6}
+.lp .pr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lp .pr div{position:relative;text-align:center;padding:16px 8px;border-radius:16px;border:1.5px solid rgba(255,255,255,.12);background:#0f0f14}.lp .pr div.best{border-color:var(--g);background:rgba(255,215,0,.08)}
+.lp .pr em{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--g);color:var(--bg)}
+.lp .pr b{display:block;font-size:14px}.lp .pr strong{display:block;font-family:Cairo,Tajawal,sans-serif;font-size:26px;color:var(--g);margin-top:4px}.lp .pr small{color:var(--mut);font-size:12px}
+.lp .fr{margin-top:12px;text-align:center;color:#CBD5E1;font-size:13.5px;line-height:1.7}
+.lp ol{margin:0;padding-inline-start:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.65}.lp ol small{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+(function(){
+var T={
+ ar:{call:"اتصال",wa:"واتساب",save:"حفظ جهة الاتصال",sp:"التخصصات",ct:"التواصل",lab:"اليد العاملة",from:"من",to:"إلى",yrs:"سنة خبرة",err:"البطاقة غير صالحة",made:"بطاقة رقمية من"},
+ en:{call:"Call",wa:"WhatsApp",save:"Save contact",sp:"Specialties",ct:"Contact",lab:"Labour",from:"from",to:"to",yrs:"years of experience",err:"Invalid card",made:"Digital card by"},
+ fr:{call:"Appeler",wa:"WhatsApp",save:"Enregistrer le contact",sp:"Spécialités",ct:"Contact",lab:"Main-d'œuvre",from:"de",to:"à",yrs:"ans d'expérience",err:"Carte invalide",made:"Carte digitale par"},
+ es:{call:"Llamar",wa:"WhatsApp",save:"Guardar contacto",sp:"Especialidades",ct:"Contacto",lab:"Mano de obra",from:"desde",to:"hasta",yrs:"años de experiencia",err:"Tarjeta no válida",made:"Tarjeta digital de"},
+ tr:{call:"Ara",wa:"WhatsApp",save:"Kişiyi kaydet",sp:"Uzmanlıklar",ct:"İletişim",lab:"İşçilik",from:"",to:"–",yrs:"yıl deneyim",err:"Geçersiz kart",made:"Dijital kart:"},
+ de:{call:"Anrufen",wa:"WhatsApp",save:"Kontakt speichern",sp:"Fachgebiete",ct:"Kontakt",lab:"Arbeit",from:"ab",to:"bis",yrs:"Jahre Erfahrung",err:"Ungültige Karte",made:"Digitale Karte von"},
+ pt:{call:"Ligar",wa:"WhatsApp",save:"Guardar contacto",sp:"Especialidades",ct:"Contacto",lab:"Mão de obra",from:"de",to:"a",yrs:"anos de experiência",err:"Cartão inválido",made:"Cartão digital por"}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dec(h){h=h.replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';return JSON.parse(decodeURIComponent(escape(atob(h))))}
+function num(p){return String(p||'').replace(/[^\d+]/g,'')}
+var app=document.getElementById('app'),d=null;
+try{d=dec(location.hash.slice(1))}catch(e){}
+var g=(d&&T[d.g])?d.g:'ar',t=T[g];
+document.documentElement.lang=g;document.documentElement.dir=g==='ar'?'rtl':'ltr';
+function actPage(code){document.title='iDecor PRO · تفعيل الاشتراك';app.className='lp';
+ var it='intent://lic/'+code+'#Intent;scheme=idecor;package=io.zinou.idecor;end';
+ app.innerHTML='<div class="top"></div><div class="brand"><i>◆</i>iDecor PRO</div><h1 style="text-align:center">تفعيل اشتراكك</h1>'+
+  '<p class="lead">اضغط الزر ليفتح التطبيق ويتفعّل اشتراكك مباشرة.</p><a class="dl" href="'+it+'">✓ تفعيل في التطبيق</a>'+
+  '<div class="sec"><h2>إذا لم يفتح التطبيق</h2><ol><li>انسخ الكود</li><li>افتح iDecor PRO: الإعدادات ← الاشتراك ← الصق الكود ← تفعيل</li></ol>'+
+  '<button class="wa2" id="cpc" style="border:0;width:100%;font:inherit;font-weight:800;background:#1f2937;color:#FFD700">نسخ الكود</button></div><div class="foot">© iDecor PRO</div>';
+ document.getElementById('cpc').onclick=function(){var b=this;try{navigator.clipboard.writeText(code).then(function(){b.textContent='✓ نُسخ'})}catch(e){var t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();b.textContent='✓ نُسخ'}}}
+function landing(){document.title='iDecor PRO · تطبيق الدهّان';var W='213540495745';
+ app.className='lp';app.innerHTML='<div class="top"></div><div class="brand"><i>◆</i>iDecor PRO</div>'+
+ '<h1 style="text-align:center">صمّم، قِس، وأرسل <b>عرض سعر احترافي</b> من هاتفك</h1>'+
+ '<p class="lead">تطبيق الدهّان في الجزائر: جرّب الألوان على صورة الغرفة أمام الزبون، قِس الجدران بالكاميرا، احسب الكميات وأرسل ملف PDF بشعارك وتوقيعك.</p>'+
+ '<a class="dl" id="dl" href="#" style="display:none">⬇ تحميل التطبيق (Android)</a><div class="vr" id="vr">…</div>'+
+ '<a class="wa2" href="https://wa.me/'+W+'?text='+encodeURIComponent('السلام عليكم، أريد معلومات عن تطبيق iDecor PRO')+'">💬 اسألنا عبر واتساب</a>'+
+ '<div class="sec"><h2>ماذا يقدّم لك؟</h2><div class="ft">'+
+ [['🎨','الألوان على صورة الغرفة','الزبون يرى النتيجة قبل أن تفتح العلبة'],['📐','قياس الجدران بالكاميرا','بورقة A4 أو طول معروف، بالمتر أو بالقدم'],['🧾','عرض سعر PDF بشعارك','الكميات، اليد العاملة، الشروط وتوقيعك'],['✅','الزبون يقبل ويوقّع','وتتابع الحالة: مرسل، مقبول، قيد التنفيذ، مكتمل'],['📸','صور تقدّم الأشغال','ترسلها للزبون مع ملاحظاتك'],['📊','لوحة تحكم','دخلك، نسبة القبول والعروض التي تحتاج متابعة']].map(function(f){return'<div><i>'+f[0]+'</i><p style="margin:0"><b>'+f[1]+'</b><span>'+f[2]+'</span></p></div>'}).join('')+'</div></div>'+
+ '<div class="sec"><h2>الأسعار</h2><div class="pr"><div><b>شهر</b><strong>1000</strong><small>دج</small></div><div class="best"><em>وفّر 500 دج</em><b>3 أشهر</b><strong>2500</strong><small>دج</small></div></div>'+
+ '<p class="fr">مجاناً: مشروعان للتجربة · اطلب كود تجربة Pro لمدة 7 أيام<br>الدفع: بريدي موب، CCP أو نقداً · الزبون يستعمل التطبيق مجاناً</p></div>'+
+ '<div class="sec"><h2>طريقة التثبيت</h2><ol><li>اضغط «تحميل التطبيق»</li><li>افتح الملف من الإشعارات أو من مجلد Download<br><small>إذا طلب الهاتف ذلك: اسمح بالتثبيت من هذا المصدر</small></li><li>عند التحديث ثبّت النسخة الجديدة فوق القديمة: مشاريعك تبقى محفوظة</li></ol></div>'+
+ '<div class="foot">© iDecor PRO · الجزائر</div>';
+ fetch('https://raw.githubusercontent.com/idecorpro/idecor-releases/main/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('app/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})}).then(function(v){var a=document.getElementById('dl');a.href=v.url;a.style.display='flex';document.getElementById('vr').textContent='النسخة '+(v.version||v.build)+(v.date?' · '+v.date:'')+(v.size?' · '+v.size:'')}).catch(function(){document.getElementById('vr').textContent='رابط التحميل غير متوفر حالياً: تواصل معنا عبر واتساب'})}
+if(/^#IDP-/.test(location.hash)){var mm=/IDP-[A-Za-z0-9_-]+/.exec(location.hash);actPage(mm?mm[0]:'');return}
+if(!d){if(location.hash.length>2){app.innerHTML='<div class="top"></div><p class="err">'+t.err+'</p>'}else location.replace('./');return}
+var ws=String(d.n||d.s||'').trim().split(/\s+/),ini=/[\u0600-\u06FF]/.test(ws[0]||'')?(ws[0]||'').charAt(0):ws.map(function(w){return w[0]||''}).join('').slice(0,2).toUpperCase();
+document.title=(d.n||d.s||'')+' · iDecor PRO';
+var h='<div class="top"></div><div class="av">'+esc(ini)+'</div><h1>'+esc(d.n||d.s)+'</h1>'+(d.n&&d.s?'<div class="shop">'+esc(d.s)+'</div>':'')+(d.y?'<span class="yrs">'+esc(d.y)+' '+t.yrs+'</span>':'');
+var tel=num(d.p),wa=num(d.w||d.p);
+h+='<div class="btns">'+(tel?'<a class="call" href="tel:'+esc(tel)+'">📞 '+t.call+'</a>':'')+(wa?'<a class="wa" href="https://wa.me/'+esc(wa.replace(/^\+/,'').replace(/^00/,''))+'">💬 '+t.wa+'</a>':'')+'<button class="save" id="sv">⬇ '+t.save+'</button></div>';
+if(d.l&&d.l[0]){var cu=d.l[2]==='DA'?(g==='ar'?'دج':'DA'):(d.l[2]||'');h+='<div class="price"><small>'+t.lab+'</small>'+(d.l[1]?t.from+' '+esc(d.l[0])+' '+t.to+' '+esc(d.l[1]):esc(d.l[0]))+' '+esc(cu)+' / '+(g==='ar'?'م²':'m²')+'</div>'}
+if(d.sp&&d.sp.length)h+='<div class="sec"><h2>'+t.sp+'</h2><div class="chips">'+d.sp.map(function(s){return'<span>'+esc(s)+'</span>'}).join('')+'</div></div>';
+h+='<div class="sec"><h2>'+t.ct+'</h2>'+(d.p?'<div class="row"><i>📞</i><bdi dir="ltr">'+esc(d.p)+'</bdi></div>':'')+(d.w&&d.w!==d.p?'<div class="row"><i>💬</i><bdi dir="ltr">'+esc(d.w)+'</bdi></div>':'')+(d.m?'<div class="row"><i>✉️</i><bdi>'+esc(d.m)+'</bdi></div>':'')+(d.c?'<div class="row"><i>📍</i><bdi>'+esc(d.c)+'</bdi></div>':'')+(d.a?'<div class="row"><i>🗺️</i><bdi>'+esc(d.a)+'</bdi></div>':'')+'</div>';
+h+='<div class="foot">'+t.made+' <b>iDecor PRO</b></div>';
+app.innerHTML=h;
+document.getElementById('sv').onclick=function(){var v=['BEGIN:VCARD','VERSION:3.0','FN:'+(d.n||d.s||''),d.s?'ORG:'+d.s:'',tel?'TEL;TYPE=CELL:'+tel:'',d.w&&num(d.w)!==tel?'TEL;TYPE=WORK:'+num(d.w):'',d.m?'EMAIL:'+d.m:'',d.c?'ADR:;;;'+d.c+';;;':'',d.sp&&d.sp.length?'NOTE:'+d.sp.join(', '):'','END:VCARD'].filter(Boolean).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download=(d.n||d.s||'contact').replace(/[^\w؀-ۿ ]+/g,'')+'.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)};
+})();
+</script>
+</body>
+</html>

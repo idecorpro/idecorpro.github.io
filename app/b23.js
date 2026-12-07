@@ -3282,7 +3282,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=185;window.APP_VER='11.8';const VER=window.APP_VER;
+ window.APP_BUILD=186;window.APP_VER='11.9';const VER=window.APP_VER;
  const LNS=[['ar','العربية'],['en','English'],['fr','Français']];
  const T={
   set:["الإعدادات","Settings","Paramètres","Ajustes","Ayarlar","Einstellungen","Definições"],
@@ -9047,6 +9047,9 @@ const RM=[
   reset:["إعادة الضبط","Resets","Réinitialiser"],rWel:["شاشة الترحيب","Welcome screen","Écran d'accueil"],rHint:["كل التلميحات","All hints","Toutes les astuces"],rApt:["تنبيه المواعيد","Appointment pop-up","Rappel de rendez-vous"],done:["تم","Done","Fait"],
   diag:["التشخيص","Diagnostics","Diagnostic"],store:["التخزين المستعمل","Storage used","Stockage utilisé"],errs:["سجل الأخطاء","Error log","Journal des erreurs"],noErr:["لا أخطاء","No errors","Aucune erreur"],copy:["نسخ","Copy","Copier"],clear:["مسح","Clear","Effacer"],copied:["تم النسخ","Copied","Copié"],
   sec:["الأمان","Security","Sécurité"],chPw:["تغيير كلمة السر","Change password","Changer le mot de passe"],lock:["قفل الآن","Lock now","Verrouiller"],off:["إزالة الأدمن من هذا الهاتف","Remove admin from this phone","Retirer l'admin de ce téléphone"],
+  dl:["التنزيلات · أندرويد","Downloads · Android","Téléchargements · Android"],dlTot:["كل التنزيلات","All downloads","Tous les téléchargements"],dlLast:["آخر نسخة","Latest version","Dernière version"],
+  dlH:["من GitHub. كل تحديث من داخل التطبيق يُحسب تنزيلاً، فالأقرب لعدد المستعملين الآن هو «آخر نسخة». الأيفون لا يُحسب (صفحة ويب)","From GitHub. Every in-app update counts as a download, so «Latest version» is closest to today's users. iPhone is not counted (web page)","Depuis GitHub. Chaque mise à jour compte comme un téléchargement ; « Dernière version » est le plus proche des utilisateurs actuels. iPhone non compté (page web)"],
+  dlUp:["تحديث","Refresh","Actualiser"],dlIng:["جارٍ الجلب…","Loading…","Chargement…"],dlErr:["تعذّر الاتصال بـ GitHub","Can't reach GitHub","GitHub injoignable"],dlAt:["آخر تحديث","Updated","Mis à jour"],
   offQ:["إزالة الأدمن من هذا الهاتف؟ تحتاج كوداً جديداً للعودة","Remove admin from this phone? You need a new code to come back","Retirer l'admin ? Un nouveau code sera nécessaire"],locked:["تم القفل","Locked","Verrouillé"]};
  /* ---- the admin code: signed with the private key, tied to this phone (checked by the license code) ---- */
  let OK=null;const codeOk=()=>{if(OK!==null)return OK;let c=lsg('admC','');OK=!!(c&&window.__admChk&&__admChk(c)===1);return OK};
@@ -9100,6 +9103,7 @@ const RM=[
   o.innerHTML='<div class="hd"><h2>'+'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>'+' '+L(T.adm)+'</h2><button class="x" data-k="close" style="display:flex;align-items:center;justify-content:center">'+'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'+'</button></div>'+
    '<div class="cd"><h3>'+L(T.st)+'</h3><div class="rw"><span>'+L(T.dev)+'</span><b dir="ltr" style="font-family:monospace">'+esc(window.licDevId?licDevId():'—')+'</b></div><div class="rw"><span>'+L(T.ver)+'</span><b dir="ltr">'+esc((window.APP_VER||'')+' · build '+(window.APP_BUILD||''))+'</b></div>'+
     '<div class="rw"><span>'+L(T.roleL)+'</span><b>'+L(r==='client'?T.client:T.painter)+'</b></div><div class="rw"><span>'+L(T.pro)+'</span><b style="color:'+(sim?'#F87171':'#86EFAC')+'">'+esc(sim?L(T.sim):L(T.proOn))+'</b></div></div>'+
+   '<div class="cd" id="adDl"></div>'+
    '<div class="cd"><h3>'+L(T.view)+'</h3><div class="mu">'+L(T.viewH)+'</div><div class="bs">'+B('rp',L(T.painter),r!=='client')+B('rc',L(T.client),r==='client')+'</div></div>'+
    '<div class="cd"><h3>'+L(T.pro)+'</h3><div class="rw"><span>'+L(T.sim)+'<div class="mu" style="margin:2px 0 0">'+L(T.simH)+'</div></span><button class="tg'+(sim?' on':'')+'" data-k="sim"></button></div></div>'+
    '<div class="cd"><h3>'+L(T.beta)+'</h3><div class="mu">'+L(T.betaH)+'</div>'+BETA.map(b=>'<div class="rw"><span>'+esc(L(b[1]))+(b[2]?' <small style="color:#94A3B8">· '+L(T.soon)+'</small>':'')+'</span><button class="tg'+(bt[b[0]]?' on':'')+'" data-k="beta:'+b[0]+'"'+(b[2]?' disabled style="opacity:.4"':'')+'></button></div>').join('')+'</div>'+
@@ -9109,9 +9113,10 @@ const RM=[
     '<div class="bs" style="margin-top:8px">'+B('e_cp',L(T.copy))+B('e_cl',L(T.clear))+'</div></div>'+
    (window.admPub&&window.__admPubT?'<div class="cd"><h3>'+L(__admPubT.sec)+'</h3><div class="mu">'+L(__admPubT.secH)+'</div><div class="bs">'+B('pub_v',L(__admPubT.pubV))+B('pub_m',L(__admPubT.pubM))+'</div></div>':'')+
    '<div class="cd"><h3>'+L(T.sec)+'</h3><div class="bs">'+B('pw',L(T.chPw))+B('lock',L(T.lock))+'</div><div class="bs" style="margin-top:8px">'+B('off',L(T.off),0,'dg')+'</div></div>';
-  document.body.appendChild(o);
+  document.body.appendChild(o);dlShow(0);
   o.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{let k=b.dataset.k;hp(1);
    if(k==='close'){o.remove();return}
+   if(k==='dl'){dlShow(1);return}
    if(k==='pub_v'||k==='pub_m'){if(window.admPub)admPub(k==='pub_v'?'v':'m');return}
    if(k==='rp'||k==='rc'){let nr=k==='rc'?'client':'painter';if((role()||'painter')===nr)return;if(window.cfgRole)cfgRole(nr);else{lss('role',nr);location.reload()}return}
    if(k==='sim'){lss('admSim',sim?'':'free');panel();return}
@@ -9125,6 +9130,20 @@ const RM=[
    if(k==='pw'){pwNew();return}
    if(k==='lock'){UNL=0;o.remove();tst(L(T.locked));return}
    if(k==='off'){if(!confirm(L(T.offQ)))return;['admC','admP','admF','admSim','admBeta'].forEach(lsr);OK=null;UNL=0;o.remove();setTimeout(()=>{try{location.reload()}catch(e){}},300)}})}
+ /* step 186: Android downloads, read from the public releases list (no token); kept for 1 hour */
+ let DLB=0;async function dlShow(force){let c=$('adDl');if(!c)return;let d=getJ('admDl',null),nf=n=>Number(n||0).toLocaleString('en');
+  const draw=(m)=>{if(!c.isConnected)return;let h='<h3 style="display:flex;align-items:center;justify-content:space-between">'+L(T.dl)+'<button class="b" data-k="dl" style="flex:none;min-width:0;height:32px;padding:0 12px;font-size:12px">'+L(T.dlUp)+'</button></h3>';
+   if(d){h+='<div style="display:flex;gap:8px;margin:4px 0 8px"><div style="flex:1;background:#0F0F14;border-radius:12px;padding:10px;text-align:center"><b dir="ltr" style="font-size:22px;color:#FFD700">'+nf(d.tot)+'</b><div class="mu" style="margin:2px 0 0">'+L(T.dlTot)+'</div></div>'+
+     '<div style="flex:1;background:#0F0F14;border-radius:12px;padding:10px;text-align:center"><b dir="ltr" style="font-size:22px;color:#86EFAC">'+nf(d.last&&d.last.n)+'</b><div class="mu" style="margin:2px 0 0">'+L(T.dlLast)+(d.last?' · <span dir="ltr">'+esc(d.last.v)+'</span>':'')+'</div></div></div>'+
+     (d.rs||[]).slice(0,8).map(r=>'<div class="rw" style="font-size:12.5px"><span dir="ltr">'+esc(r.v)+(r.pre?' β':'')+' <small style="color:#64748B">'+esc(r.d)+'</small></span><b dir="ltr">'+nf(r.n)+'</b></div>').join('')+
+     '<div class="mu" style="margin-top:8px">'+L(T.dlH)+'</div><div class="mu" style="margin:0">'+L(T.dlAt)+' <span dir="ltr">'+esc(new Date(d.t).toLocaleString())+'</span></div>'}
+   if(m)h+='<div class="mu" style="color:'+(m===1?'#94A3B8':'#FCA5A5')+';margin:4px 0 0">'+(m===1?L(T.dlIng):L(T.dlErr))+'</div>';
+   c.innerHTML=h;let b=c.querySelector('[data-k="dl"]');if(b)b.onclick=()=>{hp(1);dlShow(1)}};
+  if(!force&&d&&Date.now()-d.t<3600e3){draw(0);return}if(DLB){draw(1);return}DLB=1;draw(1);
+  try{let r=await fetch('https://api.github.com/repos/idecorpro/idecor-releases/releases?per_page=100',{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!r.ok)throw 0;let a=await r.json();if(!Array.isArray(a))throw 0;
+   let rs=a.map(x=>({v:String(x.tag_name||''),pre:!!x.prerelease,d:String(x.published_at||'').slice(0,10),n:(x.assets||[]).filter(z=>/\.apk$/i.test(z.name||'')).reduce((s2,z)=>s2+(+z.download_count||0),0)})).filter(x=>x.v);
+   rs.sort((p,q)=>q.d<p.d?-1:q.d>p.d?1:0);let last=rs.find(x=>!x.pre)||rs[0]||null;
+   d={t:Date.now(),tot:rs.reduce((s2,x)=>s2+x.n,0),last:last?{v:last.v,n:last.n}:null,rs:rs};lss('admDl',JSON.stringify(d));DLB=0;draw(0)}catch(e){DLB=0;draw(2)}}
  window.admPanel=panel;
  /* ---- hidden door: hold the version line at the bottom of settings for 2 seconds ---- */
  if(typeof window.cfgOpen==='function'){const _c=window.cfgOpen;window.cfgOpen=function(){let r=_c.apply(this,arguments);try{let c=document.querySelector('#sheet .cfg');if(c&&!$('admV')){
@@ -11819,7 +11838,8 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'11.8',t:["ما الجديد في iDecor PRO","What's new in iDecor PRO","Nouveautés d'iDecor PRO"],l:[
+ const NEWS={v:'11.9',t:["ما الجديد في iDecor PRO","What's new in iDecor PRO","Nouveautés d'iDecor PRO"],l:[
+  ["المونتاج: النص والطبقة والصوت في الشريط لا تتحرك إلا بعد لمسها مرة، فلا تُزاح خطأً وأنت تتصفح","Video editor: texts, layers and sounds on the timeline move only after one tap, so scrolling never shifts them","Montage : textes, calques et sons de la frise ne bougent qu'après un premier toucher"],
   ["صور الغرف: اللون يغطي الآن الجدار كله، بين الألواح الخشبية وخلف النبتة وحول الكراسي","Room photos: the colour now covers the whole wall, between wood slats, behind plants and around chairs","Photos des pièces : la couleur couvre tout le mur, entre les lames, derrière les plantes et autour des chaises"],
   ["الواجهة الرئيسية: 10 غرف بصور حقيقية، واللون يتغيّر على الحائط مع بقاء الظل والإضاءة","Home screen: 10 real room photos; the colour changes on the wall and keeps its light and shadows","Accueil : 10 vraies photos de pièces ; la couleur change sur le mur en gardant ombres et lumière"],
   ["زر «جرّب» يفتح الصورة الحقيقية في الاستوديو مباشرة","«Try» opens the real photo straight in the studio","« Essayer » ouvre la vraie photo directement dans le studio"],
@@ -12768,21 +12788,21 @@ const RM=[
   tl.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{selNone();if(b.dataset.go==='text'){newTx();return}openSheet(b.dataset.go);refresh();if(M.tab==='card')pvCard()});
   /* voice clips: slide them, tap to select; a selected one can be shortened from both ends */
   tl.querySelectorAll('.tk-vo').forEach(vb=>{let v=M.vos.find(x=>x.id===+vb.dataset.vid);if(!v)return;
-   slide(vb,{get:()=>v.at||0,set:at=>{v.at=at;voAct(v)},tot:tot,P:P,tap:()=>{let was=M.vsel===v.id;selNone();if(!was)M.vsel=v.id;refresh()}});
+   slide(vb,{armed:()=>M.vsel===v.id,get:()=>v.at||0,set:at=>{v.at=at;voAct(v)},tot:tot,P:P,tap:()=>{let was=M.vsel===v.id;selNone();if(!was)M.vsel=v.id;refresh()}});
    if(M.vsel===v.id)handles(vb,{start:()=>{mut();return{at:v.at,lead:v.lead,len:vLen(v),left:vb.offsetLeft}},
     move:(o,dt,side)=>{if(side==='l'){let d2=Math.max(Math.max(-o.lead,-o.at),Math.min(o.len-.2,dt));v.lead=o.lead+d2;v.at=o.at+d2;v.len=o.len-d2;vb.style.left=(o.left+d2*PPS)+'px'}else v.len=Math.max(.2,Math.min(v.buf.duration-v.lead,o.len+dt));vb.style.width=Math.round(v.len*PPS)+'px'},
     end:()=>{voAct(v);refresh()}})});
   /* text clips: slide them, tap to select; a selected one can be lengthened from both ends */
   tl.querySelectorAll('.tk-tx').forEach(xb=>{let x=M.txt.find(z=>z.id===+xb.dataset.xid);if(!x)return;
-   slide(xb,{get:()=>x.at,set:at=>{x.at=at},tot:Math.max(.5,P.main),P:P,tap:()=>{let was=M.tsel===x.id;selNone();if(!was)M.tsel=x.id;refresh();if(!was&&(PW.t<x.at||PW.t>=x.at+x.d))pvStill(Math.min(P.main-.01,x.at+Math.min(.5,x.d/2)))}});
+   slide(xb,{armed:()=>M.tsel===x.id,get:()=>x.at,set:at=>{x.at=at},tot:Math.max(.5,P.main),P:P,tap:()=>{let was=M.tsel===x.id;selNone();if(!was)M.tsel=x.id;refresh();if(!was&&(PW.t<x.at||PW.t>=x.at+x.d))pvStill(Math.min(P.main-.01,x.at+Math.min(.5,x.d/2)))}});
    if(M.tsel===x.id)handles(xb,{start:()=>{mut();return{at:x.at,d:x.d,left:xb.offsetLeft}},move:(o,dt,side)=>{if(side==='l'){let d2=Math.max(-o.at,Math.min(o.d-.3,dt));x.at=o.at+d2;x.d=o.d-d2;xb.style.left=(o.left+d2*PPS)+'px'}else x.d=Math.max(.3,Math.min(P.main-x.at,o.d+dt));xb.style.width=Math.round(x.d*PPS)+'px'},end:()=>refresh()})});
   /* layers: slide them, tap to select; a selected one can be lengthened from both ends */
   tl.querySelectorAll('.tk-tx[data-lid]').forEach(xb=>{let x=M.lay.find(z=>z.id===+xb.dataset.lid);if(!x)return;
-   slide(xb,{get:()=>x.at,set:at=>{x.at=Math.min(at,Math.max(0,P.main-.3))},tot:Math.max(.5,P.main),P:P,tap:()=>{let was=M.lsel===x.id;selNone();if(!was)M.lsel=x.id;refresh();if(!was&&(PW.t<x.at||PW.t>=x.at+x.d))pvStill(Math.min(P.main-.01,x.at+Math.min(.5,x.d/2)));else pvDraw(PW.t)}});
+   slide(xb,{armed:()=>M.lsel===x.id,get:()=>x.at,set:at=>{x.at=Math.min(at,Math.max(0,P.main-.3))},tot:Math.max(.5,P.main),P:P,tap:()=>{let was=M.lsel===x.id;selNone();if(!was)M.lsel=x.id;refresh();if(!was&&(PW.t<x.at||PW.t>=x.at+x.d))pvStill(Math.min(P.main-.01,x.at+Math.min(.5,x.d/2)));else pvDraw(PW.t)}});
    if(M.lsel===x.id)handles(xb,{start:()=>{mut();return{at:x.at,d:x.d,left:xb.offsetLeft}},move:(o,dt,side)=>{if(side==='l'){let d2=Math.max(-o.at,Math.min(o.d-.3,dt));x.at=o.at+d2;x.d=o.d-d2;xb.style.left=(o.left+d2*PPS)+'px'}else x.d=Math.max(.3,Math.min(P.main-x.at,o.d+dt));xb.style.width=Math.round(x.d*PPS)+'px'},end:()=>refresh()})});
   /* sound effects: slide, tap to select */
   tl.querySelectorAll('.tk-fx').forEach(fb=>{let x=M.sfx.find(z=>z.id===+fb.dataset.fid);if(!x)return;
-   slide(fb,{get:()=>x.at,set:at=>{x.at=at},tot:tot,P:P,tap:()=>{let was=M.fsel===x.id;selNone();if(!was)M.fsel=x.id;refresh();if(!was)sfxPrev(x.k)}})});
+   slide(fb,{armed:()=>M.fsel===x.id,get:()=>x.at,set:at=>{x.at=at},tot:tot,P:P,tap:()=>{let was=M.fsel===x.id;selNone();if(!was)M.fsel=x.id;refresh();if(!was)sfxPrev(x.k)}})});
   /* music: tap to select; a selected one can start later or stop earlier */
   let mb=tl.querySelector('.tk-mu');if(mb){mb.onclick=e=>{if(e.target.closest('.hd'))return;let was=M.msel;selNone();M.msel=!was;refresh()};
    if(M.msel)handles(mb,{start:()=>{mut();return{a:Math.max(0,M.mIn||0),b:M.mOut!=null?M.mOut:tot,left:mb.offsetLeft}},
@@ -12811,11 +12831,11 @@ const RM=[
   gesture(hd,{stop:1,block:()=>true,down:()=>{st=o.start();moved=false;SC.drag=1},move:dx=>{if(Math.abs(dx)>2)moved=true;o.move(st,dx/PPS,side)},up:()=>{SC.drag=0;if(moved)o.end();else{H.u.pop();urUi()}},cancel:()=>{SC.drag=0}});
   hd.addEventListener('click',e=>e.stopPropagation())})}
  /* slide a voice or effect clip along its layer; it snaps to the start of shots and to the white line */
- function slide(el,o){let a0=0,at=0,mv=false,snaps=o.P.segs.map(z=>z.s).concat([0]),tip=el.querySelector('s');
-  gesture(el,{stop:1,block:()=>mv,down:(x,e)=>{if(e&&e.target&&e.target.closest&&e.target.closest('.hd'))return;a0=o.get();at=a0;mv=false},
-   move:dx=>{if(!mv&&Math.abs(dx)>6){mv=true;el.classList.add('drag');SC.drag=1;mut()}if(!mv)return;at=Math.max(0,Math.min(o.tot-.2,a0+dx/PPS));for(const q of snaps.concat([PW.t]))if(Math.abs(q-at)*PPS<9){at=q;break}
+ function slide(el,o){let a0=0,at=0,mv=false,nm=false,snaps=o.P.segs.map(z=>z.s).concat([0]),tip=el.querySelector('s');
+  gesture(el,{stop:1,block:()=>mv,down:(x,e)=>{if(e&&e.target&&e.target.closest&&e.target.closest('.hd'))return;a0=o.get();at=a0;mv=false;nm=false},
+   move:dx=>{if(nm)return;if(!mv&&Math.abs(dx)>6){/* step 186: a clip moves only after a first tap selected it; otherwise the finger just scrolls */if(o.armed&&!o.armed()){nm=true;return}mv=true;el.classList.add('drag');SC.drag=1;mut()}if(!mv)return;at=Math.max(0,Math.min(o.tot-.2,a0+dx/PPS));for(const q of snaps.concat([PW.t]))if(Math.abs(q-at)*PPS<9){at=q;break}
     el.style.transform='translateX('+Math.round((at-a0)*PPS)+'px)';if(tip)tip.textContent=fmt(at)+'.'+Math.floor(at*10%10)},
-   up:()=>{el.classList.remove('drag');SC.drag=0;if(mv){o.set(at);refresh()}else o.tap()},cancel:()=>{el.style.transform='';el.classList.remove('drag');SC.drag=0}})}
+   up:()=>{el.classList.remove('drag');SC.drag=0;if(mv){o.set(at);refresh()}else if(!nm)o.tap()},cancel:()=>{el.style.transform='';el.classList.remove('drag');SC.drag=0}})}
  /* long press on a shot: it lifts and follows the finger; a gold mark shows where it will land */
  function lift(el,id,tap,P,pad){let tmr=0,lifted=false,moved=false,x0=0,dest=-1;const ins=()=>$('tkIns');
   const order=()=>M.b.concat(M.a);

@@ -3282,7 +3282,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=186;window.APP_VER='11.9';const VER=window.APP_VER;
+ window.APP_BUILD=187;window.APP_VER='12.0';const VER=window.APP_VER;
  const LNS=[['ar','العربية'],['en','English'],['fr','Français']];
  const T={
   set:["الإعدادات","Settings","Paramètres","Ajustes","Ayarlar","Einstellungen","Definições"],
@@ -11819,26 +11819,72 @@ const RM=[
   if(typeof window.homeGo==='function'&&!window.homeGo.__pg){const _hg=window.homeGo;window.homeGo=function(){if(!proOk()){payF();return}return _hg.apply(this,arguments)};window.homeGo.__pg=1}}catch(e){}},0);
 
  /* ===== 6) the tutorial, rewritten ===== */
- const TU=[[I.spark,["أهلاً بك في iDecor PRO","Welcome to iDecor PRO","Bienvenue dans iDecor PRO"],["أداة الدهّان المحترف: تلوين، عروض أسعار، ورشات وتذكيرات، في تطبيق واحد. دقيقة واحدة وتعرف كل شيء.","The professional painter's tool: colours, quotes, jobs and reminders in one app. One minute and you know it all.","L'outil du peintre professionnel : couleurs, devis, chantiers et rappels dans une seule application. Une minute pour tout connaître."]],
-  [I.pal,["لوّن جدار زبونك","Paint your client's wall","Peignez le mur du client"],["صوّر الجدار أو اختر صورة، ثم اختر اللون من الكتالوج. يرى الزبون النتيجة قبل أن يشتري علبة واحدة.","Take a photo of the wall or pick one, then choose the colour. Your client sees the result before buying a single can.","Photographiez le mur ou choisissez une photo, puis la couleur. Le client voit le résultat avant d'acheter un pot."]],
-  [I.file,["عرض سعر في دقيقة","A quote in a minute","Un devis en une minute"],["أدخل القياسات فيحسب التطبيق الكميات والسعر، ثم أرسل عرض PDF باسمك وشعارك عبر واتساب.","Enter the sizes: the app works out quantities and price, then send a PDF quote with your name and logo on WhatsApp.","Saisissez les mesures : l'application calcule quantités et prix, puis envoyez un devis PDF à votre nom sur WhatsApp."]],
-  [I.clip,["ملف الورشة","The job file","Le dossier chantier"],["صور قبل العمل، التعديلات الموقّعة، التسبيقات والمصاريف، وما بقي على الزبون: كلها في مكان واحد.","Before photos, signed changes, advances, expenses and what the client still owes, all in one place.","Photos avant, avenants signés, acomptes, dépenses et reste à payer, au même endroit."]],
-  [I.bell,["الخدمات والتذكيرات","Services and reminders","Services et rappels"],["من زر الأدوات: حاسبة الدهان والجبس، المواعيد، وتذكيرات تصلك في وقتها حتى والتطبيق مغلق.","From the tools button: paint and plaster calculators, appointments, and reminders on time even when the app is closed.","Depuis le bouton outils : calculs peinture et placo, rendez-vous et rappels à l'heure, même application fermée."]],
-  [I.eye,["وضع العرض للزبون","Show mode for clients","Mode présentation"],["من الإعدادات: أعطِ هاتفك للزبون ليتفرج على أعمالك وألوانك، دون أن يرى أسعارك وزبائنك. رمزك وحده يُنهيه.","From settings: hand your phone to the client to see your work and colours, without your prices or other clients. Only your PIN ends it.","Depuis les réglages : confiez le téléphone au client pour voir vos travaux, sans vos prix ni vos clients. Seul votre code y met fin."]]];
- const TB={skip:["تخطٍّ","Skip","Passer"],next:["التالي","Next","Suivant"],prev:["السابق","Back","Retour"],go:["ابدأ العمل","Let's start","Commencer"]};
+ /* step 186: the tutorial covers the whole app: home, studio, colours, every part of the services page, video, card, show mode.
+    Each card says where the tool is and can open it. Painter-only cards are skipped for clients. */
+ Object.assign(I,{home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  calc:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h1M12 11h1M15.5 11h0M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 14.5v3.5"/>',
+  film:'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/>',
+  cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  srch:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  plan:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h9M12 3v18M12 16h9"/>'});
+ const IOS=()=>{try{return !!window.IDECOR_IOS}catch(e){return false}};
+ const svk=k=>()=>{try{for(const g of window.SVC_GROUPS||[])for(const t of g[1])if(t[0]===k){t[1]();return}}catch(e){}try{svcOpen()}catch(e){}};
+ /* where: the words the painter sees on the buttons */
+ const W={tools:["أدوات (الزر الذهبي)","Tools (gold button)","Outils (bouton doré)"],svc:["الخدمات","Services","Services"],home:["الرئيسية","Home","Accueil"],
+  live:["تلوين مباشر","Live painting","Peinture en direct"],qk:["تلوين سريع","Quick colouring","Coloration rapide"],srch:["استكشف","Explore","Explorer"],fav:["المفضلة","Favourites","Favoris"],
+  qty:["الكميات","Quantities","Quantités"],work:["الورشة","Job","Chantier"],des:["التصميم","Design","Design"],mk:["التسويق","Marketing","Marketing"],set:["الإعدادات (الترس في الأعلى)","Settings (gear at the top)","Réglages (roue en haut)"]};
+ const TU=[
+  {i:I.spark,t:["أهلاً بك في iDecor PRO","Welcome to iDecor PRO","Bienvenue dans iDecor PRO"],
+   x:["أداة الدهّان المحترف: تلوين، كميات، عروض أسعار، ورشات، فيديو وتسويق. دقيقتان وتعرف أين كل شيء.","The professional painter's tool: colours, quantities, quotes, jobs, video and marketing. Two minutes and you know where everything is.","L'outil du peintre professionnel : couleurs, quantités, devis, chantiers, vidéo et marketing. Deux minutes pour tout situer."],
+   cx:["جرّب ألوان جدرانك على صور حقيقية قبل أن تشتري علبة واحدة. دقيقة وتعرف كل شيء.","Try colours on real photos of your walls before buying a single can. One minute and you know it all.","Essayez les couleurs sur de vraies photos de vos murs avant d'acheter un pot. Une minute suffit."]},
+  {i:I.home,t:["الواجهة الرئيسية","The home screen","L'accueil"],w:[W.home],
+   x:["10 غرف بصور حقيقية: المس لوناً فيتغيّر الحائط مع بقاء الظل، واسحب الخط لترى قبل وبعد. زر «جرّب» يفتح الغرفة في الاستوديو.","10 real room photos: tap a colour and the wall changes, shadows kept; drag the line for before / after. «Try» opens the room in the studio.","10 vraies photos : touchez une couleur et le mur change, ombres gardées ; glissez la ligne pour avant / après. « Essayer » ouvre la pièce dans le studio."]},
+  {i:I.pal,t:["لوّن جدار زبونك","Paint your client's wall","Peignez le mur du client"],w:[W.tools,W.live],c:[W.tools,W.qk],go:()=>{try{homeTile('live')}catch(e){}},
+   x:["صوّر الجدار أو اختر صورة، المس الجدار ثم اختر اللون. زر العين يقارن قبل وبعد، والحفظ يصدّر الصورة بختمك إلى معرض الهاتف.","Take a photo of the wall or pick one, tap the wall, then a colour. The eye compares before / after; Save exports the picture with your stamp to the gallery.","Photographiez le mur ou choisissez une photo, touchez le mur puis la couleur. L'œil compare avant / après ; Enregistrer exporte l'image avec votre tampon."],
+   cx:["صوّر جدارك أو اختر صورة، ثم جرّب الألوان عليها قبل أن تشتري.","Take a photo of your wall or pick one, then try colours on it before you buy.","Photographiez votre mur ou choisissez une photo, puis essayez les couleurs avant d'acheter."]},
+  {i:I.srch,t:["الألوان والكتالوجات","Colours and catalogues","Couleurs et catalogues"],w:[W.srch],go:()=>{try{openSheet('cat')}catch(e){}},
+   x:["كتالوجات iDecor وJOTUN وRAL، أو لون خاص بالرقم. القلب فوق اللوحة يضيف اللون إلى «المفضلة» لتجده بسرعة.","iDecor, JOTUN and RAL catalogues, or your own colour by its code. The heart adds a colour to «Favourites» so you find it fast.","Catalogues iDecor, JOTUN et RAL, ou une couleur par son code. Le cœur l'ajoute aux « Favoris »."]},
+  {i:I.grid,t:["صفحة الخدمات","The services page","La page Services"],w:[W.tools,W.svc],p:1,go:()=>{try{svcOpen()}catch(e){}},
+   x:["كل أدوات عملك في صفحة واحدة، وأولها بطاقة «اليوم»: ورشاتك الجارية، وما بقي لك عند الزبائن، وموعدك القادم. تحتها 4 أقسام.","All your work tools on one page. First the «Today» card: running jobs, what clients still owe you, your next appointment. Then 4 sections.","Tous vos outils sur une page. D'abord la carte « Aujourd'hui » : chantiers en cours, ce que les clients vous doivent, prochain rendez-vous. Puis 4 sections."]},
+  {i:I.calc,t:["الكميات","Quantities","Quantités"],w:[W.svc,W.qty],p:1,go:svk('qc'),
+   x:["حاسبة الدهان: اللترات والعلب والمعجون. حاسبة الجبس: الألواح والقضبان والبراغي. أدخل القياسات فقط.","Paint calculator: litres, cans and filler. Plaster calculator: boards, studs and screws. Just enter the sizes.","Calcul peinture : litres, pots et enduit. Calcul placo : plaques, rails et vis. Saisissez seulement les mesures."]},
+  {i:I.file,t:["عرض السعر","The quote","Le devis"],w:[W.svc,W.work],p:1,go:svk('proj'),
+   x:["«المشاريع وعروض السعر»: أدخل القياسات فيحسب الكميات والسعر، ثم أرسل عرض PDF باسمك وشعارك عبر واتساب.","«Projects & quotes»: enter the sizes, the app works out quantities and price, then send a PDF quote with your name and logo on WhatsApp.","« Projets & devis » : saisissez les mesures, l'app calcule quantités et prix, puis envoyez un devis PDF à votre nom sur WhatsApp."]},
+  {i:I.clip,t:["ملف الورشة والمواعيد","Job file and appointments","Dossier chantier et rendez-vous"],w:[W.svc,W.work],p:1,go:svk('apt'),
+   x:["ملف الورشة: صور، تعديلات موقّعة، تسبيقات ومصاريف وما بقي على الزبون. «المواعيد» لزيارات الزبائن، و«الملاحظات» لأفكار وقياسات سريعة.","Job file: photos, signed changes, advances, expenses and what the client still owes. «Appointments» for client visits, «Notes» for quick ideas and sizes.","Dossier chantier : photos, avenants signés, acomptes, dépenses et reste dû. « Rendez-vous » pour les visites, « Notes » pour idées et mesures rapides."]},
+  {i:I.plan,t:["التصميم","Design","Design"],w:[W.svc,W.des],p:1,go:svk('plan'),
+   x:["تلوين سريع لصورة الزبون بألوانه، والمخطط لرسم الغرف وحساب مساحاتها، وجدار ديكور بأشكال جاهزة.","Quick colouring of the client's photo, the plan to draw rooms and get their areas, and a decor wall with ready shapes.","Coloration rapide de la photo du client, le plan pour dessiner les pièces et leurs surfaces, et un mur déco à formes prêtes."]},
+  {i:I.film,t:["الفيديو للنشر","Videos to post","Vidéos à publier"],w:[W.svc,W.mk],p:1,go:svk('mont'),
+   x:["زر «Reel من فيديو» يصنع قبل وبعد جاهزاً للنشر. «المونتاج»: نص وموسيقى وصوتك وشعارك ورقمك. في الشريط: المس العنصر مرة ثم اسحبه.","«Reel from a video» makes a before / after ready to post. «Video editor»: text, music, your voice, logo and number. On the timeline: tap an item once, then drag it.","« Reel depuis une vidéo » crée un avant / après prêt à publier. « Montage » : texte, musique, votre voix, logo et numéro. Sur la frise : touchez un élément puis glissez-le."]},
+  {i:I.qr,t:["بطاقتك وأعمالك","Your card and your work","Votre carte et vos travaux"],w:[W.svc,W.mk],p:1,go:svk('card'),
+   x:["«بطاقتي الرقمية»: رمز QR يفتح رقمك وأعمالك. «سجل أعمالي»: صور ورشاتك ليراها زبائن جدد.","«My digital card»: a QR code that opens your number and your work. «My portfolio»: photos of your jobs for new clients.","« Ma carte digitale » : un QR code qui ouvre votre numéro et vos travaux. « Mes réalisations » : les photos de vos chantiers."]},
+  {i:I.eye,t:["وضع العرض والإعدادات","Show mode and settings","Mode présentation et réglages"],w:[W.set],p:1,go:()=>{try{cfgOpen()}catch(e){}},
+   x:["أعطِ هاتفك للزبون فيرى ألوانك وأعمالك دون أسعارك وزبائنك، ورمزك وحده يُنهيه. وفي الإعدادات أيضاً: النسخة الاحتياطية وقفل التطبيق برمز.","Hand your phone to the client: they see your colours and work, not your prices or clients; only your PIN ends it. Also in settings: backup and app lock.","Confiez le téléphone au client : il voit vos couleurs et travaux, pas vos prix ni vos clients ; seul votre code y met fin. Aussi : sauvegarde et verrouillage."]},
+  {i:I.bell,t:["أنت جاهز","You're ready","Vous êtes prêt"],
+   x:["زر «؟» أعلى الواجهة يعيد هذا الشرح متى شئت.","The «?» button at the top replays this guide any time.","Le bouton « ? » en haut relance ce guide à tout moment."],
+   ix:["زر «؟» أعلى الواجهة يعيد هذا الشرح متى شئت. التذكيرات والإشعارات تعمل في تطبيق أندرويد.","The «?» button at the top replays this guide any time. Reminders and notifications work in the Android app.","Le bouton « ? » en haut relance ce guide. Rappels et notifications : app Android."]}];
+ const TB={open:["افتحها الآن","Open it now","Ouvrir maintenant"],skip:["تخطٍّ","Skip","Passer"],next:["التالي","Next","Suivant"],prev:["السابق","Back","Retour"],go:["ابدأ العمل","Let's start","Commencer"]};
  window.tutStart=function(){let o=$('tu2');if(o)o.remove();let i=0;o=document.createElement('div');o.id='tu2';o.dir=rtl()?'rtl':'ltr';document.body.appendChild(o);
+  let cl=false;try{cl=localStorage.getItem('role')==='client'}catch(e){}const CS=TU.filter(c=>!(cl&&c.p));
   const done=()=>{lss('tutDone','1');o.classList.add('out');setTimeout(()=>o.remove(),250);try{if(typeof homeOn==='function'&&!homeOn()&&typeof homeShow==='function')homeShow()}catch(e){}};
-  const draw=()=>{let s=TU[i],last=i===TU.length-1;
-   o.innerHTML='<div class="tu-bx"><button class="tu-sk" data-a="s">'+L(TB.skip)+'</button><div class="tu-ic">'+SV(s[0],46)+'</div><b>'+L(s[1])+'</b><p>'+L(s[2])+'</p>'+
-    '<div class="tu-dt">'+TU.map((x,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join('')+'</div><div class="tu-r">'+(i?'<button data-a="p">'+L(TB.prev)+'</button>':'')+'<button class="tu-g" data-a="n">'+L(last?TB.go:TB.next)+'</button></div></div>'};
+  const draw=()=>{let s=CS[i],last=i===CS.length-1,w=cl&&s.c?s.c:s.w,tx=cl&&s.cx?s.cx:IOS()&&s.ix?s.ix:s.x;
+   o.innerHTML='<div class="tu-bx"><button class="tu-sk" data-a="s">'+L(TB.skip)+'</button><div class="tu-ic">'+SV(s.i,46)+'</div><b>'+L(s.t)+'</b><p>'+L(tx)+'</p>'+
+    (w?'<div class="tu-wh">'+w.map(z=>'<span>'+L(z)+'</span>').join('<em>'+(rtl()?'‹':'›')+'</em>')+'</div>':'')+
+    (s.go?'<button class="tu-op" data-a="o">'+L(TB.open)+'</button>':'')+
+    '<div class="tu-dt">'+CS.map((x,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join('')+'</div><div class="tu-r">'+(i?'<button data-a="p">'+L(TB.prev)+'</button>':'')+'<button class="tu-g" data-a="n">'+L(last?TB.go:TB.next)+'</button></div></div>'};
   draw();
-  o.onclick=e=>{let b=e.target.closest('[data-a]');if(!b)return;hp();let a=b.dataset.a;if(a==='s')return done();if(a==='p'){i=Math.max(0,i-1);draw();return}if(i>=TU.length-1)return done();i++;draw()};
+  o.onclick=e=>{let b=e.target.closest('[data-a]');if(!b)return;hp();let a=b.dataset.a;if(a==='s')return done();
+   if(a==='o'){let f=CS[i].go;lss('tutDone','1');o.remove();try{if(typeof homeOn==='function'&&!homeOn()&&typeof homeShow==='function')homeShow()}catch(x){}setTimeout(()=>{try{f()}catch(x){}},120);return}
+   if(a==='p'){i=Math.max(0,i-1);draw();return}if(i>=CS.length-1)return done();i++;draw()};
   let sx=null;o.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-  o.addEventListener('touchend',e=>{if(sx==null)return;let d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)<50)return;let fw=rtl()?d>0:d<0;if(fw&&i<TU.length-1)i++;else if(!fw&&i>0)i--;else return;draw()},{passive:true})};
+  o.addEventListener('touchend',e=>{if(sx==null)return;let d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)<50)return;let fw=rtl()?d>0:d<0;if(fw&&i<CS.length-1)i++;else if(!fw&&i>0)i--;else return;draw()},{passive:true})};
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'11.9',t:["ما الجديد في iDecor PRO","What's new in iDecor PRO","Nouveautés d'iDecor PRO"],l:[
+ const NEWS={v:'12.0',t:["ما الجديد في iDecor PRO","What's new in iDecor PRO","Nouveautés d'iDecor PRO"],l:[
+  ["شرح تعليمي جديد يغطي كل التطبيق وقسم الخدمات، وزر «افتحها الآن» يأخذك إلى الأداة. أعده من زر «؟» أعلى الواجهة","A new guide covers the whole app and the services page; «Open it now» takes you to each tool. Replay it from the «?» button","Nouveau guide de toute l'app et de la page Services ; « Ouvrir maintenant » mène à chaque outil. Relancez-le avec « ? »"],
   ["المونتاج: النص والطبقة والصوت في الشريط لا تتحرك إلا بعد لمسها مرة، فلا تُزاح خطأً وأنت تتصفح","Video editor: texts, layers and sounds on the timeline move only after one tap, so scrolling never shifts them","Montage : textes, calques et sons de la frise ne bougent qu'après un premier toucher"],
   ["صور الغرف: اللون يغطي الآن الجدار كله، بين الألواح الخشبية وخلف النبتة وحول الكراسي","Room photos: the colour now covers the whole wall, between wood slats, behind plants and around chairs","Photos des pièces : la couleur couvre tout le mur, entre les lames, derrière les plantes et autour des chaises"],
   ["الواجهة الرئيسية: 10 غرف بصور حقيقية، واللون يتغيّر على الحائط مع بقاء الظل والإضاءة","Home screen: 10 real room photos; the colour changes on the wall and keeps its light and shadows","Accueil : 10 vraies photos de pièces ; la couleur change sur le mur en gardant ombres et lumière"],
@@ -11877,6 +11923,8 @@ const RM=[
   '#tu2 .tu-sk{position:absolute;top:12px;inset-inline-end:12px;border:0;background:none;color:#94A3B8;font:inherit;font-size:13px;padding:8px}'+
   '.tu-ic{display:inline-flex;width:92px;height:92px;border-radius:28px;background:rgba(255,215,0,.12);color:#FFD700;align-items:center;justify-content:center;margin-bottom:14px}'+
   '#tu2 b,#nwO b{display:block;font-size:20px;font-weight:800;margin-bottom:8px}#tu2 p{margin:0 0 18px;color:#CBD5E1;font-size:14.5px;line-height:1.8;min-height:78px}'+
+  '#tu2 p{min-height:96px;margin-bottom:12px}#tu2 .tu-wh{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;margin:0 0 12px;font-size:12.5px;font-weight:700;color:#FDE68A}#tu2 .tu-wh span{padding:4px 10px;border-radius:10px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.28)}#tu2 .tu-wh em{font-style:normal;color:#94A3B8}'+
+  '#tu2 .tu-op{display:block;margin:0 auto 14px;padding:8px 18px;border-radius:12px;border:1px solid rgba(255,215,0,.45);background:none;color:#FFD700;font:inherit;font-weight:800;font-size:13.5px}'+
   '#tu2 .tu-dt{display:flex;justify-content:center;gap:6px;margin-bottom:16px}#tu2 .tu-dt i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.2);transition:width .2s}#tu2 .tu-dt i.on{width:22px;background:#FFD700}'+
   '#tu2 .tu-r{display:flex;gap:8px}#tu2 .tu-r button,#nwO .nw-bx>button{flex:1;height:50px;display:flex;align-items:center;justify-content:center;padding:0;margin:0;line-height:1.2;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#22222A;color:#E5E7EB;font:inherit;font-weight:800;font-size:15px}#tu2 .tu-r button.tu-g,#nwO .nw-bx>button.tu-g{background:#FFD700;color:#1A1400;border:0}#nwO .nw-bx>button{width:100%}'+
   '#nwO ul{list-style:none;padding:0;margin:4px 0 18px;text-align:start}#nwO li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px;line-height:1.6;color:#E2E8F0}#nwO li i{flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:#FFD700}';

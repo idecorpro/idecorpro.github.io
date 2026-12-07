@@ -11303,7 +11303,7 @@ const RM=[
   bat:["لم تصلك الإشعارات؟ اسمح للتطبيق بالعمل في الخلفية","Not receiving them? Let the app run in the background","Rien reçu ? Autorisez l'app en arrière-plan"],
   batH:["في إعدادات التطبيق: البطارية ← السماح بالعمل في الخلفية، وفعّل التشغيل التلقائي إن وُجد.","In the app settings: Battery → allow background activity, and turn on auto-start if your phone has it.","Dans les réglages de l'app : Batterie → autoriser l'arrière-plan, et activez le démarrage auto s'il existe."],
   test:["تجربة إشعار","Send a test","Tester"],testT:["iDecor PRO","iDecor PRO","iDecor PRO"],testB:["الإشعارات تعمل على هاتفك","Notifications work on your phone","Les notifications fonctionnent"],
-  noNat:["هذه الميزة تحتاج آخر نسخة من التطبيق","This needs the latest app version","Nécessite la dernière version de l'app"],
+  noNat:["الإشعارات متوفرة في تطبيق أندرويد فقط","Notifications are available in the Android app only","Les notifications sont disponibles uniquement dans l'app Android"],
   askT:["فعّل الإشعارات","Turn on notifications","Activez les notifications"],
   askB:["ليصلك تنبيه عند صدور تحديث جديد، وقبل انتهاء اشتراكك، وبمواعيد ورشاتك وتحصيل الدفعات — حتى والتطبيق مغلق.","Get told about new updates, before your subscription ends, and about your job dates and payments — even when the app is closed.","Soyez prévenu des mises à jour, avant la fin de l'abonnement, et des dates de chantier et paiements — même app fermée."],
   askBc:["ليصلك تنبيه عند صدور تحديث جديد للتطبيق.","Get told when a new update is out.","Soyez prévenu des nouvelles mises à jour."],

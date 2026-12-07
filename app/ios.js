@@ -9,8 +9,8 @@
  var SV=+((ua.match(/Version\/(\d+)/)||[])[1]||0);
  var TX=function(a){try{var l=localStorage.getItem('lang');if(/^(ar|fr|en)$/.test(l))lang=l}catch(e){}return lang==='fr'?a[2]:lang==='en'?a[1]:a[0]};
 
- /* ---- no APK update offers here: the web version updates itself ---- */
- var F0=window.fetch;if(F0)window.fetch=function(u,o){var s=String(u&&u.url||u);if(/idecor-releases\/[^?]*version(_beta)?\.json/.test(s))return Promise.resolve(new Response('{"build":0}',{headers:{'Content-Type':'application/json'}}));return F0.apply(this,arguments)};
+ /* ---- no APK update offers here: the web version updates itself (v4: «Check now» answers «latest», not «can't connect») ---- */
+ var F0=window.fetch;if(F0)window.fetch=function(u,o){var s=String(u&&u.url||u);if(/idecor-releases\/[^?]*version(_beta)?\.json/.test(s))return Promise.resolve(new Response(JSON.stringify({build:+window.APP_BUILD||0,version:String(window.APP_VER||'')}),{headers:{'Content-Type':'application/json'}}));return F0.apply(this,arguments)};
 
  /* ---- storage ---- */
  var P={},G={},GT={},GO=[],ready=false,waits=[];

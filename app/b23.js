@@ -3282,7 +3282,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=184;window.APP_VER='11.7';const VER=window.APP_VER;
+ window.APP_BUILD=185;window.APP_VER='11.8';const VER=window.APP_VER;
  const LNS=[['ar','العربية'],['en','English'],['fr','Français']];
  const T={
   set:["الإعدادات","Settings","Paramètres","Ajustes","Ayarlar","Einstellungen","Definições"],
@@ -11819,7 +11819,8 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'11.7',t:["ما الجديد في iDecor PRO","What's new in iDecor PRO","Nouveautés d'iDecor PRO"],l:[
+ const NEWS={v:'11.8',t:["ما الجديد في iDecor PRO","What's new in iDecor PRO","Nouveautés d'iDecor PRO"],l:[
+  ["صور الغرف: اللون يغطي الآن الجدار كله، بين الألواح الخشبية وخلف النبتة وحول الكراسي","Room photos: the colour now covers the whole wall, between wood slats, behind plants and around chairs","Photos des pièces : la couleur couvre tout le mur, entre les lames, derrière les plantes et autour des chaises"],
   ["الواجهة الرئيسية: 10 غرف بصور حقيقية، واللون يتغيّر على الحائط مع بقاء الظل والإضاءة","Home screen: 10 real room photos; the colour changes on the wall and keeps its light and shadows","Accueil : 10 vraies photos de pièces ; la couleur change sur le mur en gardant ombres et lumière"],
   ["زر «جرّب» يفتح الصورة الحقيقية في الاستوديو مباشرة","«Try» opens the real photo straight in the studio","« Essayer » ouvre la vraie photo directement dans le studio"],
   ["المونتاج: اسحب النص أو الطبقة مباشرة لتحريكها؛ الفيديو يتحرك فقط بعد لمسه لتحديده","Video editor: drag a text or a layer straight away; the video moves only after you tap it","Montage : glissez directement un texte ou un calque ; la vidéo ne bouge qu'après l'avoir touchée"],

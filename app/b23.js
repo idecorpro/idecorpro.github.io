@@ -3282,7 +3282,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=187;window.APP_VER='12.0';const VER=window.APP_VER;
+ window.APP_BUILD=188;window.APP_VER='1.0';const VER=window.APP_VER;
  const LNS=[['ar','العربية'],['en','English'],['fr','Français']];
  const T={
   set:["الإعدادات","Settings","Paramètres","Ajustes","Ayarlar","Einstellungen","Definições"],
@@ -9145,6 +9145,8 @@ const RM=[
    rs.sort((p,q)=>q.d<p.d?-1:q.d>p.d?1:0);let last=rs.find(x=>!x.pre)||rs[0]||null;
    d={t:Date.now(),tot:rs.reduce((s2,x)=>s2+x.n,0),last:last?{v:last.v,n:last.n}:null,rs:rs};lss('admDl',JSON.stringify(d));DLB=0;draw(0)}catch(e){DLB=0;draw(2)}}
  window.admPanel=panel;
+ /* step 188: true only while the admin is unlocked (code + password) in this session */
+ window.admUnl=()=>{try{return !!(codeOk()&&UNL)}catch(e){return false}};
  /* ---- hidden door: hold the version line at the bottom of settings for 2 seconds ---- */
  if(typeof window.cfgOpen==='function'){const _c=window.cfgOpen;window.cfgOpen=function(){let r=_c.apply(this,arguments);try{let c=document.querySelector('#sheet .cfg');if(c&&!$('admV')){
    let v=document.querySelector('#sheet .ver');if(!v){v=document.createElement('div');v.style.cssText='text-align:center;font-size:11.5px;color:#64748B;padding:18px 0 6px';v.dir='ltr';v.textContent='iDecor PRO '+(window.APP_VER||'');c.appendChild(v)}v.id='admV';v.style.userSelect='none';v.style.webkitUserSelect='none';v.style.webkitTouchCallout='none';let tm=null;const stop=()=>clearTimeout(tm);
@@ -11883,16 +11885,12 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'12.0',t:["ما الجديد في iDecor PRO","What's new in iDecor PRO","Nouveautés d'iDecor PRO"],l:[
-  ["شرح تعليمي جديد يغطي كل التطبيق وقسم الخدمات، وزر «افتحها الآن» يأخذك إلى الأداة. أعده من زر «؟» أعلى الواجهة","A new guide covers the whole app and the services page; «Open it now» takes you to each tool. Replay it from the «?» button","Nouveau guide de toute l'app et de la page Services ; « Ouvrir maintenant » mène à chaque outil. Relancez-le avec « ? »"],
-  ["المونتاج: النص والطبقة والصوت في الشريط لا تتحرك إلا بعد لمسها مرة، فلا تُزاح خطأً وأنت تتصفح","Video editor: texts, layers and sounds on the timeline move only after one tap, so scrolling never shifts them","Montage : textes, calques et sons de la frise ne bougent qu'après un premier toucher"],
-  ["صور الغرف: اللون يغطي الآن الجدار كله، بين الألواح الخشبية وخلف النبتة وحول الكراسي","Room photos: the colour now covers the whole wall, between wood slats, behind plants and around chairs","Photos des pièces : la couleur couvre tout le mur, entre les lames, derrière les plantes et autour des chaises"],
-  ["الواجهة الرئيسية: 10 غرف بصور حقيقية، واللون يتغيّر على الحائط مع بقاء الظل والإضاءة","Home screen: 10 real room photos; the colour changes on the wall and keeps its light and shadows","Accueil : 10 vraies photos de pièces ; la couleur change sur le mur en gardant ombres et lumière"],
-  ["زر «جرّب» يفتح الصورة الحقيقية في الاستوديو مباشرة","«Try» opens the real photo straight in the studio","« Essayer » ouvre la vraie photo directement dans le studio"],
-  ["المونتاج: اسحب النص أو الطبقة مباشرة لتحريكها؛ الفيديو يتحرك فقط بعد لمسه لتحديده","Video editor: drag a text or a layer straight away; the video moves only after you tap it","Montage : glissez directement un texte ou un calque ; la vidéo ne bouge qu'après l'avoir touchée"],
-  ["المس شعارك ورقمك فوق الفيديو لتغيير شكله: 6 قوالب، وحرّكه وكبّره كما تحب","Tap your logo & number on the video to change its design: 6 designs, move and resize it","Touchez votre logo et numéro sur la vidéo pour changer son style : 6 modèles, déplacez et agrandissez"],
-  ["«الترتيب»: ضع أي نص أو طبقة في المقدمة أو المؤخرة، وأخفِ ما لا تريد دون حذفه","«Order»: bring any text or layer to the front or back, hide items without deleting them","« Ordre » : premier plan ou arrière-plan pour chaque texte ou calque, masquez sans supprimer"],
-  ["طبقات: صورة أو فيديو فوق الفيديو، تمويه للخصوصية، وQR بطاقتك؛ و«سكربتي» يظهر أمامك وأنت تسجّل صوتك","Layers: picture or video on top, privacy blur and your card QR; «My script» shows while you record your voice","Calques : image ou vidéo par-dessus, flou, QR de votre carte ; « Mon script » s'affiche pendant l'enregistrement"]],ok:["حسناً","OK","OK"]};
+ const NEWS={v:'1.0',t:["iDecor PRO · نسخة الإطلاق","iDecor PRO · launch version","iDecor PRO · version de lancement"],l:[
+  ["مرحباً بك في iDecor PRO 1.0، النسخة الرسمية للدهّانين والبلاكيست","Welcome to iDecor PRO 1.0, the official version for painters and drywall pros","Bienvenue dans iDecor PRO 1.0, la version officielle pour peintres et plaquistes"],
+  ["لوّن جدار زبونك على صورته، أو على 10 غرف حقيقية في الواجهة","Paint your client's wall on their own photo, or on 10 real rooms on the home screen","Peignez le mur du client sur sa photo, ou sur 10 vraies pièces à l'accueil"],
+  ["حاسبة الدهان والجبس، عروض السعر PDF، ملف الورشة والمواعيد في صفحة الخدمات","Paint and drywall calculators, PDF quotes, job file and appointments on the services page","Calculs peinture et placo, devis PDF, dossier chantier et rendez-vous dans Services"],
+  ["مونتاج قبل وبعد وبطاقتك الرقمية بـ QR لتروّج لعملك","Before / after video editor and your QR digital card to promote your work","Montage avant / après et carte digitale QR pour promouvoir votre travail"],
+  ["الشرح التعليمي في زر «؟» أعلى الواجهة","The guide is on the «?» button at the top","Le guide est sur le bouton « ? » en haut"]],ok:["حسناً","OK","OK"]};
  function news(){let b=+(window.APP_BUILD||0),last=+lsg('lastBuild','0');
   if(!last){lss('lastBuild',String(b));if(!lsg('privOK',''))return;last=b-1}
   if(last>=b)return;if($('tu2')||$('prvG')||$('welO')||$('roleO')){setTimeout(news,3000);return}lss('lastBuild',String(b));
@@ -12689,7 +12687,9 @@ const RM=[
   VO.rec=null;VO.nat=false;VO.state='idle';refresh()}
  async function webMic(){const tries=[{echoCancellation:true,noiseSuppression:true,autoGainControl:true},true];let last=null;
   for(const a of tries){try{return await navigator.mediaDevices.getUserMedia({audio:a,video:false})}catch(e){last=e}}throw last||new Error('mic')}
- const endT=()=>{let P=plan();return P.main+(K()?K().ENDMS/1000:4)};
+ /* step 188: the admin may export without the end card */
+ const ENDS=()=>{try{if(window.__cards&&__cards.off&&__cards.off())return 0}catch(e){}return K()?K().ENDMS/1000:4};
+ const endT=()=>{let P=plan();return P.main+ENDS()};
  async function voStart(){if(VO.state!=='idle'||M.busy)return;if(M.vos.length>=MAXV){try{toast(L(T.max10))}catch(e){}return}let P=plan();if(!P.segs.length)return;
   let t0=PW.t>=P.main-.3?0:Math.max(0,PW.t);pvStop();VO.err='';VO.start=t0;VO.state='wait';VO.cnt=3;panel();
   if(!(await micReady())){VO.state='idle';VO.err=L(T.micNo);panel();return}
@@ -12758,7 +12758,7 @@ const RM=[
  function back(){let o=$('rvO');if(!o||!o.classList.contains('mt'))return false;if(M.busy){M.stop=true;return true}if(VO.state==='rec'){voStop();return true}
   for(const id of ['mtR','mtP']){let x=$(id);if(x){if(id==='mtR'){let v=x.querySelector('video');try{v.pause()}catch(e){}try{URL.revokeObjectURL(x.__u)}catch(e){}}x.remove();return true}}
   if(PW.on){pvStop();return true}if(M.tab){closeSheet();return true}if(M.sel||M.cut){M.sel=null;M.cut=null;refresh();return true}exit();return true}
- const total=()=>{let P=plan();return P.main+(K()?K().ENDMS/1000:4)};
+ const total=()=>{let P=plan();return P.main+ENDS()};
  const TABS=[{id:'shots',n:T.shots,ic:IC.shots},{id:'trans',n:T.trans,ic:IC.trans},{id:'mus',n:T.mus,ic:IC.mus},{id:'voice',n:T.voice,ic:IC.mic},{id:'card',n:T.card,ic:IC.card}];
  /* ---------- the timeline, CapCut-like: the white line stays in the middle, the layers slide under it.
     Layers: video, voice-over, sound effects, music. A selected clip gets two handles to lengthen or shorten it;
@@ -12789,13 +12789,13 @@ const RM=[
  function undo(redo){let A=redo?H.r:H.u,B=redo?H.u:H.r;if(SC.drag)return;if(!A.length||VO.state!=="idle")return;pvStop();B.push(snap());rest(A.pop());urUi();if(M.tab&&M.tab!=='trans'&&M.tab!=='mus'&&M.tab!=='voice'&&M.tab!=='sfx')closeSheet();refresh();pvStill(Math.min(PW.t,Math.max(0,plan().main-.01)))}
  function selNone(){M.ftsel=false;M.lsel=null;M.sel=null;M.vsel=null;M.fsel=null;M.msel=false;M.cut=null;M.tsel=null}
  /* ---------- drawing the layers ---------- */
- function timeline(){let tl=$('mtTl');if(!tl)return;let P=plan(),E=K()?K().ENDMS/1000:4,tot=P.main+E,pps=PPS,pad=padOf(tl),X=t=>Math.round(pad+t*pps),W=Math.round(tot*pps+2*pad);
+ function timeline(){let tl=$('mtTl');if(!tl)return;let P=plan(),E=ENDS(),tot=P.main+E,pps=PPS,pad=padOf(tl),X=t=>Math.round(pad+t*pps),W=Math.round(tot*pps+2*pad);
   const HD='<i class="hd l"></i><i class="hd r"></i>';
   let XA=M.vos.some(v=>v.xa),LY=M.lay.length>0,h='<div class="tk-in" style="width:'+W+'px"><div class="tk-ru" id="tkRu">';
   let tk=pps<14?5:pps<28?2:1,lb=pps<14?20:pps<28?10:5;for(let s=0;s<=Math.ceil(tot);s+=tk)h+='<i style="left:'+X(s)+'px"'+(s%lb?'':' class="b"')+'>'+(s%lb?'':s+'s')+'</i>';h+='</div><div class="tk-r tk-v">';
   if(!P.segs.length)h+='<span class="tk-e" style="left:'+(pad+8)+'px">'+L(T.empty)+'</span>';
   P.segs.forEach((sg,i)=>{let x=sg.it,on=M.sel&&M.sel.id===x.id;h+='<div class="tk-c '+(P.fa>0?(sg.sec?'af':'bf'):'')+(on?' on':'')+'" data-k="'+(sg.sec?'a':'b')+'" data-id="'+x.id+'" style="left:'+(X(sg.s)+1)+'px;width:'+Math.max(8,Math.round(sg.d*pps)-2)+'px;'+(x.th?'background-image:url('+x.th+')':'')+'"><em>'+(i+1)+'</em>'+(x.kind==='vid'?'<u>'+IC.play+'</u>':'')+(x.kind==='vid'&&(x.cv||(x.sp||1)!==1)?'<var>'+IC.spd+(x.cv?'':x.sp+'x')+'</var>':'')+(x.kind==='vid'&&(M.muteAll||x.vol===0)?'<var class="m">'+IC.muted+'</var>':'')+(on?'<s>'+sg.d.toFixed(1)+'s</s>'+HD:'')+'</div>'});
-  if(P.segs.length)h+='<div class="tk-end" style="left:'+(X(P.main)+1)+'px;width:'+(Math.round(E*pps)-2)+'px" data-go="card">'+IC.card+'</div>';
+  if(P.segs.length&&E>0)h+='<div class="tk-end" style="left:'+(X(P.main)+1)+'px;width:'+(Math.round(E*pps)-2)+'px" data-go="card">'+IC.card+'</div>';
   P.segs.forEach((sg,i)=>{if(i===0)return;let id=i===P.fa?'ba':sg.it.id;h+='<button class="tk-x'+(i===P.fa?' ba':'')+(M.cut===id?' on':'')+'" data-cut="'+id+'" style="left:'+(X(sg.s)-(i===P.fa?15:12))+'px">'+trIc(sg.tr)+'</button>'});
   h+='<i class="tk-ins" id="tkIns"></i></div>';
   /* step 182: the audio taken out of a clip sits right under that clip */
@@ -12859,7 +12859,7 @@ const RM=[
   /* scrolling = moving the playhead */
   if(!tl.__sc){tl.__sc=1;tl.addEventListener('scroll',()=>{if(Math.abs(tl.scrollLeft-SC.set)<=1){SC.set=-1;return}SC.set=-1;if(VO.state==='rec'||SC.drag)return;if(PW.on)pvStop();
     cancelAnimationFrame(SC.raf);SC.raf=requestAnimationFrame(()=>{let Q=plan();if(!Q.segs.length)return;let t=Math.max(0,tl.scrollLeft/PPS);SC.user=1;
-     if(t>=Q.main){PW.t=Q.main;CV.on=0;let tm=$('mtTm');if(tm)tm.textContent=fmt(Q.main)+' / '+fmt(Q.main);pvCardAt(Math.min(1,(t-Q.main)/((K()?K().ENDMS:4000)/1000)))}else pvStill(t);SC.user=0;if(M.tab==='voice'&&VO.state==='idle')panel()})},{passive:true});
+     if(t>=Q.main){PW.t=Q.main;CV.on=0;let tm=$('mtTm');if(tm)tm.textContent=fmt(Q.main)+' / '+fmt(Q.main);if(ENDS())pvCardAt(Math.min(1,(t-Q.main)/((K()?K().ENDMS:4000)/1000)))}else pvStill(t);SC.user=0;if(M.tab==='voice'&&VO.state==='idle')panel()})},{passive:true});
    tl.addEventListener('touchstart',()=>{if(PW.on&&VO.state!=='rec'){pvStop();PW.res=1}},{passive:true});
    /* two fingers: zoom the layers in or out, the white line keeps its time (stretched while the fingers move, redrawn when they lift) */
    const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
@@ -13255,17 +13255,17 @@ const RM=[
    await sync(sg,t-sg.s,false);await layEnc(t);frame(g,P,t);await put();if(j%5===0){pg.drawImage(rc,0,0,270,480);prog(.88*j/N);await sleep(0)}}
   pauseAll();if(M.stop||err){try{enc.close()}catch(e){}throw new Error(err?String(err):'stop')}
   let l=document.createElement('canvas');l.width=rc.width;l.height=rc.height;l.getContext('2d').drawImage(rc,0,0);X.R.last=l;X.R.clean=lastFrame(P);
-  let E=Math.round(k.ENDMS/1000*FPS);for(let j=0;j<=E&&!M.stop;j++){endInto(g,j/E);await put();if(j%6===0){pg.drawImage(rc,0,0,270,480);prog(.88+.1*j/E);await sleep(0)}}
+  let E=Math.round(ENDS()*FPS);if(E>0)for(let j=0;j<=E&&!M.stop;j++){endInto(g,j/E);await put();if(j%6===0){pg.drawImage(rc,0,0,270,480);prog(.88+.1*j/E);await sleep(0)}}
   try{await enc.flush()}catch(e){}try{enc.close()}catch(e){}
   if(M.stop)throw new Error('stop');if(err||!desc||!chunks.length)throw new Error(err?String(err):'encode');
-  let au=null,cl=clipAud(P);if(((M.mus&&M.mus!=='none')||M.vos.length||M.sfx.length||cl.length)&&window.__rvAudio){try{prog(.99,L(T.musA));au=await __rvAudio.track(M.mus||'none',P.main,k.ENDMS/1000,{wipe:P.fa>0?Math.max(0,P.A0):null,wl:P.bad||.5,seed:M.mseed,voices:M.vos,duck:M.duck,file:M.mfile,sfx:M.sfx,mIn:M.mIn,mOut:M.mOut,clips:cl})}catch(e){au=null}}
+  let au=null,cl=clipAud(P);if(((M.mus&&M.mus!=='none')||M.vos.length||M.sfx.length||cl.length)&&window.__rvAudio){try{prog(.99,L(T.musA));au=await __rvAudio.track(M.mus||'none',P.main,ENDS(),{wipe:P.fa>0?Math.max(0,P.A0):null,wl:P.bad||.5,seed:M.mseed,voices:M.vos,duck:M.duck,file:M.mfile,sfx:M.sfx,mIn:M.mIn,mOut:M.mOut,clips:cl})}catch(e){au=null}}
   return window.__rvMp4(chunks,desc,rc.width,rc.height,FPS,au)}
  /* older phones without the video encoder: record the canvas in real time (no music in this case) */
  function renderRec(pg){return new Promise((res,rej)=>{let X=prepRun(),k=X.k,P=X.P,g=X.g,rc=X.rc;if(!rc.captureStream||!window.MediaRecorder)return rej(new Error('rec'));
   let st=rc.captureStream(FPS),mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
   let ch=[],mr=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:8000000}:{videoBitsPerSecond:8000000});mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
   mr.onstop=()=>{pauseAll();if(M.stop)return rej(new Error('stop'));res(new Blob(ch,{type:mt||'video/webm'}))};
-  let t0=0,E=k.ENDMS/1000,endShot=false;
+  let t0=0,E=ENDS(),endShot=false;
   const tick=()=>{let t=(performance.now()-t0)/1000;if(M.stop){mr.stop();return}
    if(t<P.main){pvSync(P,t,true);frame(g,P,t);prog(.9*t/P.main)}
    else if(t<P.main+E){if(!endShot){endShot=true;pauseAll();let l=document.createElement('canvas');l.width=rc.width;l.height=rc.height;l.getContext('2d').drawImage(rc,0,0);X.R.last=l;X.R.clean=lastFrame(P)}endInto(g,(t-P.main)/E);prog(.9+.1*(t-P.main)/E)}
@@ -13311,7 +13311,7 @@ const RM=[
 (function(){try{
  const LI6={ar:0,en:1,fr:2};const L=a=>{try{return a[LI6[LANG]]!=null?a[LI6[LANG]]:a[1]}catch(e){return a[1]}};
  const BG=R=>R&&(R.clean||R.last),RW=1080,RH=1920,cl=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
- const T={gold:["ذهبية iDecor","iDecor gold","Or iDecor"],gold0:["ذهبية بدون معلومات","Gold, no details","Or sans infos"],clean:["بيضاء أنيقة","Clean white","Blanc épuré"],bold:["إعلانية جريئة","Bold advert","Pub audacieuse"],
+ const T={gold:["ذهبية iDecor","iDecor gold","Or iDecor"],gold0:["ذهبية بدون معلومات","Gold, no details","Or sans infos"],none:["بدون بطاقة نهاية","No end card","Sans carte de fin"],clean:["بيضاء أنيقة","Clean white","Blanc épuré"],bold:["إعلانية جريئة","Bold advert","Pub audacieuse"],
   lux:["فاخرة","Luxe","Luxe"],photo:["صورة وزجاج","Photo & glass","Photo & verre"],
   tag:["دهان وديكور","Painting & decoration","Peinture & décoration"],cta:["للتواصل والحجز","Call to book","Appelez pour réserver"],now:["اتصل الآن","Call now","Appelez"],
   yrs:[y=>"خبرة "+y+" سنة",y=>y+" years of experience",y=>y+" ans d'expérience"],warr:[y=>"ضمان "+y,y=>y+" warranty",y=>"Garantie "+y],
@@ -13385,13 +13385,18 @@ const RM=[
    tx(g,p.n||'iDecor PRO',tx0,y+92,60,'800','#FFFFFF',mw,al);tx(g,lineTag(p)+(p.city?'  ·  '+p.city:''),tx0,y+152,34,'600','#E5E7EB',mw,al);
    if(p.ph){rr(g,X+40,y+250,W-80,130,65);g.fillStyle='#FFD200';g.fill();phoneIc(g,RW/2-250,y+315,44,'#111');tx(g,p.ph,RW/2+30,y+317,62,'800','#111111',460,'center',1)}
    else tx(g,L(T.set),RW/2,y+315,32,'600','#FFFFFF',W-100);g.restore()}};
- function sel(){try{let v=localStorage.getItem('cardTpl');return LIST.indexOf(v)>=0?v:'gold'}catch(e){return'gold'}}
+ /* step 188: «no end card» exists for the admin only (unlocked this session); for anyone else a saved 'none' means the normal gold card */
+ const ADM=()=>{try{return !!(window.admUnl&&admUnl())}catch(e){return false}};
+ const lst=()=>ADM()?LIST.concat('none'):LIST;
+ function sel(){try{let v=localStorage.getItem('cardTpl');if(v==='none')return ADM()?'none':'gold';return LIST.indexOf(v)>=0?v:'gold'}catch(e){return'gold'}}
  function set(v){try{localStorage.setItem('cardTpl',v)}catch(e){}}
  /* the Reel and the montage call window.__RK.endCard: the chosen card replaces the gold one */
  function hook(){let K=window.__RK;if(!K||K.__cards)return!!K;let gold0=K.endCard;K.__cards=1;K.endCardGold=gold0;
-  K.endCard=function(g,k){let s=sel();if(s==='gold0'){K.R.anon=1;try{return gold0.apply(this,arguments)}finally{K.R.anon=0}}if(s==='gold'||!D[s])return gold0.apply(this,arguments);try{D[s](g,k,K.R)}catch(e){return gold0.apply(this,arguments)}};return true}
+  K.endCard=function(g,k){let s=sel();if(s==='none')s='gold0';if(s==='gold0'){K.R.anon=1;try{return gold0.apply(this,arguments)}finally{K.R.anon=0}}if(s==='gold'||!D[s])return gold0.apply(this,arguments);try{D[s](g,k,K.R)}catch(e){return gold0.apply(this,arguments)}};return true}
  if(!hook()){let n=0,iv=setInterval(()=>{if(hook()||++n>40)clearInterval(iv)},500)}
- window.__cards={list:LIST,name:id=>L(T[id]||T.gold),sel:sel,set:set,draw:(id,g,k,R)=>{let K=window.__RK;if(id==='gold'||id==='gold0'||!D[id]){if(K&&K.endCardGold){let o=K.R.last;K.R.last=R&&R.last||o;K.R.anon=id==='gold0'?1:0;try{K.endCardGold(g,k)}finally{K.R.anon=0;K.R.last=o}}}else D[id](g,k,R)}};
+ window.__cards={get list(){return lst()},off:()=>sel()==='none',name:id=>L(T[id]||T.gold),sel:sel,set:set,draw:(id,g,k,R)=>{let K=window.__RK;
+  if(id==='none'){let W=K?K.RW:1080,H=K?K.RH:1920,lf=R&&R.last;g.save();g.fillStyle='#000';g.fillRect(0,0,W,H);if(lf)try{g.globalAlpha=.35;g.drawImage(lf,0,0,W,H);g.globalAlpha=1}catch(e){}
+   g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=6;g.setLineDash([26,18]);g.strokeRect(70,70,W-140,H-140);g.setLineDash([]);g.fillStyle='#FFFFFF';g.font='800 64px AppFont,AppLatin,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(L(T.none),W/2,H/2);g.restore();return}if(id==='gold'||id==='gold0'||!D[id]){if(K&&K.endCardGold){let o=K.R.last;K.R.last=R&&R.last||o;K.R.anon=id==='gold0'?1:0;try{K.endCardGold(g,k)}finally{K.R.anon=0;K.R.last=o}}}else D[id](g,k,R)}};
 }catch(e){(window.__iErr=window.__iErr||[]).push('step168c:'+e)}})();
 
 /* ---------- step 175 (10.8): admin publishing forms ----------

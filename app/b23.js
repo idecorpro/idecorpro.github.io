@@ -3300,8 +3300,11 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=199;window.APP_VER='1.6.1';
+ window.APP_BUILD=200;window.APP_VER='1.6.2';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
+/* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
+window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
+window.__yrX=n=>{let a=0;try{a=LANG==='ar'}catch(e){}return a?'خبرة '+__yrA(n):null};
 window.__pjD=(()=>{let t=0,v={};return()=>{let n=performance.now();if(n-t>800){t=n;try{v=JSON.parse(localStorage.getItem('pjDef')||'{}')||{}}catch(e){v={}}}return v}})();const VER=window.APP_VER;
  const LNS=[['ar','العربية'],['en','English'],['fr','Français']];
  const T={
@@ -3980,9 +3983,9 @@ window.DZGEO={w:[[1,"أدرار","Adrar"],[2,"الشلف","Chlef"],[3,"الأغ�
   let h='<div class="prf">';
   if(!cl){const slot=(img,fn,lab,round)=>'<button class="pslot'+(round?' rd':'')+'" onclick="'+fn+'">'+(img?'<img src="'+img+'">':ic(round?'user':'gallery',30))+'<span class="cam">'+ic('camera',13)+'</span></button><small>'+L(lab)+'</small>';
    h+='<div class="phd2"><div class="pslots"><div>'+slot(d.pPhoto,'prfPhoto()',T.myPh,1)+'</div><div>'+slot(d.pLogo,'prfLogo()',T.shopL,0)+'</div></div>'+
-    '<b>'+esc(nm||L(T.bizT))+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'<div><span class="bdg">'+ic('paint',12)+' '+L(T.painter)+'</span>'+(d.pYears?' <span class="bdg g">'+esc(d.pYears)+' '+L(T.yrU)+'</span>':'')+'</div></div>'}
+    '<b>'+esc(nm||L(T.bizT))+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'<div><span class="bdg">'+ic('paint',12)+' '+L(T.painter)+'</span>'+(d.pYears?' <span class="bdg g">'+esc((window.__yrX&&__yrX(d.pYears))||d.pYears+' '+L(T.yrU))+'</span>':'')+'</div></div>'}
   else h+='<div class="phd"><button class="av'+(pic?'':' in')+'" onclick="'+(cl?'prfPhoto()':'prfLogo()')+'">'+(pic?'<img src="'+pic+'"'+(cl?' style="object-fit:cover"':'')+'>':ic(cl?'user':'gallery',28))+'<span class="cam">'+ic('camera',13)+'</span></button>'+
-   '<div class="pn"><b>'+esc(nm||L(cl?T.meT:T.bizT))+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+(pic?'':'<small style="color:#FFD700">'+L(cl?T.photoT:T.logoT)+'</small>')+'<span class="bdg">'+ic(cl?'user':'paint',12)+' '+L(cl?T.client:T.painter)+'</span>'+(!cl&&d.pYears?' <span class="bdg g">'+esc(d.pYears)+' '+L(T.yrU)+'</span>':'')+'</div></div>';
+   '<div class="pn"><b>'+esc(nm||L(cl?T.meT:T.bizT))+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+(pic?'':'<small style="color:#FFD700">'+L(cl?T.photoT:T.logoT)+'</small>')+'<span class="bdg">'+ic(cl?'user':'paint',12)+' '+L(cl?T.client:T.painter)+'</span>'+(!cl&&d.pYears?' <span class="bdg g">'+esc((window.__yrX&&__yrX(d.pYears))||d.pYears+' '+L(T.yrU))+'</span>':'')+'</div></div>';
   h+='<div class="cp"><div><span>'+L(T.comp)+'</span><b>'+(c>=100?L(T.done):c+'%')+'</b></div><div class="bar"><i style="width:'+c+'%"></i></div></div>';
   h+='<div class="hnt">'+L(cl?T.hintC:T.hintP)+'</div>';
   const sigBox=hint=>'<div class="sgw"><span class="ln"></span><canvas id="pf_sig"></canvas></div><div class="sgh"><span>'+L(hint)+'</span><button class="btn" id="pf_sgc" onclick="prfSigClr()">'+L(T.clr)+'</button><button class="btn act" id="pf_sge" style="display:none" onclick="prfSigEdit(this)">✎ '+L(T.sgEd)+'</button></div>';
@@ -4243,7 +4246,7 @@ window.DZGEO={w:[[1,"أدرار","Adrar"],[2,"الشلف","Chlef"],[3,"الأغ�
   const logoBox=(cx)=>{let s=Math.min((S-40)/lg.width,(S-40)/lg.height),w=lg.width*s,h=lg.height*s;g.fillStyle='#fff';rr(cx-S/2,y,S,S,32);g.fill();g.drawImage(lg,cx-w/2,y+S/2-h/2,w,h)};
   if(lg&&(ph||d.pOwner)){let a=W/2-S/2-28,b=W/2+S/2+28;circ(ph,rtl?b:a);logoBox(rtl?a:b)}else if(lg)logoBox(W/2);else circ(ph,W/2);y+=S+80;
   txt(d.pOwner||d.pName,W/2,y,F(700,68),'#FFFFFF','center',W-120);y+=56;
-  let sub=[d.pOwner&&d.pName?d.pName:'',d.pYears?d.pYears+' '+L(T.yrs):''].filter(Boolean).map(x=>'\u2068'+x+'\u2069').join('  ·  ');if(sub){txt(sub,W/2,y,F(700,36),'#FFD700','center',W-120);y+=40}
+  let sub=[d.pOwner&&d.pName?d.pName:'',d.pYears?((window.__yrX&&__yrX(d.pYears))||d.pYears+' '+L(T.yrs)):''].filter(Boolean).map(x=>'\u2068'+x+'\u2069').join('  ·  ');if(sub){txt(sub,W/2,y,F(700,36),'#FFD700','center',W-120);y+=40}
   y+=30;g.fillStyle='#D4AF37';g.fillRect(W/2-90,y,180,4);y+=60;
   /* specialties */
   let sp=(Array.isArray(d.pSpec)?d.pSpec:[]).map(k=>(window.PRFSPEC||[]).find(x=>x[0]===k)).filter(Boolean).map(x=>L(x[1])).slice(0,6);
@@ -12081,10 +12084,10 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.6.1',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
-  ["المونتاج أخف وأسرع استجابة حتى مع عدة فيديوهات وملصقات ونصوص","The editor is lighter and answers faster, even with many videos, stickers and texts","Le montage est plus léger et réagit plus vite"],
-  ["معاينة بطاقة النهاية تظهر بشكل الفيديو نفسه (أفقي، مربع، 4:5) كما في التصدير","The end card preview has the video's own shape, like the export","L'aperçu de la carte de fin a la forme de la vidéo"],
-  ["في 1.6: 8 قوالب، قصّ على الإيقاع، غلاف بعنوان، تصدير لحالة واتساب","In 1.6: 8 templates, cut on the beat, cover, WhatsApp status export","Dans 1.6 : 8 modèles, rythme, couverture, export WhatsApp"]],ok:["حسناً","OK","OK"]};
+ const NEWS={v:'1.6.2',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["زر حجم الشعار والرقم يعمل الآن، وحجمه في الفيديو الأفقي صار مناسباً","The logo strip size slider works now, with a better size in landscape","Le curseur de taille du bandeau fonctionne"],
+  ["«خبرة 10 سنوات» بدل «10 سنة» في البطاقات والملف","«10 years» wording fixed in Arabic","Accord du nombre d'années corrigé en arabe"],
+  ["المونتاج أخف وأسرع، ومعاينة البطاقة بشكل الفيديو","Lighter editor and card preview in the video shape","Montage plus léger, aperçu de carte au bon format"]],ok:["حسناً","OK","OK"]};
  function news(){let b=+(window.APP_BUILD||0),last=+lsg('lastBuild','0');
   if(!last){lss('lastBuild',String(b));if(!lsg('privOK',''))return;last=b-1}
   if(last>=b)return;if($('tu2')||$('prvG')||$('welO')||$('roleO')){setTimeout(news,3000);return}lss('lastBuild',String(b));
@@ -12599,7 +12602,7 @@ const RM=[
  const isLandW=()=>{let D=DIM();return D.W>=D.H*1.2};
  function ftCorner(g,k,D){let f=M.ft||{},b=FTB.b;if(!b||!isLandW()||f.st==="none")return;let s=Math.min(D.W/k.RW,D.H/k.RH),x0=Math.max(0,b.cx-b.w/2-12),y0=Math.max(0,b.cy-b.h/2-12),w=Math.min(k.RW-x0,b.w+24),h=Math.min(k.RH-y0,b.h+24);
   /* step 197: the size slider works here too (the box grows with it), and the strip is drawn again at its final size, so it stays sharp */
-  let fs=f.s||1,cn=f.cn||'br',m=D.H*.035,sc=Math.min(D.H*.26/(h/fs),D.W*.42/(w/fs)),W2=w*sc,H2=h*sc,x=cn[1]==='l'?m:D.W-m-W2,y=cn[0]==='t'?m:D.H-m-H2;
+  let fs=f.s||1,cn=f.cn||'br',m=D.H*.035,sc=Math.min(D.H*.2/(h/fs),D.W*.3/(w/fs)),W2=w*sc,H2=h*sc,x=cn[1]==='l'?m:D.W-m-W2,y=cn[0]==='t'?m:D.H-m-H2;
   let o=OV.c.getContext('2d');o.clearRect(x0,y0,w,h);
   g.save();g.translate(x,y);g.scale(sc,sc);g.translate(-x0,-y0);g.imageSmoothingQuality='high';let oc=null;try{oc=selC;selC=null}catch(e){}try{ftDraw(g,k,f,b.cy)}catch(e){}try{selC=oc}catch(e){}
   if(M.ftsel&&g.canvas&&g.canvas.id==='mtC'&&!M.busy){g.setLineDash([14,9]);g.lineWidth=4/sc;g.strokeStyle='#FFD200';g.strokeRect(b.cx-b.w/2-8,b.cy-b.h/2-8,b.w+16,b.h+16)}g.restore()}
@@ -12614,7 +12617,7 @@ const RM=[
   FSP={k:key,c:c,x:x0,y:y0,b:Object.assign({},b),t0:FSP.k===key?FSP.t0:now,tb:now};return FSP}
  function ftPut(g,k,D,nn,pvw){let sp=ftSp(k);if(!sp)return;let f=M.ft||{},dy=f.dy||0,b=FTB.b=Object.assign({},sp.b,{cy:sp.b.cy+dy}),ox=0,oy=0,sc=1;
   if(nn&&isLandW()){let fs=f.s||1,x0=Math.max(0,b.cx-b.w/2-12),y0=Math.max(0,b.cy-b.h/2-12),w=Math.min(k.RW-x0,b.w+24),h=Math.min(k.RH-y0,b.h+24),cn=f.cn||'br',m=D.H*.035;
-   sc=Math.min(D.H*.26/(h/fs),D.W*.42/(w/fs));let x=cn[1]==='l'?m:D.W-m-w*sc,y=cn[0]==='t'?m:D.H-m-h*sc;ox=x-x0*sc;oy=y-y0*sc}
+   sc=Math.min(D.H*.2/(h/fs),D.W*.3/(w/fs));let x=cn[1]==='l'?m:D.W-m-w*sc,y=cn[0]==='t'?m:D.H-m-h*sc;ox=x-x0*sc;oy=y-y0*sc}
   else if(nn){sc=Math.min(D.W/k.RW,D.H/k.RH);ox=(D.W-k.RW*sc)/2;oy=(D.H-k.RH*sc)/2}
   g.save();g.translate(ox,oy);g.scale(sc,sc);g.imageSmoothingQuality='high';g.drawImage(sp.c,sp.x,sp.y+dy);
   if(pvw&&M.ftsel){g.setLineDash([14,9]);g.lineWidth=4/sc;g.strokeStyle='#FFD200';g.strokeRect(b.cx-b.w/2-8,b.cy-b.h/2-8,b.w+16,b.h+16)}g.restore()}
@@ -13413,7 +13416,7 @@ const RM=[
   p.innerHTML='<div class="mt-ft">'+FTS.map(st=>'<button data-fs="'+st+'" class="'+(f.st===st?'on':'')+'"><canvas width="360" height="120"></canvas><span>'+L(ftName(st))+'</span></button>').join('')+'</div>'+
    ((f.st==='card'||f.st==='light'||f.st==='bar'||f.st.indexOf('f_')===0)?'<div class="mt-er"><label><span>'+L(T.tag)+'</span></label><input type="text" id="mtFtg" maxlength="40" value="'+esc(ftTag(f))+'"></div>':'')+
    (f.st!=="none"&&isLandW()?'<div class="mt-sgw"><b class="mt-sgl">'+L(T.cnr)+'</b><div class="mt-sg">'+[['tr',T.cTR],['tl',T.cTL],['br',T.cBR],['bl',T.cBL]].map(q=>'<button data-cn="'+q[0]+'" class="'+((f.cn||'br')===q[0]?'on':'')+'">'+L(q[1])+'</button>').join('')+'</div></div>':'')+
-   (f.st!=='none'?'<div class="mt-er"><label><span>'+L(T.sz)+'</span><span id="mtFsv">'+Math.round((f.s||1)*100)+'%</span></label><input type="range" id="mtFs" min="60" max="150" step="5" value="'+Math.round((f.s||1)*100)+'"></div>':'')+
+   (f.st!=='none'?'<div class="mt-er"><label><span>'+L(T.sz)+'</span><span id="mtFsv">'+Math.round((f.s||1)*100)+'%</span></label><input type="range" id="mtFz" min="60" max="150" step="5" value="'+Math.round((f.s||1)*100)+'"></div>':'')+
    (f.st!=='none'?'<div class="mt-sgw"><b class="mt-sgl">'+L(T.hdL)+'</b><div class="mt-sg"><button data-hd="0" class="'+(f.hd?'':'on')+'">'+L(T.hd0)+'</button><button data-hd="1" class="'+(f.hd?'on':'')+'">'+L(T.hd1)+'</button></div></div>':'')+'<p class="mt-hn">'+L(T.ftH)+'</p>';
   p.querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>{mut();M.ft.hd=+b.dataset.hd;ftSave();p.querySelectorAll('[data-hd]').forEach(x=>x.classList.toggle('on',x===b));pvDraw(PW.t)});
   p.querySelectorAll('[data-cn]').forEach(b=>b.onclick=()=>{mut();M.ft.cn=b.dataset.cn;ftSave();p.querySelectorAll('[data-cn]').forEach(x=>x.classList.toggle('on',x===b));pvDraw(PW.t)});
@@ -13421,7 +13424,7 @@ const RM=[
    if(b.dataset.fs==='none'){g.strokeStyle='rgba(255,255,255,.4)';g.setLineDash([8,6]);g.lineWidth=2;rr2(g,90,34,180,52,26);g.stroke()}else{g.save();g.scale(1/3,1/3);try{let oc=null;try{oc=selC;selC=null}catch(e){}ftDraw(g,k,{st:b.dataset.fs,s:1,tg:f.tg},180);try{selC=oc}catch(e){}}catch(e){}g.restore()}
    b.onclick=()=>{if(M.ft.st===b.dataset.fs)return;mut();M.ft.st=b.dataset.fs;M.ft.dy=0;ftSave();ftPanel(p);pvDraw(PW.t);tools()}});
   let tg=$('mtFtg');if(tg){tg.onfocus=()=>mut();tg.oninput=()=>{M.ft.tg=tg.value;ftSave();pvDraw(PW.t)}}
-  let r=$('mtFs');if(r){r.addEventListener('pointerdown',()=>mut(),{once:true});r.oninput=()=>{M.ft.s=+r.value/100;$('mtFsv').textContent=r.value+'%';pvDraw(PW.t)};r.onchange=()=>{ftSave();tools()}}}
+  let r=$('mtFz');if(r){r.addEventListener('pointerdown',()=>mut(),{once:true});r.oninput=()=>{M.ft.s=+r.value/100;$('mtFsv').textContent=r.value+'%';pvDraw(PW.t)};r.onchange=()=>{ftSave();tools()}}}
  function dBlr(g,W,H,x){let cv=g.canvas,f=[6,10,16][(x.str||2)-1]||10,w1=Math.max(4,Math.round(cv.width/f)),h1=Math.max(4,Math.round(cv.height/f)),w2=Math.max(2,Math.round(w1/3)),h2=Math.max(2,Math.round(h1/3));
   if(!LBC)LBC=document.createElement('canvas');if(!LBC2)LBC2=document.createElement('canvas');if(LBC.width!==w1||LBC.height!==h1){LBC.width=w1;LBC.height=h1}if(LBC2.width!==w2||LBC2.height!==h2){LBC2.width=w2;LBC2.height=h2}
   let a=LBC.getContext('2d'),b=LBC2.getContext('2d');a.imageSmoothingQuality='high';b.imageSmoothingQuality='high';a.drawImage(cv,0,0,w1,h1);b.clearRect(0,0,w2,h2);b.drawImage(LBC,0,0,w2,h2);a.clearRect(0,0,w1,h1);a.drawImage(LBC2,0,0,w1,h1);
@@ -13933,7 +13936,7 @@ const RM=[
  const T={gold:["ذهبية iDecor","iDecor gold","Or iDecor"],gold0:["ذهبية بدون معلومات","Gold, no details","Or sans infos"],none:["بدون بطاقة نهاية","No end card","Sans carte de fin"],clean:["بيضاء أنيقة","Clean white","Blanc épuré"],bold:["إعلانية جريئة","Bold advert","Pub audacieuse"],
   lux:["فاخرة","Luxe","Luxe"],photo:["صورة وزجاج","Photo & glass","Photo & verre"],
   tag:["دهان وديكور","Painting & decoration","Peinture & décoration"],cta:["للتواصل والحجز","Call to book","Appelez pour réserver"],now:["اتصل الآن","Call now","Appelez"],
-  yrs:[y=>"خبرة "+y+" سنة",y=>y+" years of experience",y=>y+" ans d'expérience"],warr:[y=>"ضمان "+y,y=>y+" warranty",y=>"Garantie "+y],
+  yrs:[y=>"خبرة "+(window.__yrA?__yrA(y):y+" سنة"),y=>y+" years of experience",y=>y+" ans d'expérience"],warr:[y=>"ضمان "+y,y=>y+" warranty",y=>"Garantie "+y],
   set:["أضف اسمك وهاتفك وشعارك في الملف الشخصي","Add your name, phone and logo in your profile","Ajoutez nom, téléphone et logo dans votre profil"]};
  /* step 189: five matching «families»: each has an end card here and a logo/number strip with the same colours in the
     video editor (choosing the card also sets its strip). One drawing, five palettes, two layouts, all in the app font. */

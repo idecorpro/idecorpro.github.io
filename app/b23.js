@@ -3300,7 +3300,9 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=198;window.APP_VER='1.6';const VER=window.APP_VER;
+ window.APP_BUILD=199;window.APP_VER='1.6.1';
+/* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
+window.__pjD=(()=>{let t=0,v={};return()=>{let n=performance.now();if(n-t>800){t=n;try{v=JSON.parse(localStorage.getItem('pjDef')||'{}')||{}}catch(e){v={}}}return v}})();const VER=window.APP_VER;
  const LNS=[['ar','العربية'],['en','English'],['fr','Français']];
  const T={
   set:["الإعدادات","Settings","Paramètres","Ajustes","Ayarlar","Einstellungen","Definições"],
@@ -10557,7 +10559,7 @@ const RM=[
  const isCl=()=>{try{return localStorage.getItem('role')==='client'}catch(e){return false}};
  const ar=t=>/[؀-ۿ]/.test(t||'');
  const nmOf=c=>{try{let n=c[2];return Array.isArray(n)?(n[LI[LANG]]||n[1]||n[0]):String(n||'')}catch(e){return''}};
- function prof(){try{let d=JSON.parse(localStorage.getItem('pjDef')||'{}'),sh=String(d.pName||'').trim(),ow=String(d.pOwner||'').trim();
+ function prof(){try{let d=(window.__pjD?__pjD():JSON.parse(localStorage.getItem('pjDef')||'{}')),sh=String(d.pName||'').trim(),ow=String(d.pOwner||'').trim();
   return{n:sh||ow,o:sh&&ow&&ow!==sh?ow:'',ph:d.pPhone||d.pWa||'',lg:d.pLogo||''}}catch(e){return{n:'',o:'',ph:'',lg:''}}}
 
  /* ===== 1) smoother live: the mask reads a background-prepared small frame ===== */
@@ -12079,11 +12081,10 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.6',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
-  ["8 قوالب جاهزة: مراحل العمل، سقف BA13 و LED، ديكور جبس، شغل اليوم، عرض وتخفيض، رأي زبون، إعلان خدمة، لون الأسبوع","8 ready templates: work stages, BA13 + LED, gypsum, today's work, offer, client review, service advert, colour of the week","8 modèles prêts : étapes, BA13 + LED, plâtre, travail du jour, offre, avis client, pub, couleur de la semaine"],
-  ["«قصّ اللقطات على الإيقاع»: كل لقطة تتغير على نبضة الموسيقى","«Cut on the beat»: every shot changes on the music beat","« Couper sur le rythme » : chaque plan change sur le temps"],
-  ["غلاف بعنوان يظهر في أول الفيديو، ويُحفظ صورة أيضاً","A cover with a title at the start of the video, also saved as a picture","Une couverture avec titre au début, aussi en image"],
-  ["التصدير: فيديو واحد لتيك توك وريلز، أو مقاطع 60 ثانية لحالة واتساب","Export: one video for TikTok/Reels, or 60-second parts for WhatsApp status","Export : une vidéo pour TikTok/Reels, ou des parties de 60 s pour WhatsApp"]],ok:["حسناً","OK","OK"]};
+ const NEWS={v:'1.6.1',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["المونتاج أخف وأسرع استجابة حتى مع عدة فيديوهات وملصقات ونصوص","The editor is lighter and answers faster, even with many videos, stickers and texts","Le montage est plus léger et réagit plus vite"],
+  ["معاينة بطاقة النهاية تظهر بشكل الفيديو نفسه (أفقي، مربع، 4:5) كما في التصدير","The end card preview has the video's own shape, like the export","L'aperçu de la carte de fin a la forme de la vidéo"],
+  ["في 1.6: 8 قوالب، قصّ على الإيقاع، غلاف بعنوان، تصدير لحالة واتساب","In 1.6: 8 templates, cut on the beat, cover, WhatsApp status export","Dans 1.6 : 8 modèles, rythme, couverture, export WhatsApp"]],ok:["حسناً","OK","OK"]};
  function news(){let b=+(window.APP_BUILD||0),last=+lsg('lastBuild','0');
   if(!last){lss('lastBuild',String(b));if(!lsg('privOK',''))return;last=b-1}
   if(last>=b)return;if($('tu2')||$('prvG')||$('welO')||$('roleO')){setTimeout(news,3000);return}lss('lastBuild',String(b));
@@ -12548,7 +12549,7 @@ const RM=[
  function prepImg(im){let w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)return null;
   let s=isLand(w,h)?1920/w:Math.max(1188/w,2112/h);s=Math.min(1,s);let c=document.createElement('canvas');c.width=Math.max(2,Math.round(w*s));c.height=Math.max(2,Math.round(h*s));
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}
- function blurOf(src,sw,sh,out){let b=out||document.createElement('canvas');b.width=90;b.height=160;let g=b.getContext('2d'),s=Math.max(90/sw,160/sh),w=sw*s,h=sh*s;
+ function blurOf(src,sw,sh,out){let b=out||document.createElement('canvas');if(out){let n=performance.now();if(out._t&&n-out._t<120&&PW.on&&!M.busy)return out;out._t=n}if(b.width!==90||b.height!==160){b.width=90;b.height=160}let g=b.getContext('2d'),s=Math.max(90/sw,160/sh),w=sw*s,h=sh*s;
   try{g.filter='blur(5px)'}catch(e){}g.drawImage(src,(90-w)/2,(160-h)/2,w,h);try{g.filter='none'}catch(e){}return b}
  function thumbOf(src,sw,sh){let c=document.createElement('canvas');c.width=120;c.height=168;let g=c.getContext('2d'),s=Math.max(120/sw,168/sh),w=sw*s,h=sh*s;g.fillStyle='#000';g.fillRect(0,0,120,168);g.drawImage(src,(120-w)/2,(168-h)/2,w,h);return c.toDataURL('image/jpeg',.7)}
  function loadImgSrc(src){return new Promise(res=>{let im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src})}
@@ -12602,13 +12603,29 @@ const RM=[
   let o=OV.c.getContext('2d');o.clearRect(x0,y0,w,h);
   g.save();g.translate(x,y);g.scale(sc,sc);g.translate(-x0,-y0);g.imageSmoothingQuality='high';let oc=null;try{oc=selC;selC=null}catch(e){}try{ftDraw(g,k,f,b.cy)}catch(e){}try{selC=oc}catch(e){}
   if(M.ftsel&&g.canvas&&g.canvas.id==='mtC'&&!M.busy){g.setLineDash([14,9]);g.lineWidth=4/sc;g.strokeStyle='#FFD200';g.strokeRect(b.cx-b.w/2-8,b.cy-b.h/2-8,b.w+16,b.h+16)}g.restore()}
+ /* step 199: the logo + number strip is drawn once into a small picture and reused at every frame (it was drawn again 30-60 times a second) */
+ let FSP={k:'',c:null,x:0,y:0,b:null,t0:0,tb:0};
+ function ftSp(k){let f=M.ft||{st:'def'};if(f.st==='none'){FTB.b=null;return null}let d=window.__pjD?__pjD():{},f0=Object.assign({},f,{dy:0}),now=performance.now(),lg=!!pLogo();
+  let key=JSON.stringify([f0,LANG,d.pName,d.pOwner,d.pPhone,d.pWa,d.pCity,d.pSpec,(d.pLogo||'').length,lg,k.RW,k.RH]);
+  if(FSP.c&&FSP.k===key&&!(now-FSP.t0<4000&&now-FSP.tb>1000))return FSP;
+  let full=document.createElement('canvas');full.width=k.RW;full.height=k.RH;let fg=full.getContext('2d'),oc=null;try{oc=selC;selC=null}catch(e){}try{ftDraw(fg,k,f0)}catch(e){}try{selC=oc}catch(e){}
+  let b=FTB.b;if(!b)return null;let m=40,x0=Math.max(0,Math.floor(b.cx-b.w/2-m)),y0=Math.max(0,Math.floor(b.cy-b.h/2-m)),w=Math.max(1,Math.min(k.RW-x0,Math.ceil(b.w+2*m))),h=Math.max(1,Math.min(k.RH-y0,Math.ceil(b.h+2*m)));
+  let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(full,x0,y0,w,h,0,0,w,h);
+  FSP={k:key,c:c,x:x0,y:y0,b:Object.assign({},b),t0:FSP.k===key?FSP.t0:now,tb:now};return FSP}
+ function ftPut(g,k,D,nn,pvw){let sp=ftSp(k);if(!sp)return;let f=M.ft||{},dy=f.dy||0,b=FTB.b=Object.assign({},sp.b,{cy:sp.b.cy+dy}),ox=0,oy=0,sc=1;
+  if(nn&&isLandW()){let fs=f.s||1,x0=Math.max(0,b.cx-b.w/2-12),y0=Math.max(0,b.cy-b.h/2-12),w=Math.min(k.RW-x0,b.w+24),h=Math.min(k.RH-y0,b.h+24),cn=f.cn||'br',m=D.H*.035;
+   sc=Math.min(D.H*.26/(h/fs),D.W*.42/(w/fs));let x=cn[1]==='l'?m:D.W-m-w*sc,y=cn[0]==='t'?m:D.H-m-h*sc;ox=x-x0*sc;oy=y-y0*sc}
+  else if(nn){sc=Math.min(D.W/k.RW,D.H/k.RH);ox=(D.W-k.RW*sc)/2;oy=(D.H-k.RH*sc)/2}
+  g.save();g.translate(ox,oy);g.scale(sc,sc);g.imageSmoothingQuality='high';g.drawImage(sp.c,sp.x,sp.y+dy);
+  if(pvw&&M.ftsel){g.setLineDash([14,9]);g.lineWidth=4/sc;g.strokeStyle='#FFD200';g.strokeRect(b.cx-b.w/2-8,b.cy-b.h/2-8,b.w+16,b.h+16)}g.restore()}
  function ovPut(g){let k=K(),D=DIM(),s=Math.min(D.W/k.RW,D.H/k.RH);g.drawImage(OV.c,(D.W-k.RW*s)/2,(D.H-k.RH*s)/2,k.RW*s,k.RH*s)}
  function cardFit(g,c,D){g.save();g.fillStyle='#000';g.fillRect(0,0,D.W,D.H);let s=Math.max(D.W/c.width,D.H/c.height);try{g.filter='blur(28px) brightness(.5)'}catch(x){}g.drawImage(c,(D.W-c.width*s)/2,(D.H-c.height*s)/2,c.width*s,c.height*s);try{g.filter='none'}catch(x){}
   s=Math.min(D.W/c.width,D.H/c.height);g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=40;g.drawImage(c,(D.W-c.width*s)/2,(D.H-c.height*s)/2,c.width*s,c.height*s);g.restore()}
  function ecv(){let k=K();if(!EC.c)EC.c=document.createElement('canvas');if(EC.c.width!==k.RW){EC.c.width=k.RW;EC.c.height=k.RH}return EC.c}
  function endInto(g,q){let k=K();if(is916()){k.endCard(g,q);return}try{let D=DIM();if(window.__cards&&__cards.fit&&__cards.fit(g,q,D.W,D.H))return}catch(e){}let c=ecv();k.endCard(c.getContext('2d'),q);cardFit(g,c,DIM())}
  function cardPv(g,c,id,q,lf){let k=K();k.R.last=lf;k.R.clean=lf;if(is916()){g.save();g.setTransform(c.width/k.RW,0,0,c.height/k.RH,0,0);__cards.draw(id,g,q,{last:lf,clean:lf});g.restore();return}
-  let e=ecv();__cards.draw(id,e.getContext('2d'),q,{last:lf,clean:lf});let D=DIM();g.save();g.setTransform(c.width/D.W,0,0,c.height/D.H,0,0);cardFit(g,e,D);g.restore()}
+  let D=DIM();g.save();g.setTransform(c.width/D.W,0,0,c.height/D.H,0,0);let ok=false;/* step 199: the preview shows the card in the video's own shape, like the export */try{ok=__cards.fit&&__cards.fit(g,q,D.W,D.H,id)}catch(e){ok=false}
+  if(!ok){let e=ecv();__cards.draw(id,e.getContext('2d'),q,{last:lf,clean:lf});cardFit(g,e,D)}g.restore()}
  /* the preview canvas keeps the shape of the project and fills the space it has */
  function fitC(){let c=$('mtC'),v=$('rvV');if(!c||!v)return;let D=DIM(),cw=v.clientWidth,ch=v.clientHeight;if(!cw||!ch)return;let s=Math.min(cw/D.W,ch/D.H),w=Math.max(40,Math.floor(D.W*s)),h=Math.max(40,Math.floor(D.H*s));
   c.style.width=w+'px';c.style.height=h+'px';let px=Math.min(1.5,window.devicePixelRatio||1),W2=Math.round(w*px),H2=Math.round(h*px);if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2;if(!PW.on&&!CV.on)try{pvDraw(PW.t)}catch(e){}}tbox()}
@@ -12928,8 +12945,7 @@ const RM=[
   if(ci>0&&sg.td>0&&lt<sg.td){let pv=S[ci-1];trans(g,sg.tr,lt/sg.td,()=>shot(g,pv,pv.d),()=>shot(g,sg,lt))}else shot(g,sg,lt);
   if(P.fa>0&&P.fa<P.segs.length){let og=nn?ovl():g;if(t<P.A0+P.bad*.55)k.chip(og,L(T.cb),Math.min(1,t/.6));else k.chipAfter(og,L(T.ca),t-P.A0-P.bad*.55);if(nn)ovPut(g)}
   if(!(M.cvSv||(M.cv&&M.cv.on&&M.cv.s&&t<.6)))zAll(g,RW,RH,t);
-  let og=nn?ovl():g,oc=null,pvw=g.canvas&&g.canvas.id==='mtC'&&!M.busy;try{oc=selC;selC=null}catch(e){}ftDraw(og,k,M.ft||{st:'def'});try{selC=oc}catch(e){}
-  if(pvw&&M.ftsel&&FTB.b){let b=FTB.b;og.save();og.setLineDash([14,9]);og.lineWidth=4;og.strokeStyle='#FFD200';og.strokeRect(b.cx-b.w/2-8,b.cy-b.h/2-8,b.w+16,b.h+16);og.restore()}if(nn){ftCorner(g,k,D);ovPut(g)}if(M.cv&&M.cv.on&&M.cv.s&&t<.95)cvDraw(g,RW,RH,t<.6?1:Math.max(0,(.95-t)/.35));return sg}
+  let pvw=g.canvas&&g.canvas.id==='mtC'&&!M.busy;ftPut(g,k,D,nn,pvw);if(M.cv&&M.cv.on&&M.cv.s&&t<.95)cvDraw(g,RW,RH,t<.6?1:Math.max(0,(.95-t)/.35));return sg}
 
  /* ---------- live preview in the top of the screen ---------- */
  const PW={on:false,t:0,last:0,raf:0,until:0,P:null};window.__mtPW=PW;window.__mtFrame=t=>{let g=pvCtx();if(g){let P=plan();frame(g,P,t);return P.segs.map(z=>[z.s,z.td,z.tr])}};
@@ -12948,7 +12964,7 @@ const RM=[
   let need=pvSync(P,t,false);pvDraw(t);need.forEach(it=>it.el.addEventListener('seeked',()=>{if(!PW.on&&Math.abs(PW.t-t)<.001)pvDraw(t)},{once:true}))}
  function pvPlay(from,to){if(M.busy)return;CV.on=0;let P=plan();if(!P.segs.length)return;PW.P=P;PW.t=from==null?(PW.t<P.main-.05?Math.max(0,PW.t):0):from;PW.res=0;PW.until=to==null?P.main:Math.min(P.main,to);PW.on=true;PW.last=performance.now();PW.f0=PW.t;plIc();
   try{window.__rvAudio&&__rvAudio.stop()}catch(e){}if(VO.state!=='rec'){voPlay(PW.t);musPlay(PW.t)}
-  const loop=now=>{if(!PW.on)return;PW.t=PW.f0+(now-PW.last)/1000;if(PW.t>=PW.until){let t=PW.t;pvStop(1);if(VO.state==='rec'){PW.t=PW.P.main;tkPh();return}pvStill(Math.min(t,PW.P.main-.001));return}
+  PW.lf=0;const loop=now=>{if(!PW.on)return;if(now-PW.lf<30&&PW.f0+(now-PW.last)/1000<PW.until){PW.raf=requestAnimationFrame(loop);return}PW.lf=now;PW.t=PW.f0+(now-PW.last)/1000;if(PW.t>=PW.until){let t=PW.t;pvStop(1);if(VO.state==='rec'){PW.t=PW.P.main;tkPh();return}pvStill(Math.min(t,PW.P.main-.001));return}
    pvSync(PW.P,PW.t,true);let g=pvCtx();if(g)frame(g,PW.P,PW.t);tkPh();PW.raf=requestAnimationFrame(loop)};PW.raf=requestAnimationFrame(loop)}
  /* step 190: the music (with its ducking under the voice, fades and sound effects) is heard while previewing in the studio.
     It is rendered once with the same mixer as the export and kept until something that changes it is edited. */
@@ -13307,7 +13323,7 @@ const RM=[
   scr:SV('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/>')});
  const MAXL=14,LB={};let LBC=null,LBC2=null;
  const curL=()=>M.lay.find(x=>x.id===M.lsel);
- const pdef=()=>{try{return JSON.parse(localStorage.getItem('pjDef')||'{}')}catch(e){return{}}};
+ const pdef=()=>{try{return (window.__pjD?__pjD():JSON.parse(localStorage.getItem('pjDef')||'{}'))}catch(e){return{}}};
  const pInfo=()=>{let d=pdef(),sh=String(d.pName||'').trim(),ow=String(d.pOwner||'').trim();return{n:sh||ow,ph:String(d.pPhone||d.pWa||'').trim(),lg:d.pLogo||''}};
  let PLG=null,PLGs='',PLH=null,PLHs='';
  /* step 197: «sharper logo»: a sharpened copy of the logo (light unsharp mask), made once */
@@ -13962,7 +13978,7 @@ const RM=[
   IN(g,t,1.6,2.1,()=>tf(g,'iDecor PRO',RW/2,OFF+VH-150,28,'700',c.su))}
  const LIST=['gold','gold0','clean','bold','lux','photo'].concat(Object.keys(FAM));
  let LG=null,LGs='';
- function pf(){let d={};try{d=JSON.parse(localStorage.getItem('pjDef')||'{}')}catch(e){}let sh=String(d.pName||'').trim(),ow=String(d.pOwner||'').trim();
+ function pf(){let d={};try{d=(window.__pjD?__pjD():JSON.parse(localStorage.getItem('pjDef')||'{}'))}catch(e){}let sh=String(d.pName||'').trim(),ow=String(d.pOwner||'').trim();
   if(d.pLogo&&LGs!==d.pLogo){LGs=d.pLogo;LG=new Image();LG.src=d.pLogo}
   /* the specialities are stored as keys (int, ext, ceil...): shown with their names */
   let sp=Array.isArray(d.pSpec)?d.pSpec.map(k=>(window.PRFSPEC||[]).find(x=>x[0]===k)).filter(Boolean).map(x=>L(x[1])).slice(0,3).join(' · '):(typeof d.pSpec==='string'?d.pSpec.trim():'');
@@ -14042,12 +14058,12 @@ const RM=[
  /* step 197: draw the chosen card for a W x H video (16:9, 1:1, 4:5...). Our designs are laid out again on a wider page;
     the gold card (drawn elsewhere) keeps its middle part, on its own blurred colours */
  let VC=null,GC=null;
- function fitCard(g,k,W,H){let K=window.__RK;if(!K)return false;let s0=sel();if(s0==='none')s0='gold0';
-  if(W*16===H*9||Math.abs(W/H-9/16)<.01){K.endCard(g,k);return true}
+ function fitCard(g,k,W,H,id){let K=window.__RK;if(!K)return false;let s0=id||sel();if(s0==='none')s0='gold0';
+  if(W*16===H*9||Math.abs(W/H-9/16)<.01){if(id&&id!==sel()){window.__cards.draw(id,g,k,K.R)}else K.endCard(g,k);return true}
   if(D[s0]&&s0!=='gold'&&s0!=='gold0'){let vh=1440,vw=Math.round(vh*W/H);if(!VC)VC=document.createElement('canvas');if(VC.width!==vw||VC.height!==vh){VC.width=vw;VC.height=vh}
    let c=VC.getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#000';c.fillRect(0,0,vw,vh);c.translate(0,-(1920-vh)/2);RW=vw;OFF=(1920-vh)/2;VH=vh;
    try{D[s0](c,k,K.R)}catch(e){}finally{RW=1080;OFF=0;VH=1920}g.drawImage(VC,0,0,W,H);return true}
-  if(!GC)GC=document.createElement('canvas');if(GC.width!==1080){GC.width=1080;GC.height=1920}K.endCard(GC.getContext('2d'),k);
+  if(!GC)GC=document.createElement('canvas');if(GC.width!==1080){GC.width=1080;GC.height=1920}if(id&&id!==sel())window.__cards.draw(id,GC.getContext('2d'),k,K.R);else K.endCard(GC.getContext('2d'),k);
   let y0=170,h0=1580,s=H/h0,w=1080*s;g.save();g.fillStyle='#000';g.fillRect(0,0,W,H);let cs=Math.max(W/1080,H/1920);try{g.filter='blur(30px)'}catch(e){}g.drawImage(GC,(W-1080*cs)/2,(H-1920*cs)/2,1080*cs,1920*cs);try{g.filter='none'}catch(e){}
   g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,0,W,H);g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=40;g.drawImage(GC,0,y0,1080,h0,(W-w)/2,0,w,H);g.restore();return true}
  window.__cards={fit:fitCard,get list(){return lst()},off:()=>sel()==='none',name:id=>L(T[id]||T.gold),sel:sel,set:set,draw:(id,g,k,R)=>{let K=window.__RK;
@@ -14387,7 +14403,7 @@ const RM=[
  /* ---------- public api ---------- */
  const BY={};S.forEach(s=>BY[s.id]=s);
  let LOGO={src:'',img:null};
- function info(){let d={};try{d=JSON.parse(localStorage.getItem('pjDef')||'{}')}catch(e){}if(d.pLogo&&d.pLogo!==LOGO.src){LOGO.src=d.pLogo;let im=new Image();im.onload=()=>{LOGO.img=im};im.src=d.pLogo}
+ function info(){let d={};try{d=(window.__pjD?__pjD():JSON.parse(localStorage.getItem('pjDef')||'{}'))}catch(e){}if(d.pLogo&&d.pLogo!==LOGO.src){LOGO.src=d.pLogo;let im=new Image();im.onload=()=>{LOGO.img=im};im.src=d.pLogo}
   return{name:String(d.pName||d.pOwner||'').trim(),ph:String(d.pPhone||d.pWa||'').trim(),city:String(d.pCity||'').trim(),logo:LOGO.img}}
  /* draw sticker o (o.sid, o.th, o.tx, o.an...) at u seconds into its life, inside a box w wide centred on (0,0) of g */
  function draw(g,o,u,w){let s=BY[o.sid];if(!s)return;let t=TH[o.th]||TH.gold;g.save();let k=w/400,fh=o.fh&&DIR[o.sid]?1:0,fv=o.fv&&DIR[o.sid]?1:0;g.scale(fh?-k:k,fv?-k:k);FL={h:fh,v:fv};try{s.draw(g,u,o,t,info())}catch(e){}FL={h:0,v:0};g.restore()}

@@ -3300,7 +3300,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=195;window.APP_VER='1.4';const VER=window.APP_VER;
+ window.APP_BUILD=196;window.APP_VER='1.5';const VER=window.APP_VER;
  const LNS=[['ar','العربية'],['en','English'],['fr','Français']];
  const T={
   set:["الإعدادات","Settings","Paramètres","Ajustes","Ayarlar","Einstellungen","Definições"],
@@ -7156,7 +7156,7 @@ const RM=[
    :'<textarea class="tx" id="nb_x" placeholder="'+esc(L(T.wrt))+'">'+esc(N.text||'')+'</textarea>');
   document.body.appendChild(o);
   o.querySelector('.bk').onclick=()=>noteClose();
-  let dl=o.querySelector('.dl'),arm=0;dl.onclick=()=>{if(!arm){arm=1;try{toast(L(T.del2))}catch(e){}setTimeout(()=>arm=0,2500);return}nDel(N.id).catch(()=>{});o.remove();N=null;if($('sheet').querySelector('.nqa'))list()};
+  let dl=o.querySelector('.dl'),arm=0;dl.onclick=()=>{if(!arm){arm=1;dl.classList.add('arm');try{toast(L(T.del2))}catch(e){}setTimeout(()=>{arm=0;dl.classList.remove('arm')},2500);return}nDel(N.id).catch(()=>{});o.remove();N=null;if($('sheet').querySelector('.nqa'))list()};
   if(N.type==='board'){setupBoard();let im=o.querySelector('.im');if(im)im.onclick=()=>saveImg(true);setTimeout(()=>{let h=$('nb_h');if(h)h.style.opacity='0'},6000)}
   else setTimeout(()=>{let x=$('nb_x');if(x&&!N.text)x.focus()},200)}
  /* ---------- closing = saving (an empty new note is dropped) ---------- */
@@ -7557,7 +7557,7 @@ const RM=[
   {let sd=document.createElement('div');sd.className='sd';['.nt','.ow','.cx','.sm','.tb'].forEach(q=>sd.appendChild(o.querySelector(q)));o.appendChild(sd)}
   o.querySelector('.bk').onclick=()=>planClose();
   o.querySelector('.im').onclick=saveImg;o.querySelector('.ln').onclick=()=>land(!LAND);
-  let dl=o.querySelector('.dl'),arm=0;dl.onclick=()=>{if(!arm){arm=1;tst(L(['اضغط مرة أخرى للحذف','Tap again to delete','Touchez encore pour supprimer','Toca otra vez','Tekrar dokunun','Erneut tippen','Toque outra vez']));setTimeout(()=>arm=0,2500);return}
+  let dl=o.querySelector('.dl'),arm=0;dl.onclick=()=>{if(!arm){arm=1;dl.classList.add('arm');tst(L(['اضغط مرة أخرى للحذف','Tap again to delete','Touchez encore pour supprimer','Toca otra vez','Tekrar dokunun','Erneut tippen','Toque outra vez']));setTimeout(()=>{arm=0;dl.classList.remove('arm')},2500);return}
    let d=API().del;let id=N.id;o.remove();N=null;CX=null;(d?d(id):Promise.resolve()).then(()=>{API().refresh&&API().refresh()}).catch(()=>{})};
   o.querySelectorAll('.tb button').forEach(b=>b.onclick=()=>{let t=b.dataset.t;if(t==='room'){pickShape();return}setTool(t)});
   o.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{let a=b.dataset.a;if(a==='und'&&HIS.length){FUT.push(snap());restore(HIS.pop())}else if(a==='red'&&FUT.length){HIS.push(snap());restore(FUT.pop())}else if(a==='fit')fit();else if(a==='wth'){let te=N.te!=null?N.te:+lsg('plTe','30'),ti=N.ti!=null?N.ti:+lsg('plTi','10');form(L(T.wth),[{k:'e',l:L(T.wte)+' (cm)',v:String(te)},{k:'i',l:L(T.wti)+' (cm)',v:String(ti)}],{ic:I.wth},v=>{let e=num(v.e),i=num(v.i);if(!(e>=0&&e<=100&&i>=0&&i<=60))return L(T.bad);N.te=e;N.ti=i;lss('plTe',String(e));lss('plTi',String(i));ui();draw()});return}else if(a==='add'){pickShape();return}ui();draw()});
@@ -12074,12 +12074,12 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.4',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
-  ["20 موسيقى جديدة خاصة بالدهان والجبس في 5 أقسام: فخامة، قبل وبعد، ريلز سريع، للتعليق الصوتي، لمسة عصرية","20 new tracks for painting and drywall in 5 packs","20 nouvelles musiques en 5 packs"],
-  ["11 خطاً عربياً جديداً للنصوص","11 new Arabic fonts for texts","11 nouvelles polices arabes"],
-  ["الصور فوق الفيديو: حركة دخول وخروج (تلاشي، صعود، تكبير، مسح فرشاة، دوران)","Pictures over the video: entrance and exit moves","Images : animations d'entrée et de sortie"],
-  ["في الفيديو الأفقي الشعار والرقم في الزاوية التي تختارها","In landscape videos the logo and number sit in the corner you choose","En paysage, logo et numéro dans le coin choisi"],
-  ["رسالة «تم الحفظ» بعد كل حفظ، و«ريلز قبل وبعد» و«تعديل فيديو» صارا قسمين واضحين","«Saved» message after every save; Reels and video editor are now two clear tools","Message « enregistré » ; Reels et montage séparés"]],ok:["حسناً","OK","OK"]};
+ const NEWS={v:'1.5',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["7 انتقالات دهان جديدة بين اللقطات: ألوان مائية، ضربات فرشاة، بقعة دهان، رولو، نزع الشريط، ضربة المالج، سيلان الدهان","7 paint transitions: watercolor, brush strokes, splash, roller, tape peel, trowel, drip","7 transitions peinture : aquarelle, pinceau, éclaboussure, rouleau, ruban, taloche, coulure"],
+  ["«دهانات منوّعة»: انتقال دهان مختلف بين كل لقطة وأخرى","«Mixed paint»: a different paint transition between shots","« Peintures variées » : une transition différente à chaque plan"],
+  ["رسالة «تم الحفظ» تظهر الآن فوق المخطط والملاحظات","The «saved» message now shows over the plan and notes","Le message « enregistré » s'affiche sur le plan et les notes"],
+  ["الملصقات ذات الاتجاه (سهم مع نص، LED، السهم، الزاوية...) تنعكس والكتابة تبقى مقروءة","Directional stickers flip while their text stays readable","Les autocollants à flèche se retournent, le texte reste lisible"],
+  ["زر الحذف يصير أحمر عند الضغطة الأولى، والثانية تحذف","The delete button turns red on the first tap; the second deletes","Le bouton supprimer devient rouge au premier appui"]],ok:["حسناً","OK","OK"]};
  function news(){let b=+(window.APP_BUILD||0),last=+lsg('lastBuild','0');
   if(!last){lss('lastBuild',String(b));if(!lsg('privOK',''))return;last=b-1}
   if(last>=b)return;if($('tu2')||$('prvG')||$('welO')||$('roleO')){setTimeout(news,3000);return}lss('lastBuild',String(b));
@@ -12386,7 +12386,7 @@ const RM=[
   toA:["نقل إلى بعد","Move to after","Passer en après"],toB:["نقل إلى قبل","Move to before","Passer en avant"],del:["حذف","Delete","Supprimer"],done2:["تم","Done","OK"],
   vid:["فيديو","video","vidéo"],pho:["صورة","photo","photo"],
   all:["لكل الانتقالات","For all transitions","Pour toutes les transitions"],allH:["اضغط على الزر بين لقطتين لتختار له انتقالاً خاصاً","Tap the button between two shots to give it its own transition","Touchez le bouton entre deux plans pour une transition à part"],
-  cutT:["الانتقال إلى اللقطة","Transition into shot","Transition vers le plan"],baT:["الانتقال من قبل إلى بعد","Before to after transition","Transition avant → après"],applyAll:["تطبيق على كل اللقطات","Apply to every shot","Appliquer à tous les plans"],allDone:["طُبّق الانتقال على كل اللقطات","Transition applied to every shot","Transition appliquée à tous les plans"],
+  cutT:["الانتقال إلى اللقطة","Transition into shot","Transition vers le plan"],baT:["الانتقال من قبل إلى بعد","Before to after transition","Transition avant → après"],applyAll:["تطبيق على كل اللقطات","Apply to every shot","Appliquer à tous les plans"],stkDir:["الاتجاه (الكتابة تبقى كما هي)","Direction (text stays readable)","Sens (le texte reste lisible)"],fl0:["الأصلي","Original","Original"],flH:["عكس أفقي","Flip left-right","Miroir horizontal"],flV:["عكس عمودي","Flip up-down","Miroir vertical"],flHV:["الاثنان","Both","Les deux"],trP:["انتقالات الدهان","Paint transitions","Transitions peinture"],allDone:["طُبّق الانتقال على كل اللقطات","Transition applied to every shot","Transition appliquée à tous les plans"],
   bad:["تعذّر فتح بعض الملفات","Some files could not be opened","Certains fichiers n'ont pas pu être ouverts"],
   ld:["تجهيز اللقطات","Preparing the shots","Préparation des plans"],
   rd:["إخراج الفيديو","Making the video","Création de la vidéo"],wait:["لا تغلق التطبيق","Keep the app open","Gardez l'application ouverte"],
@@ -12442,9 +12442,18 @@ const RM=[
   ['black',["عبر الأسود","Dip to black","Fondu au noir"],.6,'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'],
   ['white',["وميض","Flash","Flash"],.4,'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>'],
   ['blur',["ضبابي","Blur","Flou"],.5,'<path d="M4 8c2-1.5 4-1.5 6 0s4 1.5 6 0 3-1.2 4-.8M4 12c2-1.5 4-1.5 6 0s4 1.5 6 0 3-1.2 4-.8M4 16c2-1.5 4-1.5 6 0s4 1.5 6 0 3-1.2 4-.8"/>'],
+  /* step 196: paint transitions */
+  ['water',["ألوان مائية","Watercolor","Aquarelle"],.95,'<path d="M12 3.5c3 4 6 6.8 6 10.2a6 6 0 0 1-12 0C6 10.3 9 7.5 12 3.5z"/><path d="M9.3 14.2a2.7 2.7 0 0 0 2.7 2.6"/>','p'],
+  ['brush',["ضربات فرشاة","Brush strokes","Coups de pinceau"],.85,'<path d="M17.5 3.5l3 3-8.5 8.5-3-3z"/><path d="M9 12c-3 0-4.8 2-4.8 4.6 0 1.6-.9 2.6-2.2 3.2 4.2 1 9.5-.2 9.5-5z"/>','p'],
+  ['popen',["بقعة دهان","Paint splash","Éclaboussure"],.8,'<path d="M12 5.5c2 0 2.4 1.9 3.9 2.4s3-.9 3.5 1-1.5 2.4-1 3.9 2 2.4.5 3.4-2.5 0-3.5 1-1 2.8-3 2.8-2-1.9-3.5-1.9-3 1.4-4-.1.5-2.4 0-3.4S3.5 11.6 4.5 10.1 7.5 9.6 8 8.1 10 5.5 12 5.5z"/><circle cx="20" cy="4.5" r="1"/><circle cx="4" cy="19.5" r="1"/>','p'],
+  ['roll',["رولو الدهان","Paint roller","Rouleau"],.9,'<rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h2.5v5H11v3"/><rect x="9.5" y="14" width="3" height="7" rx="1"/>','p'],
+  ['tape',["نزع الشريط","Tape peel","Ruban adhésif"],.85,'<circle cx="9" cy="12" r="6"/><circle cx="9" cy="12" r="2.4"/><path d="M15 12h6v4.5"/>','p'],
+  ['trowel',["ضربة المالج","Trowel","Taloche"],.9,'<path d="M3.5 17h15l-2.5-5.5H6z"/><path d="M11 11.5V7.5h5"/>','p'],
+  ['drip',["سيلان الدهان","Paint drip","Coulure"],.95,'<path d="M3 4h18"/><path d="M3 4v6a2 2 0 0 0 4 0V8.5a2 2 0 0 0 4 0V15a2 2 0 0 0 4 0V8.5a2 2 0 0 0 4 0V4"/>','p'],
+  ['pmix',["دهانات منوّعة","Mixed paint","Peintures variées"],.85,'<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>','p'],
   ['cut',["قطع مباشر","Cut","Coupe"],0,'<rect x="3" y="6" width="8" height="12" rx="1.5"/><rect x="13" y="6" width="8" height="12" rx="1.5"/>'],
   ['mix',["منوّع","Mixed","Varié"],.5,'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/>']];
- const TRM={};TR.forEach(t=>TRM[t[0]]=t);const MIX=['fade','slide','zoom','circle','blinds','split','blur','up'];
+ const TRM={};TR.forEach(t=>TRM[t[0]]=t);const MIX=['fade','slide','zoom','circle','blinds','split','blur','up'],PMIX=['water','brush','roll','popen','drip','trowel','tape'],isMix=id=>id==='mix'||id==='pmix';
  const trIc=id=>SV((TRM[id]||TRM.fade)[3]);
  const M={b:[],a:[],lay:[],lsel:null,ft:null,ftsel:false,sel:null,cut:null,tab:null,trAll:0,mode:'plain',/* step 195: before/after lives in «Reels» only; the editor is a plain video editor */vos:[],vsel:null,duck:.3,mfile:null,allowFile:1,sfx:[],fsel:null,msel:false,mIn:0,mOut:null,bag:new Set(),asp:'9:16',muteAll:false,txt:[],tsel:null,mus:'none',mseed:0,busy:false,stop:false,last:null,on:false,tr:{def:'fade',ba:'wipe',cut:{}},kb:(()=>{try{return localStorage.getItem('mtKb')==='1'?1:0}catch(e){return 0}})()};window.__mtS=M;
  try{let o=JSON.parse(localStorage.getItem('mtTr')||'null');if(o&&TRM[o.def])M.tr.def=o.def;if(o&&TRM[o.ba])M.tr.ba=o.ba}catch(e){}
@@ -12829,7 +12838,7 @@ const RM=[
  function drop(it){if(it&&it.url)try{it.el.pause();it.el.removeAttribute('src');it.el.load();if(it.sh&&--it.sh.n>0)return;URL.revokeObjectURL(it.url)}catch(e){}}
 
  /* ---------- the plan: shots, times, transitions ---------- */
- function trOf(i,fa,it){if(i===fa)return M.tr.ba;let c=M.tr.cut[it.id];if(c)return c;return M.tr.def==='mix'?MIX[i%MIX.length]:M.tr.def}
+ function trOf(i,fa,it){if(i===fa)return M.tr.ba;let c=M.tr.cut[it.id];if(c)return c;return M.tr.def==='mix'?MIX[i%MIX.length]:M.tr.def==='pmix'?PMIX[i%PMIX.length]:M.tr.def}
  function plan(){let segs=[],t=0;M.b.forEach((it,i)=>{let d=segLen(it,0);segs.push({it:it,s:t,d:d,sec:0,i:i});t+=d});let A0=t,fa=M.b.length?segs.length:-1;
   M.a.forEach((it,i)=>{let d=segLen(it,1);segs.push({it:it,s:t,d:d,sec:1,i:M.b.length+i});t+=d});
   segs.forEach((s,i)=>{if(s.it.kind==='vid'){let S=srcLen(s.it,s.sec);s.it.ts=Math.max(0,Math.min(s.it.ts,(s.it.dur||S)-S))}let id=i>0?trOf(i,fa,s.it):'cut';s.tr=id;s.td=i>0?Math.min((TRM[id]||TRM.fade)[2],s.d*.6,segs[i-1].d*.9):0});
@@ -12844,10 +12853,55 @@ const RM=[
   let s=(fit?Math.min(W/cw,H/ch):Math.max(W/cw,H/ch))*z*(tf?tf.s:1),w=cw*s,h=ch*s,x=(W-w)/2+px+(tf?tf.x*W:0),y=(H-h)/2+(tf?tf.y*H:0);
   if(x>.5||y>.5||x+w<W-.5||y+h<H-.5){let bg=it.kind==='vid'?blurOf(src,sw,sh,it.bgc):it.bg;if(bg)g.drawImage(bg,0,0,W,H);g.fillStyle='rgba(0,0,0,.28)';g.fillRect(0,0,W,H)}
   if(fit||(tf&&tf.s<1)){g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=40;g.drawImage(src,cx,cy,cw,ch,x,y,w,h);g.restore()}else g.drawImage(src,cx,cy,cw,ch,x,y,w,h)}
- let BLC=null;
+ let BLC=null,TBC=null,MKC=null;
+ /* step 196: soft mask helper — B shows where the mask is painted (low-res mask = soft, painterly edges) */
+ const trR=i=>{let x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+ function trSoft(g,A,B,RW,RH,mask,sm){let c=g.canvas,W=c.width,H=c.height;
+  if(!TBC)TBC=document.createElement('canvas');if(TBC.width!==W||TBC.height!==H){TBC.width=W;TBC.height=H}
+  let tg=TBC.getContext('2d');B();tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='copy';tg.drawImage(c,0,0);tg.globalCompositeOperation='source-over';
+  let mw=Math.max(48,Math.round(W/(sm||5))),mh=Math.max(48,Math.round(mw*H/W));
+  if(!MKC)MKC=document.createElement('canvas');if(MKC.width!==mw||MKC.height!==mh){MKC.width=mw;MKC.height=mh}
+  let mg=MKC.getContext('2d');mg.setTransform(1,0,0,1,0,0);mg.clearRect(0,0,mw,mh);mg.setTransform(mw/RW,0,0,mh/RH,0,0);mg.fillStyle='#fff';mg.strokeStyle='#fff';mask(mg);
+  tg.globalCompositeOperation='destination-in';tg.imageSmoothingEnabled=true;tg.imageSmoothingQuality='high';tg.drawImage(MKC,0,0,W,H);tg.globalCompositeOperation='source-over';
+  g.save();g.fillStyle='#000';g.fillRect(0,0,RW,RH);g.restore();A();g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(TBC,0,0);g.restore()}
+ const trBlob=(m,cx,cy,r,sd,n)=>{n=n||28;m.beginPath();for(let i=0;i<=n;i++){let a=i/n*Math.PI*2,w=1+.13*Math.sin(a*3+sd*7)+.08*Math.sin(a*7+sd*3)+.05*Math.sin(a*13+sd);let x=cx+Math.cos(a)*r*w,y=cy+Math.sin(a)*r*w;i?m.lineTo(x,y):m.moveTo(x,y)}m.closePath();m.fill()};
+ const cl01=v=>Math.max(0,Math.min(1,v));
+ function trPaint(g,id,q,A,B,RW,RH,dir){let e=q*q*(3-2*q),hy=Math.hypot(RW,RH),r=rtl();
+  if(q>=.985){B();return}
+  switch(id){
+   case 'water':trSoft(g,A,B,RW,RH,m=>{for(let i=0;i<7;i++){let p=cl01((q*1.45-i*.06)/1),pe=p*p*(3-2*p),cx=RW*(.12+.76*trR(i+1)),cy=RH*(.1+.8*trR(i+11)),rr=pe*hy*(.42+.25*trR(i+21));if(rr<1)continue;
+     m.globalAlpha=.45;trBlob(m,cx,cy,rr*1.12,i+.5);m.globalAlpha=1;trBlob(m,cx,cy,rr,i)}
+     for(let i=0;i<26;i++){let p=cl01(q*1.6-trR(i+40)*.6);if(p<=0)continue;m.globalAlpha=.8;m.beginPath();m.arc(RW*trR(i+50),RH*trR(i+60),p*RW*(.03+.05*trR(i+70)),0,7);m.fill()}m.globalAlpha=1},7);break;
+   case 'brush':{let n=3,bh=RH/n;trSoft(g,A,B,RW,RH,m=>{for(let j=0;j<n;j++){let p=cl01(e*1.75-j*.36),y0=j*bh-bh*.12,h=bh*1.24,k=26;if(p<=0)continue;let rev=(j%2===1)!==r;
+      let core=p*RW*1.15*.84;m.globalAlpha=1;m.fillRect(rev?RW-core:0,y0+h*.08,core,h*.84);
+      for(let i=0;i<k;i++){let len=p*RW*1.15*(.86+.22*trR(j*40+i)),yy=y0+i*h/k,hh=h/k*1.35;let x0=rev?RW-len:0;m.globalAlpha=.7+.3*trR(j*90+i);m.fillRect(x0,yy,len,hh)}}m.globalAlpha=1},3);break}
+   case 'popen':{let cx=RW/2,cy=RH*.46;trSoft(g,A,B,RW,RH,m=>{let p=Math.pow(q,1.35),rr=p*hy*.62;trBlob(m,cx,cy,rr,3,36);
+     for(let i=0;i<16;i++){let a=i/16*Math.PI*2+trR(i)*.3,L2=rr*(1.15+.55*trR(i+5)),w=rr*(.07+.06*trR(i+9));m.save();m.translate(cx,cy);m.rotate(a);m.beginPath();m.ellipse(L2*.55,0,L2*.55,w,0,0,7);m.fill();m.beginPath();m.arc(L2*(1.05+.12*trR(i+13)),0,w*1.1,0,7);m.fill();m.restore()}},4);break}
+   case 'roll':{let y=e*(RH*1.08)-RH*.04;trSoft(g,A,B,RW,RH,m=>{m.fillRect(0,0,RW,Math.max(0,y-RH*.01));for(let i=0;i<60;i++){let x=RW*i/60,hh=RH*(.006+.022*trR(i+3));m.fillRect(x,y-RH*.012,RW/60+1,hh)}},3);
+    if(y>-RH*.03&&y<RH*1.03){let ch=Math.max(26,RH*.045),cw=RW*1.02,cx=-RW*.01,cy=y-ch*.15;g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=ch*.8;g.shadowOffsetY=ch*.25;
+     let gr=g.createLinearGradient(0,cy-ch/2,0,cy+ch/2);gr.addColorStop(0,'#f4f1ea');gr.addColorStop(.45,'#ffffff');gr.addColorStop(1,'#b9b3a6');g.fillStyle=gr;g.beginPath();g.roundRect(cx,cy-ch/2,cw,ch,ch/2);g.fill();g.shadowColor='transparent';
+     g.fillStyle='rgba(120,110,95,.18)';for(let i=0;i<90;i++){g.fillRect(cx+cw*trR(i+100),cy-ch/2+ch*trR(i+200),2.5,ch*.18)}
+     let hx=r?RW*.16:RW*.84;g.strokeStyle='#9aa0a6';g.lineWidth=Math.max(5,RW*.011);g.lineCap='round';g.beginPath();g.moveTo(hx,cy+ch*.45);g.lineTo(hx,cy+ch*1.6);g.lineTo(RW/2,cy+ch*2.2);g.lineTo(RW/2,cy+ch*3.4);g.stroke();
+     g.fillStyle='#1f2937';g.beginPath();g.roundRect(RW/2-RW*.022,cy+ch*3.2,RW*.044,ch*3.4,RW*.02);g.fill();g.restore()}break}
+   case 'tape':{let t2=e*1.25-.1,dx=r?-1:1;
+    let edge=t2*(RW+RH*.55);
+    trSoft(g,A,B,RW,RH,m=>{m.beginPath();if(!r){m.moveTo(0,0);m.lineTo(Math.max(0,edge),0);m.lineTo(Math.max(0,edge-RH*.55),RH);m.lineTo(0,RH)}else{m.moveTo(RW,0);m.lineTo(RW-Math.max(0,edge),0);m.lineTo(RW-Math.max(0,edge-RH*.55),RH);m.lineTo(RW,RH)}m.closePath();m.fill()},2);
+    let tw=Math.max(40,RW*.11),x1=r?RW-edge:edge,x2=r?RW-(edge-RH*.55):edge-RH*.55;
+    if(q<.97){g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=tw*.35;g.shadowOffsetX=dx*tw*.12;let a=Math.atan2(RH,x2-x1),L3=Math.hypot(RH,x2-x1)*1.2;g.translate((x1+x2)/2+dx*tw*.5,RH/2);g.rotate(a);
+     let gr=g.createLinearGradient(0,-tw/2,0,tw/2);gr.addColorStop(0,'#e9d27c');gr.addColorStop(.5,'#f6e7a6');gr.addColorStop(1,'#d6bb5c');g.fillStyle=gr;g.beginPath();g.rect(-L3/2,-tw/2,L3,tw);g.fill();g.shadowColor='transparent';
+     g.fillStyle='rgba(140,110,40,.13)';for(let i=0;i<70;i++)g.fillRect(-L3/2+L3*trR(i+300),-tw/2+tw*trR(i+400),L3*.04,1.5);g.restore()}break}
+   case 'trowel':{let ox=r?RW*1.25:-RW*.25,oy=RH*1.12,R0=hy*.15,bw=hy*.26;trSoft(g,A,B,RW,RH,m=>{m.lineCap='butt';for(let j=0;j<4;j++){let p=cl01(e*1.7-j*.23),a0=-Math.PI/2-.35,a1=a0+p*1.5;if(p<=0)continue;let rr=R0+j*bw*.9+bw/2;m.lineWidth=bw*1.08;m.beginPath();
+      if(!r)m.arc(ox,oy,rr,-Math.PI*.5,-Math.PI*.5+p*Math.PI*.57);else m.arc(ox,oy,rr,-Math.PI*.5,-Math.PI*.5-p*Math.PI*.57,true);m.stroke()}},3);
+    {let p=cl01(e*1.7-3*.23);if(q<.95){let rr=R0+3*bw*.9+bw/2,a=!r?-Math.PI*.5+p*Math.PI*.57:-Math.PI*.5-p*Math.PI*.57,tx=ox+Math.cos(a)*rr,ty=oy+Math.sin(a)*rr,s2=RW*.16;
+     g.save();g.translate(tx,ty);g.rotate(a+(r?-Math.PI/2:Math.PI/2));g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=s2*.25;g.shadowOffsetY=s2*.06;let gr=g.createLinearGradient(-s2,0,s2,0);gr.addColorStop(0,'#8d949b');gr.addColorStop(.5,'#e6e9ec');gr.addColorStop(1,'#7b828a');g.fillStyle=gr;
+     g.beginPath();g.moveTo(-s2,s2*.18);g.lineTo(s2,s2*.18);g.lineTo(s2*.72,-s2*.16);g.lineTo(-s2*.72,-s2*.16);g.closePath();g.fill();g.shadowColor='transparent';g.fillStyle='#5b4636';g.beginPath();g.roundRect(-s2*.42,-s2*.52,s2*.84,s2*.22,s2*.1);g.fill();g.fillStyle='#9aa0a6';g.fillRect(-s2*.05,-s2*.32,s2*.1,s2*.18);g.restore()}}break}
+   case 'drip':{trSoft(g,A,B,RW,RH,m=>{let base=Math.max(0,e*1.15-.15)*RH,n=11,w=RW/n;m.fillRect(0,0,RW,base+RH*.02);
+     for(let i=0;i<n;i++){let ln=e*RH*(.25+.55*trR(i+500))*1.2,ww=w*(.45+.4*trR(i+600)),x=i*w+(w-ww)/2+w*.15*(trR(i+700)-.5);if(ln<2)continue;m.beginPath();m.roundRect(x,0,ww,base+ln,ww/2);m.fill();m.beginPath();m.arc(x+ww/2,base+ln-ww*.1,ww*.62,0,7);m.fill()}},3);break}
+   default:A()}}
  function trans(g,id,q,A,B){let k=K(),D0=DIM(),RW=D0.W,RH=D0.H,e=q*q*(3-2*q),dir=rtl()?-1:1;
   const at=(f,x,y,s,a)=>{g.save();if(a!=null)g.globalAlpha=a;g.translate(RW/2+x,RH/2+y);g.scale(s,s);g.translate(-RW/2,-RH/2);f();g.restore()};
   const clip=(path)=>{g.save();g.beginPath();path();g.clip();B();g.restore()};
+  if(TRM[id]&&TRM[id][4]==='p'&&id!=='pmix')return trPaint(g,id,q,A,B,RW,RH,dir);
   switch(id){
    case 'cut':B();break;
    case 'fade':A();at(B,0,0,1,e);break;
@@ -12871,7 +12925,7 @@ const RM=[
   if(pvw&&M.ftsel&&FTB.b){let b=FTB.b;og.save();og.setLineDash([14,9]);og.lineWidth=4;og.strokeStyle='#FFD200';og.strokeRect(b.cx-b.w/2-8,b.cy-b.h/2-8,b.w+16,b.h+16);og.restore()}if(nn){ftCorner(g,k,D);ovPut(g)}return sg}
 
  /* ---------- live preview in the top of the screen ---------- */
- const PW={on:false,t:0,last:0,raf:0,until:0,P:null};window.__mtPW=PW;
+ const PW={on:false,t:0,last:0,raf:0,until:0,P:null};window.__mtPW=PW;window.__mtFrame=t=>{let g=pvCtx();if(g){let P=plan();frame(g,P,t);return P.segs.map(z=>[z.s,z.td,z.tr])}};
  const allIt=()=>M.b.concat(M.a);
  const pauseAll=()=>{allIt().forEach(it=>{if(it.kind==='vid')try{it.el.pause();it.el.muted=true}catch(e){}});try{layVids().forEach(x=>x.el.pause())}catch(e){}};
  function pvCtx(){let c=$('mtC');if(!c)return null;let g=c.getContext('2d',{alpha:false}),k=K();let D=DIM();g.setTransform(c.width/D.W,0,0,c.height/D.H,0,0);return g}
@@ -13478,6 +13532,7 @@ const RM=[
    if(D.num)h+=seg('no',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],x.no||1,T.stkN);
    if(D.tx!=null&&(!D.logo||(x.ls||'circle')==='badge'))h+='<div class="mt-er"><label><span>'+L(T.stkTx)+'</span></label><input id="mtStT" dir="auto" maxlength="40" value="'+esc(x.tx||'')+'" placeholder="'+esc(stkPh(x,D))+'"></div>';
    if(D.pre)h+='<div class="mt-sgw"><div class="mt-sg mt-pre">'+D.pre.map((q,i)=>'<button data-pre="'+i+'">'+esc(L(q))+'</button>').join('')+'</div></div>';
+   if(window.__STK&&__STK.dir&&__STK.dir(x.sid))h+=seg('fl',[['0',T.fl0],['h',T.flH],['v',T.flV],['hv',T.flHV]],(x.fh?'h':'')+(x.fv?'v':'')||'0',T.stkDir);
    h+=seg('an',[['loop',T.anL],['once',T.anO],['none',T.anN]],x.an||'loop',T.stkAn)+seg('bp',[[1,T.on1],[0,T.none]],x.bp?1:0,T.stkBp)+rng('mtLs',T.sz,6,160,1,Math.round(x.s*100))+rng('mtLo',T.op,20,100,5,Math.round((x.op==null?1:x.op)*100))+
     '<div class="mt-row"><button class="mt-bt" id="mtStR">'+IC.stk+L(T.stkRep)+'</button><button class="mt-bt" id="mtStS">'+IC.addP+L(T.stkTpl)+'</button></div>';
    }
@@ -13485,7 +13540,7 @@ const RM=[
   p.innerHTML=h+'<p class="mt-hn">'+L(T.layH)+'</p>';{let tt0=$('mtShT');if(tt0)tt0.textContent=L(x.k==='stk'?stkName(x):x.k==='pip'?T.pip:x.k==='lt'?T.lt:x.k==='blr'?T.blr:T.qr)}
   let dn=0;const once=()=>{if(!dn){dn=1;mut()}};
   p.querySelectorAll('.mt-sg button').forEach(b=>b.onclick=()=>{let gk=b.parentNode.dataset.g,v=b.dataset.v;mut();
-   if(x.k==='stk'&&['th','an','ls','lr','la','bp'].indexOf(gk)>=0)setTimeout(()=>stkPrev(x),60);if(x.k==='pip'&&(gk==='ai'||gk==='ao')){x[gk]=v;setTimeout(()=>{let P=plan();if(gk==='ai')pvPlay(Math.max(0,x.at),Math.min(P.main,x.at+1));else pvPlay(Math.max(0,x.at+x.d-1),Math.min(P.main,x.at+x.d))},60)}if(['th','an','ls','lr','la'].indexOf(gk)>=0)x[gk]=v;else if(gk==='ar')x.ar=+v||0;else if(gk==='bp')x.bp=+v;else if(gk==='no'){x.no=+v;x.tx=''}else if(gk==='sh')x.sh=v;else if(gk==='pe'){x.pe=v;if(v&&x.pk==null)x.pk=1}else if(gk==='pk')x.pk=+v;else if(gk==='bd')x.bd=+v;else if(gk==='st')x.st=v;else if(gk==='lg')x.lg=+v;else if(gk==='py')x.y=+v;else if(gk==='str')x.str=+v;else if(gk==='cap')x.cap=+v;
+   if(x.k==='stk'&&['th','an','ls','lr','la','bp'].indexOf(gk)>=0)setTimeout(()=>stkPrev(x),60);if(x.k==='pip'&&(gk==='ai'||gk==='ao')){x[gk]=v;setTimeout(()=>{let P=plan();if(gk==='ai')pvPlay(Math.max(0,x.at),Math.min(P.main,x.at+1));else pvPlay(Math.max(0,x.at+x.d-1),Math.min(P.main,x.at+x.d))},60)}if(['th','an','ls','lr','la'].indexOf(gk)>=0)x[gk]=v;else if(gk==='ar')x.ar=+v||0;else if(gk==='bp')x.bp=+v;else if(gk==='no'){x.no=+v;x.tx=''}else if(gk==='fl'){x.fh=v.indexOf('h')>=0?1:0;x.fv=v.indexOf('v')>=0?1:0;setTimeout(()=>stkPrev(x),60)}else if(gk==='sh')x.sh=v;else if(gk==='pe'){x.pe=v;if(v&&x.pk==null)x.pk=1}else if(gk==='pk')x.pk=+v;else if(gk==='bd')x.bd=+v;else if(gk==='st')x.st=v;else if(gk==='lg')x.lg=+v;else if(gk==='py')x.y=+v;else if(gk==='str')x.str=+v;else if(gk==='cap')x.cap=+v;
    else if(gk==='cn'){let D=DIM(),b2=LB[x.id],mw=b2?b2.w/2/D.W:.15,mh=b2?b2.h/2/D.H:.1,m=.03;x.x=v[1]==='l'?mw+m:1-mw-m;x.y=v[0]==='t'?mh+.06:1-mh-.1}
    layEdit(p);pvDraw(PW.t)});
   if(x.k==='stk'){let ti=$('mtStT');if(ti){ti.addEventListener('focus',once);ti.oninput=()=>{once();x.tx=ti.value;pvDraw(PW.t);let sl=($('mtTl')||{}).scrollLeft||0;timeline();let tl=$('mtTl');if(tl){SC.set=Math.round(sl);tl.scrollLeft=sl}}}
@@ -13605,11 +13660,12 @@ const RM=[
    let head=c==='ba'?L(T.baT):c!=null?L(T.cutT)+' '+(P.segs.findIndex(s=>s.it.id===c)+1):L(T.all);
    p.innerHTML='<div class="mt-tt"><b>'+L(T.phM)+'</b></div><div class="mt-md2" id="mtKb"><button data-kb="0" class="'+(M.kb?'':'on')+'">'+L(T.phS)+'</button><button data-kb="1" class="'+(M.kb?'on':'')+'">'+L(T.phZ)+'</button></div>'+
     '<div class="mt-tt"><b>'+head+'</b></div><button class="mt-aa2'+(M.trAll?' on':'')+'" id="mtAll"'+(c==null?' disabled':'')+'><i></i>'+L(T.applyAll)+'</button><div class="mt-tr">'+
-    TR.filter(t=>t[0]!=='mix'||M.trAll).map(t=>'<button data-tr="'+t[0]+'" class="'+(t[0]===cur?'on':'')+'">'+SV(t[3])+'<span>'+L(t[1])+'</span></button>').join('')+'</div>';
+    TR.filter(t=>(t[0]!=='mix'||M.trAll)&&t[4]!=='p').map(t=>'<button data-tr="'+t[0]+'" class="'+(t[0]===cur?'on':'')+'">'+SV(t[3])+'<span>'+L(t[1])+'</span></button>').join('')+'</div>'+
+    '<div class="mt-tt"><b>'+L(T.trP)+'</b></div><div class="mt-tr">'+TR.filter(t=>(t[0]!=='pmix'||M.trAll)&&t[4]==='p').map(t=>'<button data-tr="'+t[0]+'" class="'+(t[0]===cur?'on':'')+'">'+SV(t[3])+'<span>'+L(t[1])+'</span></button>').join('')+'</div>';
    p.querySelectorAll('[data-kb]').forEach(x=>x.onclick=()=>{M.kb=+x.dataset.kb;try{localStorage.setItem('mtKb',String(M.kb))}catch(e){}p.querySelectorAll('[data-kb]').forEach(y=>y.classList.toggle('on',y===x));let s0=plan().segs.find(z=>z.it.kind==='img');if(s0)pvPlay(s0.s,s0.s+s0.d)});
-   $('mtAll').onclick=()=>{M.trAll=M.trAll?0:1;if(M.trAll){mut();let id=c==='ba'?M.tr.ba:(M.tr.cut[c]||cur);if(id&&id!=='mix'){M.tr.def=id;M.tr.ba=id;M.tr.cut={};trSave();try{toast(L(T.allDone))}catch(e){}}}refresh()};
+   $('mtAll').onclick=()=>{M.trAll=M.trAll?0:1;if(M.trAll){mut();let id=c==='ba'?M.tr.ba:(M.tr.cut[c]||cur);if(id&&!isMix(id)){M.tr.def=id;M.tr.ba=id;M.tr.cut={};trSave();try{toast(L(T.allDone))}catch(e){}}}refresh()};
    p.querySelectorAll('[data-tr]').forEach(x=>x.onclick=()=>{let id=x.dataset.tr;
-    mut();if(M.trAll){M.tr.def=id;if(id!=='mix')M.tr.ba=id;M.tr.cut={};trSave()}else if(c==='ba'){M.tr.ba=id;trSave()}else if(c!=null)M.tr.cut[c]=id;
+    mut();if(M.trAll){M.tr.def=id;if(!isMix(id))M.tr.ba=id;M.tr.cut={};trSave()}else if(c==='ba'){M.tr.ba=id;trSave()}else if(c!=null)M.tr.cut[c]=id;
     p.querySelectorAll('[data-tr]').forEach(y=>y.classList.toggle('on',y===x));let sl=($('mtTl')||{}).scrollLeft||0;timeline();let tl=$('mtTl');if(tl){SC.set=Math.round(sl);tl.scrollLeft=sl};
     let P2=plan();if(c!=null)pvCut(c);else{let i=P2.segs.findIndex((s,j)=>j>0);if(i>0)pvCut(i===P2.fa?'ba':P2.segs[i].it.id)}});return}
   if(M.tab==='mus'){p.innerHTML='<div id="rvMu"></div>';p.firstChild.addEventListener('click',e=>{if(e.target.closest('button[data-g],button[data-m]'))mut()},true);M.onFile=()=>{let sl=($('mtTl')||{}).scrollLeft||0;timeline();let tl=$('mtTl');if(tl){SC.set=Math.round(sl);tl.scrollLeft=sl}};try{window.__rvAudio&&__rvAudio.ui($('rvMu'),M)}catch(e){}
@@ -14090,7 +14146,9 @@ const RM=[
  const BG=(g,t,x0,y0,x1,y1)=>t.bg==='gold'?gold(g,x0,y0,x1,y1):t.bg;
  const LNC=(g,t)=>t.bg==='gold'?gold(g,-200,-100,200,100):t.ln;
  function rr(g,x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
- function tx(g,s,x,y,z,w,c,mw,al){if(s==null||s==='')return 0;s=String(s);g.save();g.textAlign=al||'center';g.textBaseline='middle';try{g.direction=isAr(s)?'rtl':'ltr'}catch(e){}
+ /* step 196: a sticker can be flipped (arrow points the other way) while its words stay readable */
+ let FL={h:0,v:0};
+ function tx(g,s,x,y,z,w,c,mw,al){if(s==null||s==='')return 0;s=String(s);g.save();if(FL.h||FL.v){g.translate(x,y);g.scale(FL.h?-1:1,FL.v?-1:1);x=0;y=0;if(FL.h&&al)al=al==='right'?'left':al==='left'?'right':al}g.textAlign=al||'center';g.textBaseline='middle';try{g.direction=isAr(s)?'rtl':'ltr'}catch(e){}
   let k=z;g.font=F(w,k);while(mw&&g.measureText(s).width>mw&&k>10){k-=1;g.font=F(w,k)}g.fillStyle=c;g.fillText(s,x,y+k*.06);let r=g.measureText(s).width;g.restore();return r}
  function tw(g,s,z,w){g.save();g.font=F(w,z);let r=g.measureText(String(s||'')).width;g.restore();return r}
  function pill(g,t,x,y,w,h,r){g.save();g.shadowColor=t.sh;g.shadowBlur=18;g.shadowOffsetY=5;rr(g,x,y,w,h,r);g.fillStyle=BG(g,t,x,y,x+w,y+h);g.fill();g.restore();
@@ -14203,11 +14261,12 @@ const RM=[
  function info(){let d={};try{d=JSON.parse(localStorage.getItem('pjDef')||'{}')}catch(e){}if(d.pLogo&&d.pLogo!==LOGO.src){LOGO.src=d.pLogo;let im=new Image();im.onload=()=>{LOGO.img=im};im.src=d.pLogo}
   return{name:String(d.pName||d.pOwner||'').trim(),ph:String(d.pPhone||d.pWa||'').trim(),city:String(d.pCity||'').trim(),logo:LOGO.img}}
  /* draw sticker o (o.sid, o.th, o.tx, o.an...) at u seconds into its life, inside a box w wide centred on (0,0) of g */
- function draw(g,o,u,w){let s=BY[o.sid];if(!s)return;let t=TH[o.th]||TH.gold;g.save();let k=w/400;g.scale(k,k);try{s.draw(g,u,o,t,info())}catch(e){}g.restore()}
+ function draw(g,o,u,w){let s=BY[o.sid];if(!s)return;let t=TH[o.th]||TH.gold;g.save();let k=w/400,fh=o.fh&&DIR[o.sid]?1:0,fv=o.fv&&DIR[o.sid]?1:0;g.scale(fh?-k:k,fv?-k:k);FL={h:fh,v:fv};try{s.draw(g,u,o,t,info())}catch(e){}FL={h:0,v:0};g.restore()}
+ const DIR={carrow:1,pointer:1,led:1,angle:1,dim:1,roller:1,brush:1,bucket:1,sweep:1,wipe:1};
  const TC={};
  function thumb(id,th){let k=id+'|'+(th||'gold');if(TC[k])return TC[k];let s=BY[id];if(!s)return'';let c=document.createElement('canvas'),sz=168;c.width=c.height=sz;let g=c.getContext('2d');g.translate(sz/2,sz/2);let sc=Math.min(1,400/Math.max(400,s.h*1.0));
   draw(g,{sid:id,th:th||'gold',an:'once',no:1},s.cat==='fx'?.6:3,sz*.86*sc);return TC[k]=c.toDataURL('image/png')}
- window.__STK={list:S.map(s=>({id:s.id,cat:s.cat,n:s.n,h:s.h,tx:s.tx,pre:s.pre,logo:!!s.logo,lgo:s.lgo})),cats:CAT,themes:Object.keys(TH).map(k=>({id:k,n:TH[k].n})),draw:draw,thumb:thumb,box:id=>{let s=BY[id];return s?{w:400,h:s.h}:{w:400,h:400}},info:info,L3:L3};
+ window.__STK={list:S.map(s=>({id:s.id,cat:s.cat,n:s.n,h:s.h,tx:s.tx,pre:s.pre,logo:!!s.logo,lgo:s.lgo})),cats:CAT,themes:Object.keys(TH).map(k=>({id:k,n:TH[k].n})),draw:draw,thumb:thumb,box:id=>{let s=BY[id];return s?{w:400,h:s.h}:{w:400,h:400}},info:info,L3:L3,dir:id=>!!DIR[id]};
 }catch(e){(window.__iErr=window.__iErr||[]).push('step192stk:'+e)}})();
 /* ===== step 195: «saved» confirmation for every save to the phone (pictures, plans, videos, PDF) ===== */
 (function(){try{
@@ -14221,3 +14280,6 @@ const RM=[
    window.AndroidBridge=P;if(window.AndroidBridge!==P){try{Object.defineProperty(window,'AndroidBridge',{value:P,configurable:true,writable:true})}catch(e){}}}catch(e){}}
  wrap();document.addEventListener('DOMContentLoaded',wrap);setTimeout(wrap,1500);
 }catch(e){(window.__iErr=window.__iErr||[]).push('step195save:'+e)}})();
+
+/* step 196: the toast sits above every full-screen editor (plan, notes, studio), so «saved» and «tap again to delete» show at once */
+(function(){try{let st=document.createElement('style');st.textContent='#toast{z-index:2147483647!important;position:fixed!important}button.dl.arm,.dl.arm{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important;transition:background .15s}';(document.head||document.documentElement).appendChild(st)}catch(e){}})();

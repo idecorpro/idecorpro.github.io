@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /c.html
+
+Sitemap: https://idecorpro.github.io/sitemap.xml

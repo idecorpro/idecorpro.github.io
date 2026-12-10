@@ -3300,7 +3300,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=202;window.APP_VER='1.6.3';
+ window.APP_BUILD=203;window.APP_VER='1.6.3';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
 /* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
 window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
@@ -4774,7 +4774,7 @@ var IDPEC=(function(){
   latest:["لديك آخر نسخة ✓","You have the latest version ✓","Vous avez la dernière version ✓","Tienes la última versión ✓","En son sürüm sizde ✓","Sie haben die neueste Version ✓","Tem a versão mais recente ✓"],
   chk:["تحقق الآن","Check now","Vérifier","Comprobar","Şimdi kontrol et","Jetzt prüfen","Verificar"],dl:["تحميل التحديث","Download update","Télécharger","Descargar","İndir","Herunterladen","Transferir"],
   mustNow:["هذا التحديث ضروري: ثبّته لمواصلة العمل","This update is required to keep working","Cette mise à jour est nécessaire pour continuer"],mustIn:["يصبح هذا التحديث إجبارياً بعد %d أيام","This update becomes required in %d days","Cette mise à jour devient obligatoire dans %d jours"],badUrl:["رابط التحميل غير معتمد، تواصل مع iDecor PRO على واتساب","The download link is not trusted, contact iDecor PRO on WhatsApp","Lien non reconnu, contactez iDecor PRO sur WhatsApp"],
-  dlIng:["جاري تحميل التحديث","Downloading the update","Téléchargement de la mise à jour"],dlWait:["في انتظار الإنترنت…","Waiting for internet…","En attente d'internet…"],dlInst:["في النافذة التي فُتحت اضغط «تحديث». مشاريعك وبياناتك تبقى محفوظة","In the window that opened, tap «Update». Your projects and data stay saved","Dans la fenêtre ouverte, touchez « Mettre à jour ». Vos projets restent enregistrés"],perm1:["مرة واحدة فقط: فعّل «السماح من هذا المصدر» لتطبيق iDecor PRO في الصفحة التي فُتحت، ثم ارجع هنا ويكمل التثبيت وحده","Once only: turn on «Allow from this source» for iDecor PRO on the page that opened, then come back and it continues","Une seule fois : activez « Autoriser cette source » pour iDecor PRO, puis revenez"],permB:["متابعة التثبيت","Continue installing","Continuer l'installation"],dlErr:["تعذّر التحميل داخل التطبيق","The download in the app failed","Le téléchargement dans l'app a échoué"],dlBad:["الملف ليس تحديثاً رسمياً من iDecor PRO فحُذف","This file is not an official iDecor PRO update, it was deleted","Ce fichier n'est pas une mise à jour officielle, il a été supprimé"],reIns:["فتح نافذة التثبيت مرة أخرى","Open the installer again","Rouvrir l'installation"],dlBr:["التحميل من المتصفح","Download in the browser","Télécharger dans le navigateur"],
+  dlIng:["جاري تحميل التحديث","Downloading the update","Téléchargement de la mise à jour"],dlWait:["في انتظار الإنترنت…","Waiting for internet…","En attente d'internet…"],dlInst:["في النافذة التي فُتحت اضغط «تحديث». مشاريعك وبياناتك تبقى محفوظة","In the window that opened, tap «Update». Your projects and data stay saved","Dans la fenêtre ouverte, touchez « Mettre à jour ». Vos projets restent enregistrés"],perm1:["مرة واحدة فقط: فعّل «السماح من هذا المصدر» لتطبيق iDecor PRO في الصفحة التي فُتحت، ثم ارجع هنا ويكمل التثبيت وحده","Once only: turn on «Allow from this source» for iDecor PRO on the page that opened, then come back and it continues","Une seule fois : activez « Autoriser cette source » pour iDecor PRO, puis revenez"],permB:["متابعة التثبيت","Continue installing","Continuer l'installation"],dlErr:["تعذّر التحميل داخل التطبيق","The download in the app failed","Le téléchargement dans l'app a échoué"],dlOld:["ملف التحديث على الخادم ما زال النسخة القديمة. حاول بعد بضع دقائق","The update file on the server is still the old version. Try again in a few minutes","Le fichier sur le serveur est encore l'ancienne version. Réessayez dans quelques minutes"],dlBad:["الملف ليس تحديثاً رسمياً من iDecor PRO فحُذف","This file is not an official iDecor PRO update, it was deleted","Ce fichier n'est pas une mise à jour officielle, il a été supprimé"],reIns:["فتح نافذة التثبيت مرة أخرى","Open the installer again","Rouvrir l'installation"],dlBr:["التحميل من المتصفح","Download in the browser","Télécharger dans le navigateur"],
   later:["لاحقاً","Later","Plus tard","Más tarde","Sonra","Später","Mais tarde"],off:["تعذّر الاتصال، تحقق من الإنترنت","Can't connect, check the internet","Connexion impossible","Sin conexión","Bağlanılamadı","Keine Verbindung","Sem ligação"],
   whatsnew:["الجديد","What's new","Nouveautés","Novedades","Yenilikler","Neu","Novidades"],updH:["بياناتك ومشاريعك تبقى محفوظة عند التحديث","Your data and projects stay saved when you update","Vos données restent enregistrées","Tus datos se conservan","Verileriniz korunur","Ihre Daten bleiben erhalten","Os seus dados ficam guardados"]
  };
@@ -4949,7 +4949,7 @@ var IDPEC=(function(){
  const notes=u=>u&&u.notes?(u.notes[LANG]||u.notes.ar||u.notes.en||''):'';
  /* step 177: the update downloads inside the app (progress shown here), then Android's installer opens; the browser stays as a fallback */
  const UB=()=>{try{return window.AndroidBridge&&AndroidBridge.updStart?AndroidBridge:null}catch(e){return null}};
- let UPT=0,UWAIT=null;
+ let UPT=0,UWAIT=null,UOLD=0;
  const ust=()=>{try{return JSON.parse(UB().updState())}catch(e){return{st:'none'}}};
  function upg(box,h){let p=box.querySelector('.upg');if(!p){p=document.createElement('div');p.className='upg';p.style.cssText='margin-top:12px';box.appendChild(p)}p.innerHTML=h;let r=box.querySelector('.urow');if(r)r.style.display='none'}
  function ufail(u,box,m){clearInterval(UPT);upg(box,'<div style="color:#FCA5A5;font-size:12.5px;margin-bottom:8px">'+esc(m)+'</div><button class="btn act" data-a="br" style="width:100%;padding:13px">'+L(T.dlBr)+'</button>')}
@@ -4963,6 +4963,8 @@ var IDPEC=(function(){
   if(r==='ok'){UWAIT=null;upg(box,'<div style="font-size:13px;color:#86EFAC;line-height:1.7">'+L(T.dlInst)+'</div><button class="btn" data-a="ins" style="width:100%;padding:12px;margin-top:10px">'+L(T.reIns)+'</button>');return}
   if(r==='perm'){UWAIT={u:u,box:box};upg(box,'<div style="font-size:13px;color:#FDE68A;line-height:1.7">'+L(T.perm1)+'</div><button class="btn act" data-a="ins" style="width:100%;padding:13px;margin-top:10px">'+L(T.permB)+'</button>');return}
   if(r==='err:nofile'&&!again){lss('updDl','');uget(u,box);return}
+  /* step 203: the downloaded file is not newer than the app (an old file kept from before): download again once */
+  if(r==='err:old'){lss('updDl','');if(UOLD++<1){uget(u,box);return}ufail(u,box,L(T.dlOld));return}
   lss('updDl','');ufail(u,box,r==='err:sign'||r==='err:notidecor'?L(T.dlBad):L(T.dlErr))}
  function uget(u,box){let b=UB();if(!b){openUrl(u.url);return}let s=ust(),mine=lsg('updDl','')===String(u.build);
   if(mine&&s.st==='done'){uinst(u,box,0);return}if(mine&&(s.st==='run'||s.st==='wait')){upoll(u,box);return}
@@ -12107,6 +12109,8 @@ const RM=[
  function news(){let b=+(window.APP_BUILD||0),last=+lsg('lastBuild','0');
   if(!last){lss('lastBuild',String(b));if(!lsg('privOK',''))return;last=b-1}
   if(last>=b)return;if($('tu2')||$('prvG')||$('welO')||$('roleO')){setTimeout(news,3000);return}lss('lastBuild',String(b));
+  /* step 203: a fix with the same version name does not show «what's new» again */
+  if(lsg('nwVer','')===String(window.APP_VER||''))return;lss('nwVer',String(window.APP_VER||''));
   let o=document.createElement('div');o.id='nwO';o.dir=rtl()?'rtl':'ltr';
   o.innerHTML='<div class="nw-bx"><div class="tu-ic">'+SV(I.spark,40)+'</div><b>'+L(NEWS.t)+' '+esc(window.APP_VER||'')+'</b><ul>'+NEWS.l.map(x=>'<li><i></i><span>'+L(x)+'</span></li>').join('')+'</ul><button class="tu-g">'+L(NEWS.ok)+'</button></div>';
   document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.closest('button')){o.remove()}}}

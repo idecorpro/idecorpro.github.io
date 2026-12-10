@@ -3300,7 +3300,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=201;window.APP_VER='1.6.3';
+ window.APP_BUILD=202;window.APP_VER='1.6.3';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
 /* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
 window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
@@ -4765,7 +4765,7 @@ var IDPEC=(function(){
   exp:["انتهى الاشتراك","Subscription ended","Abonnement terminé","Suscripción terminada","Abonelik bitti","Abo beendet","Subscrição terminou"],
   soon:["اشتراكك ينتهي بعد","Your subscription ends in","Votre abonnement se termine dans","Tu suscripción termina en","Aboneliğiniz bitiyor:","Ihr Abo endet in","A sua subscrição termina em"],
   days:["أيام","days","jours","días","gün","Tagen","dias"],renew:["جدّد","Renew","Renouveler","Renovar","Yenile","Verlängern","Renovar"],
-  featPaid:["هذه الأداة ضمن PRO: انتهى اشتراكك","This tool is part of PRO: your subscription has ended","Cet outil fait partie de PRO : votre abonnement est terminé"],rev:["معاينة معلومات الدفع","Show payment details","Afficher les coordonnées"],hideP:["إخفاء","Hide","Masquer"],upg:["ترقية","Upgrade","Passer à PRO"],nSub:["عدد مرات الاشتراك","Times subscribed","Nombre d'abonnements"],mgT:["اشتراكك","Your subscription","Votre abonnement"],mgE:["ينتهي في","Ends on","Se termine le"],mgL:["الأيام المتبقية","Days left","Jours restants"],mgN:["جدّد اشتراكك قبل 3 أيام من انتهائه. إذا جدّدت قبل ذلك تُضاف المدة الجديدة بعد نهاية اشتراكك الحالي، فلا يضيع أي يوم.","Renew 3 days before it ends. Renewing earlier adds the new period after the current one, so no day is lost.","Renouvelez 3 jours avant la fin. Plus tôt, la nouvelle période s'ajoute après l'actuelle : aucun jour perdu."],mgR:["تجديد الاشتراك","Renew","Renouveler"],plan:["الاشتراك","Subscription","Abonnement","Suscripción","Abonelik","Abo","Subscrição"],manage:["إدارة","Manage","Gérer","Gestionar","Yönet","Verwalten","Gerir"],up:["اشترك","Subscribe","S'abonner","Suscribirse","Abone ol","Abonnieren","Subscrever"],
+  mgN:["إذا جدّدت قبل انتهاء اشتراكك، تُضاف المدة الجديدة بعد نهايته، فلا يضيع أي يوم.","If you renew before your subscription ends, the new period is added after it, so no day is lost.","Si vous renouvelez avant la fin, la nouvelle période s'ajoute après : aucun jour perdu."],featPaid:["هذه الأداة ضمن PRO: انتهى اشتراكك","This tool is part of PRO: your subscription has ended","Cet outil fait partie de PRO : votre abonnement est terminé"],rev:["معاينة معلومات الدفع","Show payment details","Afficher les coordonnées"],hideP:["إخفاء","Hide","Masquer"],upg:["ترقية","Upgrade","Passer à PRO"],nSub:["عدد مرات الاشتراك","Times subscribed","Nombre d'abonnements"],mgT:["اشتراكك","Your subscription","Votre abonnement"],mgE:["ينتهي في","Ends on","Se termine le"],mgL:["الأيام المتبقية","Days left","Jours restants"],mgR:["تجديد الاشتراك","Renew","Renouveler"],plan:["الاشتراك","Subscription","Abonnement","Suscripción","Abonelik","Abo","Subscrição"],manage:["إدارة","Manage","Gérer","Gestionar","Yönet","Verwalten","Gerir"],up:["اشترك","Subscribe","S'abonner","Suscribirse","Abone ol","Abonnieren","Subscrever"],
   why:{proj:["التجربة المجانية تشمل مشروعين: اشترك لتكمل عملك","The free trial includes 2 projects: subscribe to keep working","L'essai gratuit comprend 2 projets : abonnez-vous pour continuer"],feat:["هذه الأداة ضمن PRO: انتهت تجربتك المجانية","This tool is part of PRO: your free trial has ended","Cet outil fait partie de PRO : votre essai est terminé"],cat:["الكتالوجات الكاملة في Pro","Full catalogues are in Pro","Nuanciers complets en Pro","Catálogos completos en Pro","Tam kataloglar Pro'da","Alle Kataloge in Pro","Catálogos completos no Pro"]},
   /* updates */
   upd:["التحديثات","Updates","Mises à jour","Actualizaciones","Güncellemeler","Updates","Atualizações"],cur:["نسختك","Your version","Votre version","Tu versión","Sürümünüz","Ihre Version","A sua versão"],
@@ -4826,7 +4826,7 @@ var IDPEC=(function(){
   if(pl[0]===2){/* v2: fixed period (start..end) written in the code: safe to enter again after reinstalling */
    let st=pl[9]<<8|pl[10],days=pl[11]<<8|pl[12],ser='2.'+((pl[13]<<8)|pl[14]).toString(36)+'.'+st,end=EPOCH+(st+days+1)*DAY;
    l.v2=l.v2||{};let had=!!l.v2[ser];if(had&&l.v2[ser][3])end=l.v2[ser][3];
-   /* step 201: renewing early never loses days: the new period starts where the current one ends */
+   /* step 202: renewing early never loses days: the new period starts where the current one ends */
    if(!had&&!trial&&l.paidExp&&l.paidExp>Math.max(now,EPOCH+st*DAY))end=l.paidExp+days*DAY;
    if(end<=now)return{err:T.eEnd};
    l.v2[ser]=[st,days,trial?1:0,end];if(trial)l.trialUsed=1;else l.paidExp=Math.max(l.paidExp||0,end);
@@ -12100,7 +12100,7 @@ const RM=[
 
  /* ===== 7) what's new, once after an update ===== */
  const NEWS={v:'1.6.3',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
-  ["الاشتراك: زر «ترقية» قبل الاشتراك و«إدارة» بعده، فيها المدة الباقية وعدد مرات اشتراكك، والتجديد المبكر يُضاف بعد نهاية اشتراكك فلا تخسر أي يوم","Subscription: «Upgrade» before, «Manage» after, with days left and times subscribed; an early renewal is added after your end date","Abonnement : «Passer PRO» puis «Gérer», jours restants et renouvellement anticipé ajouté à la fin"],
+  ["الاشتراك: زر «ترقية» قبل الاشتراك و«إدارة» بعده، فيها المدة الباقية وعدد مرات اشتراكك","Subscription: «Upgrade» before, «Manage» after, with days left and times subscribed","Abonnement : «Passer PRO» puis «Gérer», jours restants et nombre d'abonnements"],
   ["التحديثات تصل تلقائياً بسرعة، دون الضغط على «تحقق الآن»","Updates arrive on their own, quickly","Les mises à jour arrivent seules"],
   ["عين على المشاريع والملاحظات التي فتحتها، ونقطة حمراء على الجديدة","An eye on opened projects and notes, a red dot on new ones","Un œil sur ce qui est ouvert, un point rouge sur le nouveau"],
   ["حجم كل لقطة في المونتاج وحدها، مع «طبّق على كل اللقطات»، وشريط الملصقات يبقى على اختيارك","Each shot keeps its own size, with «Apply to all»; the sticker tabs keep your place","Chaque plan garde sa taille, avec «Appliquer à tous» ; les onglets d'autocollants restent en place"]],ok:["حسناً","OK","OK"]};

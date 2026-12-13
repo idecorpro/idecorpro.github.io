@@ -3321,7 +3321,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=210;window.APP_VER='1.6.7.003';
+ window.APP_BUILD=211;window.APP_VER='1.6.7.004';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
 /* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
 window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
@@ -7531,7 +7531,7 @@ const RM=[
   if(o.r){let P=poly(room(o.r));if(!inPoly({x:c.x+n.x*.05,y:c.y+n.y*.05},P)){n={x:-n.x,y:-n.y}}}
   if(o.s&2)n={x:-n.x,y:-n.y};return{a,b,l,u,c,n,p0:{x:c.x-u.x*o.wd/2,y:c.y-u.y*o.wd/2},p1:{x:c.x+u.x*o.wd/2,y:c.y+u.y*o.wd/2}}}
  function opsOn(P){let out=[];it().ops.forEach(o=>{let s=opSeg(o);if(!s)return;for(let i=0;i<P.length;i++){let a=P[i],b=P[(i+1)%P.length],q=segP(s.c,a,b);if(q.d<.03&&q.t>.001&&q.t<.999){let ex=(b.x-a.x)/D(a,b),ey=(b.y-a.y)/D(a,b);if(Math.abs(ex*s.u.y-ey*s.u.x)<.02){out.push(o);break}}}});return out}
- function mets(r){let P=poly(r),A=area(P),Pm=perim(P)-(r.ow||[]).reduce((s,i)=>i<P.length?s+D(P[i],P[(i+1)%P.length]):s,0),H=r.H||N.H||2.8,os=opsOn(P),O=os.reduce((s,o)=>s+o.wd*o.ht,0);return{P,A,Pm,H,O,Wl:Math.max(0,Pm*H-O),os}}
+ function mets(r){/* step 211: each room's numbers are rounded as shown, so the table rows add up to the total */const r1=v=>Math.round(v*10)/10;let P=poly(r),A=r1(area(P)),Pm=perim(P)-(r.ow||[]).reduce((s,i)=>i<P.length?s+D(P[i],P[(i+1)%P.length]):s,0),H=r.H||N.H||2.8,os=opsOn(P),O=r1(os.reduce((s,o)=>s+o.wd*o.ht,0));return{P,A,Pm,H,O,Wl:Math.max(0,r1(r1(Pm*H)-O)),os}}
  /* ---------- snapping: vertex magnet > straight angle > alignment (yellow) > onto a wall (overshoot fixed) > equal length (yellow) > 5 cm ---------- */
  function snapPt(p,from,skipWall,skipRoom){let tol=14/Z,g=[],eq=[],q={x:p.x,y:p.y},V=verts(skipRoom,skipWall).filter(v=>!from||D(v,from)>1e-6);
   let bv=null,bd=tol;V.forEach(v=>{let d=D(v,q);if(d<bd){bd=d;bv=v}});if(bv)return{p:{x:bv.x,y:bv.y},g,eq,v:1};
@@ -7584,7 +7584,7 @@ const RM=[
   '#plS .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#plS .gr button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#F8FAFC;font:inherit;font-size:12px;font-weight:800}#plS .gr button svg{color:#FFD700}'+
   '#plK .dg{display:flex;justify-content:center;margin:0 0 10px}#plK .dg svg{background:#FBFAF7;border-radius:14px}'+
   '#plK label{display:block;font-size:12px;color:#94A3B8;font-weight:700;margin:0 0 5px}#plK input{width:100%;box-sizing:border-box;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#F8FAFC;font:inherit;font-size:17px;font-weight:800;padding:0 12px}'+
-  '#plK .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#plK .chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#plK .chs button{padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#CBD5E1;font:inherit;font-size:12px;font-weight:700}#plK .chs button.on{background:#FFD200;color:#1A1400;border-color:#FFD200}'+
+  '#plK .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#plK .un{display:flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);margin-top:4px}#plK .un span{font-size:12px;color:#94A3B8;font-weight:700;padding:0 8px;white-space:nowrap}#plK .un button{flex:1;height:36px;border:0;border-radius:10px;background:none;color:#CBD5E1;font:inherit;font-weight:800;font-size:13.5px}#plK .un button.on{background:#FFD700;color:#111}#plK .pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#plK .pre button{height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(255,215,0,.45);background:none;color:#FFD700;font:inherit;font-weight:800;font-size:13px;direction:ltr}#plK .chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#plK .chs button{padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#CBD5E1;font:inherit;font-size:12px;font-weight:700}#plK .chs button.on{background:#FFD200;color:#1A1400;border-color:#FFD200}'+
   '#plK .nt2{margin-top:10px;font-size:12px;color:#94A3B8}#plK .er{min-height:18px;margin-top:8px;font-size:12px;color:#F87171;font-weight:700}#plK .bt{display:flex;gap:8px;margin-top:10px}#plK .bt button{flex:1;height:50px;border-radius:15px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#F8FAFC;font:inherit;font-size:15px;font-weight:800}#plK .bt .ok{border:0;background:linear-gradient(180deg,#FFE15A,#F2C200);color:#1A1400}';
  document.head.appendChild(st);
  /* ---------- open / close ---------- */
@@ -7747,7 +7747,7 @@ const RM=[
  /* doors and windows */
  function placeOp(k,w){let best=null,bd=24/Z;edges().forEach(e=>{let q=segP(w,e.a,e.b);if(q.d<bd){bd=q.d;best={e,q}}});if(!best){tst(L(T.tapW));return}
   let e=best.e,l=D(e.a,e.b),wd=k==='door'?.9:1.2,ht=k==='door'?2.1:1.2;if(l<.4){tst(L(T.tapW));return}if(wd>l-.1)wd=Math.max(.3,Math.round((l-.1)*20)/20);
-  push();let o={id:uid(),k:k,wd:wd,ht:ht,t:Math.max(wd/2/l,Math.min(1-wd/2/l,best.q.t)),s:0};if(e.r){o.r=e.r;o.e=e.e}else o.w=e.w;it().ops.push(o);SEL={k:'op',id:o.id};hp(1);ui();draw()}
+  push();let o={id:uid(),k:k,wd:wd,ht:ht,t:Math.max(wd/2/l,Math.min(1-wd/2/l,best.q.t)),s:0};if(e.r){o.r=e.r;o.e=e.e}else o.w=e.w;it().ops.push(o);SEL={k:'op',id:o.id};hp(1);ui();draw();/* step 211: type the real size, or pick a ready one */setTimeout(()=>{try{if(SEL&&SEL.id===o.id)act('meas')}catch(z){}},250)}
  /* ---------- measurements ---------- */
  function editEdge(l){if(l.k==='re'){let r=room(l.id);if(!r)return;let P=poly(r),a=P[l.e],b=P[(l.e+1)%P.length],cur=D(a,b);
    let pre=null;if(r.sh!=='free'&&r.sh!=='rect'&&r.sh!=='sq'){pre=JSON.stringify(it());toFree(r)}
@@ -7769,16 +7769,24 @@ const RM=[
  /* ---------- forms ---------- */
  function form(title,fields,opts,onOk){opts=opts||{};let k=$('plK');if(k)k.remove();k=document.createElement('div');k.id='plK';k.dir=document.documentElement.dir||'rtl';
   let nmf=fields.find(f=>f.k==='nm'),rest=fields.filter(f=>f.k!=='nm');
+  /* step 211: lengths in metres or centimetres (a tape measure is read in cm), remembered */
+  let mU='('+L(T.m)+')',isL=f=>String(f.l).slice(-mU.length)===mU,hasL=rest.some(isL),U=lsg('plU','m')==='cm'?'cm':'m',cmL=L(['سم','cm','cm','cm','cm','cm','cm']);
+  const lab=f=>isL(f)&&U==='cm'?String(f.l).slice(0,-mU.length)+'('+cmL+')':f.l,val=f=>{if(!isL(f)||U!=='cm')return f.v;let x=num(f.v);return isFinite(x)?String(Math.round(x*10000)/100):f.v};
   k.innerHTML='<div class="bx"><h3>'+(opts.ic?ICO(opts.ic,20):'')+esc(title)+'</h3>'+(opts.dg?'<div class="dg">'+opts.dg+'</div>':'')+
    (nmf?'<label>'+esc(nmf.l)+'</label><input id="plK_nm" value="'+esc(nmf.v||'')+'" placeholder="'+esc(L(T.nmP))+'" maxlength="40"><div class="chs">'+L(T.names).map(n=>'<button type="button" class="'+(n===nmf.v?'on':'')+'">'+esc(n)+'</button>').join('')+'</div>':'')+
-   '<div class="g2">'+rest.map(f=>'<div><label>'+esc(f.l)+'</label><input data-k="'+f.k+'" inputmode="decimal" value="'+esc(f.v)+'"></div>').join('')+'</div>'+
+   (hasL?'<div class="un"><span>'+esc(L(['القياس بـ','Measure in','Mesure en','Medir en','Ölçü','Maß in','Medir em']))+'</span><button type="button" data-u="m" class="'+(U==='m'?'on':'')+'">'+esc(L(['متر','m','m','m','m','m','m']))+'</button><button type="button" data-u="cm" class="'+(U==='cm'?'on':'')+'">'+esc(L(['سنتيمتر','cm','cm','cm','cm','cm','cm']))+'</button></div>':'')+
+   '<div class="g2">'+rest.map(f=>'<div><label data-l="'+f.k+'">'+esc(lab(f))+'</label><input data-k="'+f.k+'" inputmode="decimal" value="'+esc(val(f))+'"></div>').join('')+'</div>'+
+   (opts.pre?'<div class="pre">'+opts.pre.map((q,i)=>'<button type="button" data-pr="'+i+'">'+fm(q[0])+' × '+fm(q[1])+'</button>').join('')+'</div>':'')+
    (opts.note?'<div class="nt2">'+esc(opts.note)+'</div>':'')+'<div class="er"></div><div class="bt"><button class="cn">'+esc(L(T.cn))+'</button><button class="ok">'+esc(L(T.ok))+'</button></div></div>';
   document.body.appendChild(k);
   /* the tap that opened the form must not close it (its click lands on the backdrop) */
   let t0=Date.now();const cancel=()=>{k.remove();if(opts.onCancel)opts.onCancel()};k.onclick=e=>{if(e.target===k&&Date.now()-t0>450)cancel()};k.querySelector('.cn').onclick=cancel;
   let ni=$('plK_nm');if(ni){k.querySelectorAll('.chs button').forEach(b=>b.onclick=()=>{ni.value=b.textContent;k.querySelectorAll('.chs button').forEach(z=>z.classList.toggle('on',z===b))})}
   let ins=[...k.querySelectorAll('input[data-k]')];ins.forEach((i,j)=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(ins[j+1])ins[j+1].focus();else ok()}}));
-  const ok=()=>{let v={};if(ni)v.nm=ni.value.trim();ins.forEach(i=>v[i.dataset.k]=i.value);let er=onOk(v);if(er){k.querySelector('.er').textContent=er;return}k.remove()};
+  k.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{let q=opts.pre[+b.dataset.pr],f2=U==='cm'?100:1;ins.forEach((i,j)=>{if(j<2)i.value=String(Math.round(q[j]*f2*100)/100)})});
+  k.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{let nu=b.dataset.u;if(nu===U)return;let f2=nu==='cm'?100:.01;ins.forEach(i=>{let f=rest.find(z=>z.k===i.dataset.k);if(!f||!isL(f))return;let x=num(i.value);if(isFinite(x))i.value=String(Math.round(x*f2*100)/100)});
+   U=nu;lss('plU',U);rest.forEach(f=>{let l=k.querySelector('[data-l="'+f.k+'"]');if(l)l.textContent=lab(f)});k.querySelectorAll('[data-u]').forEach(z=>z.classList.toggle('on',z.dataset.u===U))});
+  const ok=()=>{let v={};if(ni)v.nm=ni.value.trim();ins.forEach(i=>{let f=rest.find(z=>z.k===i.dataset.k),x=num(i.value);v[i.dataset.k]=f&&isL(f)&&U==='cm'&&isFinite(x)?String(x/100):i.value});let er=onOk(v);if(er){k.querySelector('.er').textContent=er;return}k.remove()};
   k.querySelector('.ok').onclick=ok;
   if(!nmf&&ins[0])setTimeout(()=>{try{ins[0].focus();ins[0].select()}catch(e){}},120)}
  function diag(sh){let r={sh:sh,p:SH[sh].d,x:0,y:0},P=poly(r),b=bb(P),s=Math.min(150/b.w,96/b.h),ox=(220-b.w*s)/2,oy=(130-b.h*s)/2,X=p=>ox+(p.x-b.x0)*s,Y=p=>oy+(p.y-b.y0)*s;
@@ -7836,7 +7844,7 @@ const RM=[
    if(c==='rot'){s.rot=((s.rot||0)+1)%4;keepCenter(s,P0)}
    else if(c==='mir'){s.fx=s.fx?0:1;keepCenter(s,P0)}
    else if(c==='dup'){let n=JSON.parse(JSON.stringify(s));n.id=uid();n.nm=s.nm;place(n);it().rooms.push(n);it().ops.filter(o=>o.r===s.id).forEach(o=>{let q=JSON.parse(JSON.stringify(o));q.id=uid();q.r=n.id;it().ops.push(q)});SEL={k:'room',id:n.id};show(n)}}
-  else if(SEL.k==='op'){if(c==='flip'){push();s.s=((s.s||0)+1)%4}else if(c==='meas')return form(L(s.k==='door'?T.door:T.win),[{k:'w',l:L(T.wid)+' ('+L(T.m)+')',v:fm(s.wd)},{k:'h',l:L(T.hgt)+' ('+L(T.m)+')',v:fm(s.ht)}],{ic:s.k==='door'?I.door:I.win},v=>{let w=num(v.w),h=num(v.h),g=opSeg(s);if(!(w>0&&h>0)||(g&&w>g.l))return L(T.bad);push();s.wd=w;s.ht=h;ui();draw()})}
+  else if(SEL.k==='op'){if(c==='flip'){push();s.s=((s.s||0)+1)%4}else if(c==='meas')return form(L(s.k==='door'?T.door:T.win),[{k:'w',l:L(T.wid)+' ('+L(T.m)+')',v:fm(s.wd)},{k:'h',l:L(T.hgt)+' ('+L(T.m)+')',v:fm(s.ht)}],{ic:s.k==='door'?I.door:I.win,pre:s.k==='door'?[[.8,2.1],[.9,2.1],[1,2.2],[1.4,2.1]]:[[.6,.6],[1,1.2],[1.2,1.2],[1.4,1.4],[1.2,2.15]]},v=>{let w=num(v.w),h=num(v.h),g=opSeg(s);if(!(w>0&&h>0)||(g&&w>g.l))return L(T.bad);push();s.wd=w;s.ht=h;ui();draw()})}
   else if(SEL.k==='wall'&&c==='meas')return wallLen(s);
   hp(1);ui();draw()}
  /* ---------- calculator: one room or the whole plan ---------- */
@@ -9548,7 +9556,7 @@ const RM=[
   est:["كميات تقديرية حسب المعايير، راجعها قبل الشراء","Estimated from standard ratios, check before buying","Quantités estimées, à vérifier avant l'achat"],
   edit:["اختر حجم العبوة، واضغط على «العبوة تغطي» لضبطها حسب ماركتك","Pick the pack size; tap «One pack covers» to match your brand","Choisissez le conditionnement ; touchez « Un pack couvre » pour votre marque"],
   empty:["أدخل القياسات أولاً","Enter the measurements first","Saisissez d'abord les mesures"],
-  per:["لكل","per","par"],totW:["الوزن الإجمالي","Total weight","Poids total"],needQ:["الكمية المطلوبة","Quantity needed","Quantité nécessaire"],need:["المطلوب","Needed","Besoin"],cov:["العبوة تغطي","One pack covers","Un pack couvre"],covQ:["كم متر مربع تغطي العبوة الواحدة؟","How many m² does one pack cover?","Combien de m² couvre un pack ?"],sendS:["إرسال","Send","Envoyer"],tP:["حاسبة الدهان","Paint calculator","Calcul peinture"],tG:["حاسبة الجبس","Plaster board calculator","Calcul placo"],save:["حفظ","Save","Enregistrer"],cl:["للزبون","To client","Au client"],reset:["القيم الأصلية","Defaults","Par défaut"],gds:["هيكل التغليف","Lining frame","Ossature du doublage"],gdO:["فورور (أوميغا)","Furring (omega)","Fourrures (oméga)"],gdR:["رايل ومونتون","Rail and stud","Rail et montant"],gbf:["بارفيكس (Appui / Barfixe)","Brackets (Appui / Barfixe)","Appuis (Barfixe)"],gbfH:["تثبيت الفورور على الجدار","Fixes the furring to the wall","Fixe les fourrures au mur"],gbs:["المسافة بين نقاط البارفيكس","Bracket spacing","Entraxe des appuis"],gwp:["الهدر والقصاصات (%)","Waste and offcuts (%)","Chutes (%)"],gwt:["نوع العازل","Insulation type","Type d'isolant"],wV:["صوف زجاجي","Glass wool","Laine de verre"],wR:["صوف صخري","Rock wool","Laine de roche"],wA:["عازل صوتي","Acoustic","Isolant phonique"],gfn:["مواد التشطيب (معجون + أساس + طلاء)","Finishing (filler + primer + paint)","Finition (enduit + primaire + peinture)"],gf1:["المعجون كغ/م²","Filler kg/m²","Enduit kg/m²"],gf2:["كيس المعجون (كغ)","Filler bag (kg)","Sac d'enduit (kg)"],gf3:["الأساس لتر/م²","Primer L/m²","Primaire L/m²"],gf4:["عبوة الأساس (لتر)","Primer pack (L)","Bidon primaire (L)"],gf5:["الطلاء لتر/م² للطبقة","Paint L/m² per coat","Peinture L/m² par couche"],gf6:["عدد طبقات الطلاء","Paint coats","Couches de peinture"],gfH:["معدلات تقديرية: عدّلها حسب منتجك","Estimated rates: adjust to your product","Taux estimés : ajustez selon votre produit"],gpz:["أسعار الوحدة والمجموع","Unit prices and total","Prix unitaires et total"],gcv:["نسخة الزبون (بدون البراغي والمواد الصغيرة)","Client version (no screws or small items)","Version client (sans vis ni petites fournitures)"],up:["سعر الوحدة","Unit price","Prix unitaire"],each:["للوحدة","each","l'unité"],tot:["التكلفة التقديرية للمواد","Estimated material cost","Coût estimé des matériaux"],da:["دج","DA","DA"]};
+  per:["لكل","per","par"],unL:["القياس بـ","Measure in","Mesure en"],unM:["متر","m","m"],unC:["سنتيمتر","cm","cm"],totW:["الوزن الإجمالي","Total weight","Poids total"],needQ:["الكمية المطلوبة","Quantity needed","Quantité nécessaire"],need:["المطلوب","Needed","Besoin"],cov:["العبوة تغطي","One pack covers","Un pack couvre"],covQ:["كم متر مربع تغطي العبوة الواحدة؟","How many m² does one pack cover?","Combien de m² couvre un pack ?"],sendS:["إرسال","Send","Envoyer"],tP:["حاسبة الدهان","Paint calculator","Calcul peinture"],tG:["حاسبة الجبس","Plaster board calculator","Calcul placo"],save:["حفظ","Save","Enregistrer"],cl:["للزبون","To client","Au client"],reset:["القيم الأصلية","Defaults","Par défaut"],gds:["هيكل التغليف","Lining frame","Ossature du doublage"],gdO:["فورور (أوميغا)","Furring (omega)","Fourrures (oméga)"],gdR:["رايل ومونتون","Rail and stud","Rail et montant"],gbf:["بارفيكس (Appui / Barfixe)","Brackets (Appui / Barfixe)","Appuis (Barfixe)"],gbfH:["تثبيت الفورور على الجدار","Fixes the furring to the wall","Fixe les fourrures au mur"],gbs:["المسافة بين نقاط البارفيكس","Bracket spacing","Entraxe des appuis"],gwp:["الهدر والقصاصات (%)","Waste and offcuts (%)","Chutes (%)"],gwt:["نوع العازل","Insulation type","Type d'isolant"],wV:["صوف زجاجي","Glass wool","Laine de verre"],wR:["صوف صخري","Rock wool","Laine de roche"],wA:["عازل صوتي","Acoustic","Isolant phonique"],gfn:["مواد التشطيب (معجون + أساس + طلاء)","Finishing (filler + primer + paint)","Finition (enduit + primaire + peinture)"],gf1:["المعجون كغ/م²","Filler kg/m²","Enduit kg/m²"],gf2:["كيس المعجون (كغ)","Filler bag (kg)","Sac d'enduit (kg)"],gf3:["الأساس لتر/م²","Primer L/m²","Primaire L/m²"],gf4:["عبوة الأساس (لتر)","Primer pack (L)","Bidon primaire (L)"],gf5:["الطلاء لتر/م² للطبقة","Paint L/m² per coat","Peinture L/m² par couche"],gf6:["عدد طبقات الطلاء","Paint coats","Couches de peinture"],gfH:["معدلات تقديرية: عدّلها حسب منتجك","Estimated rates: adjust to your product","Taux estimés : ajustez selon votre produit"],gpz:["أسعار الوحدة والمجموع","Unit prices and total","Prix unitaires et total"],gcv:["نسخة الزبون (بدون البراغي والمواد الصغيرة)","Client version (no screws or small items)","Version client (sans vis ni petites fournitures)"],up:["سعر الوحدة","Unit price","Prix unitaire"],each:["للوحدة","each","l'unité"],tot:["التكلفة التقديرية للمواد","Estimated material cost","Coût estimé des matériaux"],da:["دج","DA","DA"]};
  /* paint products: consumption per m² (all coats / passes together) and pack size, editable and saved */
  const PR=[
   {k:'end',br:'Teraco',n:["لاندوي فينيسيون (Enduit finition)","Finishing filler (Enduit finition)","Enduit de finition"],u:["كغ","kg","kg"],r:1.2,p:25,ps:[5,20,25],pu:["كيس|أكياس","bag|bags","sac|sacs"],on:1},
@@ -9564,7 +9572,20 @@ const RM=[
   gds:'o',gbf:1,gbs:120,gwt:'v',gwp:'5',gfn:0,gf1:'1',gf2:'20',gf3:'0.1',gf4:'10',gf5:'0.12',gf6:'2',gcv:0,gpz:0,gpx:{}};let LOCK='';
  let S=null;const load=()=>{try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('qcS')||'{}'))}catch(e){S=Object.assign({},DEF)}
   try{if(!localStorage.getItem('qcG174')){if(num(S.gp)!==2.5)S.gp=3;localStorage.setItem('qcG174','1')}if(num(S.gp)!==2.5&&num(S.gp)!==3)S.gp=3}catch(e){}
-  try{if(!localStorage.getItem('qcAuto1')){for(const k in (S.pr||{}))delete S.pr[k].p;S.exq={};localStorage.setItem('qcAuto1','1')}}catch(e){}};
+  try{if(!localStorage.getItem('qcAuto1')){for(const k in (S.pr||{}))delete S.pr[k].p;S.exq={};localStorage.setItem('qcAuto1','1')}}catch(e){}
+  /* step 211: doors and windows each with their own size (the old counters become one line each) */
+  if(!Array.isArray(S.ops)){S.ops=[];if(S.dr>0)S.ops.push({k:'d',w:.9,h:2.1,n:S.dr});if(S.wn>0)S.ops.push({k:'w',w:1.2,h:1.2,n:S.wn})}
+  if(S.un!=='cm')S.un='m';opsSync()};
+ /* step 211: lengths in metres or centimetres (a tape measure is read in cm) */
+ const UL=['L','W','H','gL','gW','gH','gdl'],UC=()=>S.un==='cm'?100:1;
+ const LN=k=>{let x=num(S[k]);return isFinite(x)?x/UC():x};
+ const uFm=v=>{let x=Math.round(v*UC()*100)/100;return String(x)};
+ const uLab=lb=>{let t=L(lb);return S.un==='cm'?t.replace('(م)','(سم)').replace('(m)','(cm)'):t};
+ function opsSync(){let d=0,w=0;(S.ops||[]).forEach(o=>{if(o.k==='d')d+=o.n||0;else w+=o.n||0});S.dr=d;S.wn=w}
+ const opA=()=>(S.ops||[]).reduce((s,o)=>s+(o.n||0)*(o.w>0?o.w:0)*(o.h>0?o.h:0),0);
+ const opTape=()=>(S.ops||[]).reduce((s,o)=>s+(o.n||0)*(o.k==='d'?2*(o.h||0)+(o.w||0):2*((o.w||0)+(o.h||0))),0);
+ function opsTxt(){let r=(S.ops||[]).filter(o=>o.n>0&&o.w>0&&o.h>0).map(o=>L(o.k==='d'?T.door:T.win)+' '+fmU(o.w)+'×'+fmU(o.h)+(o.n>1?' ×'+o.n:''));return r.join(' · ')}
+ const fmU=v=>String(Math.round(v*100)/100);
  const save=()=>{try{localStorage.setItem('qcS',JSON.stringify(S))}catch(e){}};
  const prOf=p=>{let c=Object.assign({r:p.r,p:p.p,on:p.on},S.pr[p.k]||{});if(p.ps.indexOf(+c.p)<0)c.p=p.p;return c};
  const exQ=(e,a,c)=>S.exq&&S.exq[e.k]!=null?S.exq[e.k]:e.q(a,c);
@@ -9572,7 +9593,7 @@ const RM=[
  const fOf=k=>k==='end'&&S.st==='r'?0.25:1;
 
  /* ---------- calculations ---------- */
- function paintCalc(){let l=num(S.L),w=num(S.W),h=num(S.H)||2.8,walls=S.pm==='r'?2*(l+w)*h:l*h,op=S.dr*0.9*2.1+S.wn*1.2*1.2,ce=S.pm==='r'&&S.ce?l*w:0;
+ function paintCalc(){let l=LN('L'),w=LN('W'),h=LN('H')||2.8;if(!(l>0))l=0;if(!(w>0))w=0;let walls=S.pm==='r'?2*(l+w)*h:l*h,op=opA(),ce=S.pm==='r'&&S.ce?l*w:0;
   /* step 208: the shown (rounded) numbers are the ones used, so 44.8 − 3.3 = 41.5 and the quantities follow 41.5 */
   const r1=v=>Math.round(v*10)/10;walls=r1(walls);op=r1(Math.min(op,walls));ce=r1(ce);let wn=r1(Math.max(0,walls-op)),a=r1(wn+ce),k=S.mg?1.1:1;
   /* decorative paint never goes on the ceiling: one wall (the longest) or all the walls, and the water paint is not needed under it */
@@ -9580,7 +9601,7 @@ const RM=[
   const area=p=>p.k==='dec'?ad:p.k==='eau'?Math.max(0,a-ad):a;
   let items=PR.map(p=>{let c=prOf(p),ar=area(p),q=ar*c.r*fOf(p.k)*k;if(!(S.pr[p.k]&&S.pr[p.k].p)&&q>0){let fit=p.ps.filter(v=>v>=q-1e-9);c.p=fit.length?Math.min(...fit):Math.max(...p.ps)}let n0=c.p>0?Math.ceil(q/c.p-1e-9):0,n=Math.max(0,n0+((S.pd&&S.pd[p.k])||0));return{p,c,q,n,n0,ar}});
   /* masking tape follows the edges: ceiling line, skirting line, doors and windows */
-  let per=S.pm==='r'?2*(l+w):l,tape=a>0?per*2+S.dr*(2*2.1+0.9)+S.wn*4*1.2:0,cx={tape,st:S.st};
+  let per=S.pm==='r'?2*(l+w):l,tape=a>0?per*2+opTape():0,cx={tape,st:S.st};
   let ex=EX.map(e=>({e,q:a>0?exQ(e,a,cx):0}));return{walls,op,ce,a,ad,items,ex}}
  /* step 174: drywall as it is done in Algerian workshops (answers of the painters): 3 m boards by default, white / green (humidity) / pink (fire),
     furring and studs every 60 cm (50 / 40 as options), all bars 3 m bought one by one, about 30 screws, 1.15 m of tape and 0.4 kg of compound per m² of board,
@@ -9603,7 +9624,7 @@ const RM=[
    add(["معجون تسوية (Enduit de lissage)","Finishing filler","Enduit de lissage"],["كيس "+pp+" كغ|أكياس "+pp+" كغ","bag "+pp+" kg|bags "+pp+" kg","sac "+pp+" kg|sacs "+pp+" kg"],pt/pp,["≈ "+pt+" كغ","≈ "+pt+" kg","≈ "+pt+" kg"]);
    add(["أساس / برايمر (Primaire)","Primer","Primaire"],["عبوة "+pq+" ل|عبوات "+pq+" ل","pack "+pq+" L|packs "+pq+" L","bidon "+pq+" L|bidons "+pq+" L"],pr/pq,["≈ "+f1(pr)+" لتر","≈ "+f1(pr)+" L","≈ "+f1(pr)+" L"]);
    add(["طلاء (Peinture)","Paint","Peinture"],["لتر","L","L"],pa,[co+" طبقات","× "+co+" coats","× "+co+" couches"])};
-  if(S.gm==='c'){let l=num(S.gL),w=num(S.gW),A=l*w,P=2*(l+w),dl=num(S.gdl),dh=(num(S.gdh)||(dl?20:0))/100,dw=(num(S.gdw)||(dl?50:0))/100,Ad=dl*(dh+dw),sp=num(S.gs)===50?.5:num(S.gs)===40?.4:.6,pln=num(S.gpl)/100;if(!A)return null;
+  if(S.gm==='c'){let l=LN('gL')||0,w=LN('gW')||0,A=l*w,P=2*(l+w),dl=LN('gdl')||0,dh=(num(S.gdh)||(dl?20:0))/100,dw=(num(S.gdw)||(dl?50:0))/100,Ad=dl*(dh+dw),sp=num(S.gs)===50?.5:num(S.gs)===40?.4:.6,pln=num(S.gpl)/100;if(!A)return null;
    let Ab=A+Ad,n=Math.ceil(A/(sp*1.2));
    brd(Ab,1+W+(dl>0?.05:0),1);
    add(FN(),["قضيب|قضبان","bar|bars","barre|barres"],(A/sp*1.1+dl*2+(dw>.6?dl:0))/FL(),[Math.ceil(A/sp*1.1)+" م · "+num(S.gs)+" سم",Math.ceil(A/sp*1.1)+" m · "+num(S.gs)+" cm",Math.ceil(A/sp*1.1)+" m · "+num(S.gs)+" cm"]);
@@ -9617,7 +9638,7 @@ const RM=[
     add(["شوفي + براغي (Chevilles)","Wall plugs + screws","Chevilles + vis"],["قطعة|قطع","pc|pcs","pc|pcs"],n+P/0.6,null,1);trpf(n*2)}
    scr(Ab);tape(Ab);arm(dl);comp(Ab);wool(A);fin(Ab);
    return{A:Ab,R}}
-  let two=S.gm!=='d',f=two?2:1,l=num(S.gL),h=num(S.gH)||2.8,A=Math.max(0,l*h-num(S.go)),sp=num(S.gsp)===40?.4:num(S.gsp)===50?.5:.6,r=num(S.gr)===70?70:48,nx=Math.max(0,Math.round(num(S.gx)));if(!l)return null;
+  let two=S.gm!=='d',f=two?2:1,l=LN('gL')||0,h=LN('gH')||2.8,A=Math.max(0,l*h-num(S.go)),sp=num(S.gsp)===40?.4:num(S.gsp)===50?.5:.6,r=num(S.gr)===70?70:48,nx=Math.max(0,Math.round(num(S.gx)));if(!l)return null;
   brd(f*A,1+W,f);let ml=Math.ceil(l/sp-1e-9)+1;
   if(!two&&S.gds!=='r'){/* lining on furring (omega) held by brackets, as the plasterers do it */
    let bars=Math.ceil(ml*h*(1+W)/FL()-1e-9);add(FN(),["قضيب|قضبان","bar|bars","barre|barres"],bars,[ml+" خطوط · "+num(S.gsp)+" سم",ml+" lines · "+num(S.gsp)+" cm",ml+" lignes · "+num(S.gsp)+" cm"]);
@@ -9635,7 +9656,7 @@ const RM=[
 
  /* ---------- shopping list text ---------- */
  function listText(){let o=[L(T.list)+' · '+L(S.tab==='p'?T.paint:T.gyp)+(S.who.trim()?' — '+S.who.trim():''),''];let pc=paintCalc(),gc=gypCalc();
-  if(S.tab==='p'&&pc.a>0){o.push('▪ '+L(T.paint)+' · '+L(S.st==='r'?T.stR:T.stN)+' · '+L(T.area)+': '+f1(pc.a)+' '+M2());
+  if(S.tab==='p'&&pc.a>0){o.push('▪ '+L(T.paint)+' · '+L(S.st==='r'?T.stR:T.stN)+' · '+L(T.area)+': '+f1(pc.a)+' '+M2());if(pc.op>0&&opsTxt())o.push('  '+L(T.open)+': '+opsTxt()+' = '+f1(pc.op)+' '+M2());
    pc.items.forEach(x=>{if(!x.c.on||x.q<=0||!x.n)return;o.push('- '+L(x.p.n)+': '+(x.n?x.n+' × '+f1(x.c.p)+' '+L(x.p.u)+' ('+f1(x.n*x.c.p)+' '+L(x.p.u)+')':f1(x.q)+' '+L(x.p.u)))});
    let ex=pc.ex.filter(x=>x.q>0);if(ex.length){o.push('');o.push('▪ '+L(T.extra));ex.forEach(x=>o.push('- '+L(x.e.n)+': '+x.q+' '+U(x.q,x.e.u)))}}
   if(S.tab==='g'&&gc){o.push('▪ '+L(T.gyp)+' · '+L(S.gm==='c'?T.sc:S.gm==='d'?T.db:T.pt)+' · '+L(T.area)+': '+f1(gc.A)+' '+M2());gItems(gc).forEach(x=>{let p=S.gpz?gPrice(x):0;o.push('- '+L(x.n)+': '+x.q+' '+U(x.q,x.u)+(x.sub?' ('+L(x.sub)+')':'')+(p?' — '+fDA(p)+' '+L(T.each):''))});
@@ -9726,7 +9747,7 @@ const RM=[
   '#qcO .fs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#qcO .fs.two{grid-template-columns:1fr 1fr}.hn2{font-size:11.5px;color:#94A3B8;line-height:1.5;align-self:end;padding-bottom:6px}.sg.sm button bdi{white-space:normal;line-height:1.2;font-size:12px}#qcO label{display:block;font-size:11.5px;color:#94A3B8;margin-bottom:4px}'+
   '#qcO input{width:100%;box-sizing:border-box;height:46px;padding:0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#14141A;color:#F8FAFC;font:inherit;font-size:16px;font-weight:700;text-align:center;-webkit-user-select:text;user-select:text}#qcO input.tx{text-align:start;font-size:14px;font-weight:500}'+
   '#qcO .op{display:flex;gap:8px;margin-top:10px}#qcO .oc{flex:1;display:flex;align-items:center;gap:6px;padding:6px;border-radius:14px;background:#14141A;border:1px solid rgba(255,255,255,.1)}#qcO .oc .ad{flex:1;display:flex;align-items:center;gap:6px;border:0;background:none;color:inherit;font:inherit;font-weight:700;font-size:13px;padding:4px}#qcO .oc .ad svg{width:20px;color:#FFD200}'+
-  '#qcO .oc .mn{width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:inherit;display:flex;align-items:center;justify-content:center;padding:0}#qcO .oc .mn svg{width:16px}#qcO .oc b{min-width:18px;text-align:center;font-size:16px;color:#FFD200}'+
+  '#qcO .oc .mn{width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:inherit;display:flex;align-items:center;justify-content:center;padding:0}#qcO .oc .mn svg{width:16px}#qcO .ol{margin-top:10px;display:flex;flex-direction:column;gap:8px}#qcO .orw{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:14px;background:#14141A;border:1px solid rgba(255,255,255,.1)}#qcO .orw i{display:flex;color:#FFD200}#qcO .orw i svg{width:20px;height:20px}#qcO .orw input{width:66px;height:40px;padding:0 4px;font-size:15px}#qcO .orw span{opacity:.6}#qcO .orw small{font-size:11px;opacity:.7;margin-inline-end:auto}#qcO .orw .stp b{min-width:20px}#qcO .op .oa{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:14px;border:1px dashed rgba(255,210,0,.5);background:none;color:#FFD200;font:inherit;font-weight:800;font-size:14px}#qcO .op .oa svg{width:18px;height:18px}#qcO .sg.un{align-items:center;margin-bottom:8px}#qcO .sg.un span{font-size:12.5px;opacity:.75;padding:0 8px;white-space:nowrap}#qcO.qcl .orw{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}#qcO .oc b{min-width:18px;text-align:center;font-size:16px;color:#FFD200}'+
   '#qcO .tg{color:#E5E7EB;opacity:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:#14141A;border:1px solid rgba(255,255,255,.1);font-weight:700;font-size:13px}#qcO .sw{width:46px;height:26px;border-radius:13px;background:rgba(255,255,255,.15);position:relative;border:0;padding:0;flex:none}#qcO .sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}#qcO .sw.on{background:#FFD200}#qcO .sw.on:after{inset-inline-start:23px}'+
   '#qcO .rs{margin-top:12px;padding:14px;border-radius:18px;background:linear-gradient(160deg,rgba(255,210,0,.16),rgba(255,210,0,.04));border:1px solid rgba(255,210,0,.35)}#qcO .rs .big{font-size:26px;font-weight:900;color:#FFD200}#qcO .rs .big small{font-size:14px;color:#F1F5F9;font-weight:700}#qcO .rs .dt{font-size:12px;color:#CBD5E1;margin-top:2px}'+
   '#qcO h3{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-size:14px;font-weight:800}#qcO h3:before{content:"";width:4px;height:16px;border-radius:2px;background:#FFD200}#qcO .hn{font-size:11.5px;color:#94A3B8;margin:-4px 0 8px}'+
@@ -9746,13 +9767,17 @@ const RM=[
   '#qcO.qcl{background:#F7F6F2;color:#111}#qcO.qcl input,#qcO.qcl .oc,#qcO.qcl .tg,#qcO.qcl .pr{color:#111;background:#fff;color:#111;border-color:rgba(0,0,0,.1)}#qcO.qcl .sg{background:rgba(0,0,0,.06)}#qcO.qcl .sg.sm button.on{background:#fff;color:#111}#qcO.qcl .bk{color:#111;background:#fff;border-color:rgba(0,0,0,.1)}#qcO.qcl .bar{background:linear-gradient(180deg,rgba(247,246,242,0),#F7F6F2 30%)}#qcO.qcl .bar .cp,#qcO.qcl .bar .pf,#qcO.qcl .bar .cl{background:#E5E5E0;color:#111}#qcO.qcl .rs .big small{color:#111}#qcO.qcl .rs .dt{color:#475569}#qcO.qcl .oc .mn{background:rgba(0,0,0,.06)}#qcO.qcl .ck{border-color:rgba(0,0,0,.25)}#qcO.qcl .stp b{color:#A87C00}#qcO.qcl .qt2 small{color:#334155}#qcO.qcl .qt2 small.nd{color:#64748B}#qcO.qcl .stp button svg{stroke:#111}';
  document.head.appendChild(st);
 
- const inp=(k,lb,ph)=>'<div><label>'+esc(L(lb))+'</label><input inputmode="decimal" data-k="'+k+'" value="'+esc(S[k])+'" placeholder="'+(ph||'0')+'"></div>';
+ const inp=(k,lb,ph)=>{let u=UL.indexOf(k)>=0;if(u&&ph&&S.un==='cm')ph=String(Math.round(num(ph)*100));return '<div><label>'+esc(u?uLab(lb):L(lb))+'</label><input inputmode="decimal" data-k="'+k+'" value="'+esc(S[k])+'" placeholder="'+(ph||'0')+'"></div>'};
+ const UNI=()=>'<div class="sg sm un"><span>'+L(T.unL)+'</span><button data-un="m" class="'+(S.un!=='cm'?'on':'')+'">'+L(T.unM)+'</button><button data-un="cm" class="'+(S.un==='cm'?'on':'')+'">'+L(T.unC)+'</button></div>';
  const ck=(on,attr)=>'<button class="ck'+(on?' on':'')+'" '+attr+'>'+I.ok+'</button>';
+ /* step 211: every door / window with its own width x height and how many */
+ function OPS(){let u=L(S.un==='cm'?["سم","cm","cm"]:["م","m","m"]);
+  return '<div class="ol">'+(S.ops||[]).map((o,i)=>'<div class="orw"><i>'+(o.k==='d'?I.door:I.win)+'</i><input inputmode="decimal" data-ow="'+i+'" value="'+uFm(o.w)+'"><span>×</span><input inputmode="decimal" data-oh="'+i+'" value="'+uFm(o.h)+'"><small>'+u+'</small>'+
+   '<div class="stp"><button data-on="'+i+'" data-d="-1">'+I.minus+'</button><b>'+o.n+'</b><button data-on="'+i+'" data-d="1">'+I.plus+'</button></div></div>').join('')+
+   '<div class="op"><button class="oa" data-oad="d">'+I.plus+I.door+L(T.door)+'</button><button class="oa" data-oad="w">'+I.plus+I.win+L(T.win)+'</button></div></div>'}
  function paintIn(){let r=S.pm==='r';
   return '<div class="sg sm"><button data-pm="r" class="'+(r?'on':'')+'">'+L(T.room)+'</button><button data-pm="w" class="'+(!r?'on':'')+'">'+L(T.wall)+'</button></div>'+
-   '<div class="fs'+(r?'':' two')+'">'+inp('L',T.len)+(r?inp('W',T.wid):'')+inp('H',T.hei,'2.8')+'</div>'+
-   '<div class="op"><div class="oc"><button class="ad" data-op="dr" data-d="1">'+I.door+L(T.door)+'</button><button class="mn" data-op="dr" data-d="-1">'+I.minus+'</button><b>'+S.dr+'</b></div>'+
-   '<div class="oc"><button class="ad" data-op="wn" data-d="1">'+I.win+L(T.win)+'</button><button class="mn" data-op="wn" data-d="-1">'+I.minus+'</button><b>'+S.wn+'</b></div></div>'+
+   UNI()+'<div class="fs'+(r?'':' two')+'">'+inp('L',T.len)+(r?inp('W',T.wid):'')+inp('H',T.hei,'2.8')+'</div>'+OPS()+
    (r?'<div class="tg">'+L(T.ceil)+'<button class="sw'+(S.ce?' on':'')+'" data-tg="ce"></button></div>':'')+
    '<div class="sg sm"><button data-st="n" class="'+(S.st!=='r'?'on':'')+'">'+L(T.stN)+'</button><button data-st="r" class="'+(S.st==='r'?'on':'')+'">'+L(T.stR)+'</button></div>'}
  function paintOut(){let c=paintCalc();
@@ -9767,7 +9792,7 @@ const RM=[
  function gypIn(){/* step 208: 50 cm is for furring only; studs (rail + montant) stay 60 or 40 */if(!(S.gm==='d'&&S.gds!=='r')&&num(S.gsp)===50)S.gsp=60;let cm=S.gm==='c',ch=(k,vals,lab)=>'<div class="sg sm">'+vals.map(v=>'<button data-gs="'+k+':'+v[0]+'" class="'+(String(S[k])===String(v[0])?'on':'')+'"><bdi>'+(lab?L(v[1]):v[1])+'</bdi></button>').join('')+'</div>';
   const FLUI=()=>{let c=num(S.gflc),cu=c>=1&&c<=6,sv=S.gfl;if(cu)S.gfl='-';let h=ch('gfl',[[3,'3.00 m'],[4,'4.00 m']]);S.gfl=sv;return '<h3>'+L(T.gfl)+'</h3>'+h+'<div class="fs two">'+inp('gflc',T.gflc,'')+'<div class="hn2">'+L(T.gflH)+'</div></div><div id="gflW" class="gflw"></div>'};
   return '<div class="sg sm"><button data-gm="c" class="'+(cm?'on':'')+'">'+L(T.sc)+'</button><button data-gm="p" class="'+(S.gm==='p'?'on':'')+'">'+L(T.pt)+'</button><button data-gm="d" class="'+(S.gm==='d'?'on':'')+'">'+L(T.db)+'</button></div>'+
-   '<div class="fs two">'+inp('gL',T.len)+(cm?inp('gW',T.wid):inp('gH',T.hei,'2.8'))+'</div>'+
+   UNI()+'<div class="fs two">'+inp('gL',T.len)+(cm?inp('gW',T.wid):inp('gH',T.hei,'2.8'))+'</div>'+
    (cm?'<div class="fs two">'+inp('gpl',T.pln,'10')+'<div class="hn2">'+L(T.plnH)+'</div></div>'+
      '<h3>'+L(T.drop)+'</h3><div class="fs three">'+inp('gdl',T.dl)+inp('gdh',T.dh,'20')+inp('gdw',T.dw,'50')+'</div>'
     :'<div class="fs two">'+inp('go',T.opn)+inp('gx',T.xc)+'</div>')+
@@ -9819,12 +9844,16 @@ const RM=[
   try{if(localStorage.getItem('nhTheme')==='light')o.classList.add('qcl')}catch(e){}
   o.innerHTML=body();document.body.appendChild(o);if(S.tab==='g')flSync();
   o.addEventListener('input',e=>{let px=e.target.dataset.px;if(px){S.gpx=S.gpx||{};let v=num(e.target.value);if(v)S.gpx[px]=v;else delete S.gpx[px];save();let t=$('qcTot');if(t)t.textContent=fDA(gTotal(gypCalc()));return}
+   let ow=e.target.dataset.ow,oh=e.target.dataset.oh;if(ow!=null||oh!=null){let q=S.ops[+(ow!=null?ow:oh)];if(q){let x=num(e.target.value)/UC();q[ow!=null?'w':'h']=x>0?x:0}S.pd={};S.exq={};save();refresh();return}
    let k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;if(k==='who')S.whoPh='';if(k!=='who'){S.pd={};S.exq={}}save();if(k!=='who')refresh();if(k==='gflc')flSync()});
   o.addEventListener('click',e=>{if(e.target.closest('#qcE'))return;let t=e.target.closest('button');if(!t)return;let d=t.dataset;
    if(t.classList.contains('bk')){o.remove();return}
    if(t.classList.contains('sd')){share();return}
    if(t.classList.contains('cl')){let tx=listText();if(!tx){try{toast(L(T.empty))}catch(x){}return}clPick(pid=>{setWho(pid,1);clAddNote(pid,tx.split('\n')[0],tx,{qc:JSON.parse(JSON.stringify(S))})},S.who);return}if(t.classList.contains('cp')){copy();return}if(t.classList.contains('pf')){pdf();return}
    if(d.tab){S.tab=d.tab;save();o.innerHTML=body();return}
+   if(d.un){if(d.un!==S.un){let f=d.un==='cm'?100:.01;UL.forEach(k=>{let x=num(S[k]);if(String(S[k]).trim()!==''&&isFinite(x))S[k]=String(Math.round(x*f*100)/100)});S.un=d.un;hp();save();refresh(1)}return}
+   if(d.oad){S.ops=S.ops||[];S.ops.push(d.oad==='d'?{k:'d',w:.9,h:2.1,n:1}:{k:'w',w:1.2,h:1.2,n:1});opsSync();S.pd={};S.exq={};hp();save();refresh(1);return}
+   if(d.on!=null&&d.on!==''){let q=S.ops[+d.on];if(q){q.n=(q.n||0)+(+d.d);if(q.n<=0)S.ops.splice(+d.on,1)}opsSync();S.pd={};S.exq={};hp();save();refresh(1);return}
    if(d.pm){S.pm=d.pm;S.pd={};S.exq={};save();refresh(1);return}if(d.st){S.st=d.st;S.pd={};S.exq={};hp();save();refresh(1);return}if(d.dw){S.dw=d.dw;S.pd={};hp();save();refresh();return}if(d.gm){S.gm=d.gm;save();refresh(1);return}if(d.gs){let z=d.gs.split(':');S[z[0]]=isNaN(+z[1])?z[1]:+z[1];if(z[0]==='gfl')S.gflc='';hp();save();refresh(1);return}
    if(d.op){S[d.op]=Math.max(0,Math.min(20,S[d.op]+(+d.d)));S.pd={};S.exq={};hp();save();refresh(1);return}
    if(d.tg){S[d.tg]=S[d.tg]?0:1;if(d.tg==='ce'){S.pd={};S.exq={}}if(d.tg==='gw'&&S.gw&&num(S.gbs)===120)S.gbs=100;save();refresh(1);return}
@@ -12132,13 +12161,10 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.6.7.003',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
-  ["حاسبة الدهان: «لاندوي فينيسيون» Teraco، مع الوزن الإجمالي والكمية المطلوبة","Paint calculator: Teraco finishing filler, with total weight and quantity needed","Calcul peinture : enduit de finition Teraco, poids total et quantité nécessaire"],
-  ["الكمية تُحسب من نفس المساحة المعروضة: 44.8 − 3.3 = 41.5","Quantities use the same area you see: 44.8 − 3.3 = 41.5","Les quantités suivent la surface affichée : 44,8 − 3,3 = 41,5"],
-  ["بطاقة نهاية «مروحة الألوان»: مروحة كبيرة تنفتح تحت شعارك، و«شريط المتر» في «الشعار والرقم»","«Colour fan» end card: a big fan opens under your logo; «Tape measure» in «Logo & number»","Carte de fin «Nuancier» : un grand éventail s'ouvre sous votre logo ; «Mètre ruban» dans «Logo & numéro»"],
-  ["«شعارك» في الفيديو: خيار «بدون خلفية مع الاسم»","«Your logo» in videos: «No background + name»","«Votre logo» : «Sans fond + nom»"],
-  ["فيديو «تلوين مباشر» الطويل يُحفظ في الهاتف بدون «تعذّر الحفظ»","Long «Live painting» videos now save to the phone","Les longues vidéos «Peinture en direct» s'enregistrent"],
-  ["زر «أرسل تقرير خطأ» في الإعدادات: يرسل رقم الإصدار والأخطاء فقط، بدون صور ولا زبائن","«Send an error report» in settings: version and errors only, no photos or clients","«Envoyer un rapport d'erreur» : version et erreurs seulement, sans photos ni clients"]],ok:["حسناً","OK","OK"]};
+ const NEWS={v:'1.6.7.004',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["الحاسبة والمخطط: اكتب القياس بالمتر أو بالسنتيمتر كما تقرأه في المتر","Calculator and plan: type measurements in metres or centimetres","Calcul et plan : mesures en mètres ou en centimètres"],
+  ["كل باب ونافذة بمقاسه الحقيقي وعدده، والخصم دقيق ويظهر في قائمة المشتريات","Every door and window with its real size and count, exact deduction","Chaque porte et fenêtre à sa vraie taille, déduction exacte"],
+  ["المخطط: مقاسات جاهزة للأبواب والنوافذ، وأرقام الغرف تطابق المجموع","Plan: ready door/window sizes, room numbers add up to the total","Plan : tailles prêtes portes/fenêtres, les pièces font le total"]],ok:["حسناً","OK","OK"]};
  function news(){let b=+(window.APP_BUILD||0),last=+lsg('lastBuild','0');
   if(!last){lss('lastBuild',String(b));if(!lsg('privOK',''))return;last=b-1}
   if(last>=b)return;if($('tu2')||$('prvG')||$('welO')||$('roleO')){setTimeout(news,3000);return}lss('lastBuild',String(b));

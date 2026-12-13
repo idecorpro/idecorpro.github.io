@@ -3321,7 +3321,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=216;window.APP_VER='1.6.7.009';
+ window.APP_BUILD=220;window.APP_VER='1.6.7.013';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
 /* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
 window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
@@ -4732,8 +4732,10 @@ var IDPEC=(function(){
  const UPD_URLS=['https://raw.githubusercontent.com/idecorpro/idecor-releases/main/version.json'];
  const PUB='FTv4TWxY_2H3C7vDjTCM-fj6rdctc9ms_ccF_c7914B0leBRl-aYDW77Dn01hg8FH0lEgKa4rmwe0KKoQDnftQ';
  const PAY={wa:'213540495745',waShow:'0540 49 57 45',rip:'00799999001752174838',ccp:'17521748',cle:'43',name:'ZINEDDINE LEFAFTA'};
- const PLANS=[{d:30,p:1000},{d:90,p:2500},{d:180,p:4500,best:1}];
- const pName=p=>L(p.d===30?T.m1:p.d===90?T.m3:T.m6);
+ /* step 218: yearly plan 8000 DA (12 months for the price of 8). The code is a normal 365-day code from the generator (custom duration) */
+ const PLANS=[{d:30,p:1000},{d:90,p:2500},{d:180,p:4500},{d:365,p:8000,best:1}];
+ const MO=p=>p.d>=360?12:Math.round(p.d/30);
+ const pName=p=>L(p.d===30?T.m1:p.d===90?T.m3:p.d>=360?T.y1:T.m6);
  const FREE_PROJ=2,HQ_FREE=1280,DAY=864e5,EPOCH=Date.UTC(2026,0,1);
  const T={
   title:["iDecor PRO للدهّان","iDecor PRO for painters","iDecor PRO pour peintres","iDecor PRO para pintores","Boyacılar için iDecor PRO","iDecor PRO für Maler","iDecor PRO para pintores"],
@@ -4744,7 +4746,7 @@ var IDPEC=(function(){
   b4:["سجل أعمالك (قبل/بعد) داخل ملف PDF","Your before/after portfolio inside the PDF","Vos réalisations avant/après dans le PDF","Tu portafolio antes/después en el PDF","PDF içinde önce/sonra portföyünüz","Ihre Vorher/Nachher-Referenzen im PDF","O seu portefólio antes/depois no PDF"],
   b5:["لوحة تحكم: الدخل ونسبة القبول","Dashboard: income and acceptance rate","Tableau de bord : revenus et taux d'acceptation","Panel: ingresos y tasa de aceptación","Panel: gelir ve kabul oranı","Dashboard: Umsatz und Annahmequote","Painel: receitas e taxa de aceitação"],
   b6:["كل الكتالوجات والصور بجودة عالية","All catalogues and full-quality images","Tous les nuanciers, images en haute qualité","Todos los catálogos e imágenes en alta calidad","Tüm kataloglar ve yüksek kalite","Alle Kataloge, volle Bildqualität","Todos os catálogos e imagens em alta qualidade"],
-  m1:["شهر","1 month","1 mois","1 mes","1 ay","1 Monat","1 mês"],m3:["3 أشهر","3 months","3 mois","3 meses","3 ay","3 Monate","3 meses"],m6:["6 أشهر","6 months","6 mois","6 meses","6 ay","6 Monate","6 meses"],sv:["وفّر","Save","Économisez","Ahorra","Tasarruf","Spare","Poupe"],
+  m1:["شهر","1 month","1 mois","1 mes","1 ay","1 Monat","1 mês"],m3:["3 أشهر","3 months","3 mois","3 meses","3 ay","3 Monate","3 meses"],m6:["6 أشهر","6 months","6 mois","6 meses","6 ay","6 Monate","6 meses"],y1:["سنة كاملة","1 year","1 an","1 año","1 yıl","1 Jahr","1 ano"],sv:["وفّر","Save","Économisez","Ahorra","Tasarruf","Spare","Poupe"],
   best:["الأوفر","Best value","Meilleure offre","Mejor precio","En avantajlı","Bestes Angebot","Melhor oferta"],
   pm:["دج / شهر","DA / month","DA / mois","DA / mes","DA / ay","DA / Monat","DA / mês"],
   dev:["رقم جهازك","Your device number","Numéro de votre appareil","Número de tu dispositivo","Cihaz numaranız","Ihre Gerätenummer","Número do seu dispositivo"],
@@ -4874,7 +4876,7 @@ var IDPEC=(function(){
   '#payO .hdr{text-align:center;margin-top:16px}#payO h1{font-size:24px;line-height:1.3;margin:6px 0;color:#fff}#payO .sub{color:#CBD5E1;font-size:14px}#payO .why{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#FCA5A5;font-size:12.5px}'+
   '#payO .stt{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.4);color:#FFD700;font-size:12.5px;font-weight:700}'+
   '#payO .ben{list-style:none;padding:0;margin:18px 0;display:grid;gap:9px}#payO .ben li{display:flex;align-items:center;gap:10px;font-size:14px}#payO .ben li i{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,215,0,.15);color:#FFD700;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900}'+
-  '#payO .pls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#payO .pl i.sv{display:block;font-style:normal;margin-top:4px;font-size:10.5px;font-weight:800;color:#4ADE80}#payO .pl{position:relative;padding:16px 10px 12px;border-radius:18px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);text-align:center;color:#E2E8F0;font:inherit}#payO .pl.on{border-color:#FFD700;background:rgba(255,215,0,.1);box-shadow:0 0 0 3px rgba(255,215,0,.12)}'+
+  '#payO .pls{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 8px;padding-top:4px}#payO .pl i.sv{display:block;font-style:normal;margin-top:4px;font-size:10.5px;font-weight:800;color:#4ADE80}#payO .pl{position:relative;padding:16px 10px 12px;border-radius:18px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);text-align:center;color:#E2E8F0;font:inherit}#payO .pl.on{border-color:#FFD700;background:rgba(255,215,0,.1);box-shadow:0 0 0 3px rgba(255,215,0,.12)}'+
   '#payO .pl b{display:block;font-size:14px}#payO .pl strong{display:block;font-size:26px;color:#FFD700;margin:6px 0 2px;font-variant-numeric:tabular-nums}#payO .pl small{color:#94A3B8;font-size:11.5px}#payO .pl em{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:linear-gradient(90deg,#FFE066,#D4AF37);color:#0B0B0F}'+
   '#payO .card{margin-top:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}#payO .card h3{margin:0 0 10px;font-size:15px;color:#FFD700;display:flex;align-items:center;gap:7px}'+
   '#payO .dev{display:flex;align-items:center;gap:10px}#payO .dev b{flex:1;font-family:monospace;font-size:22px;letter-spacing:2px;color:#fff;text-align:center;padding:10px;border-radius:12px;background:#0B0B0F;border:1px dashed rgba(255,215,0,.5)}#payO .mut{color:#94A3B8;font-size:11.5px;margin-top:6px}'+
@@ -4907,7 +4909,7 @@ var IDPEC=(function(){
   let h='<div class="pw"><div class="ptb">'+(lg?'<img src="'+lg+'" alt="iDecor PRO">':'<b>iDecor PRO</b>')+'<button class="x" data-a="x" aria-label="close">✕</button></div>'+
    '<div class="hdr"><h1>'+L(T.title)+'</h1><div class="sub">'+L(T.sub)+'</div>'+(w?'<div class="why">'+L(w)+'</div>':'')+(s.s!=='free'?'<div class="stt">'+ic('check',14)+' '+esc(stLine())+'</div>':'')+'</div>'+
    '<ul class="ben">'+[T.b1,T.b2,T.b3,T.b4,T.b5,T.b6].map(b=>'<li><i>✓</i>'+L(b)+'</li>').join('')+'</ul>'+
-   '<div class="pls">'+PLANS.map((p,i)=>'<button class="pl'+(i===SEL?' on':'')+'" data-p="'+i+'">'+(p.best?'<em>'+L(T.best)+'</em>':'')+'<b>'+pName(p)+'</b><strong>'+p.p.toLocaleString('fr-DZ')+' <small>DA</small></strong><small>'+Math.round(p.p/(p.d/30))+' '+L(T.pm)+'</small>'+(p.d>30?'<i class="sv">'+L(T.sv)+' '+(p.d/30*1000-p.p).toLocaleString('fr-DZ')+' DA</i>':'')+'</button>').join('')+'</div>'+
+   '<div class="pls">'+PLANS.map((p,i)=>'<button class="pl'+(i===SEL?' on':'')+'" data-p="'+i+'">'+(p.best?'<em>'+L(T.best)+'</em>':'')+'<b>'+pName(p)+'</b><strong>'+p.p.toLocaleString('fr-DZ')+' <small>DA</small></strong><small>'+Math.round(p.p/MO(p))+' '+L(T.pm)+'</small>'+(p.d>30?'<i class="sv">'+L(T.sv)+' '+(MO(p)*1000-p.p).toLocaleString('fr-DZ')+' DA</i>':'')+'</button>').join('')+'</div>'+
    '<div class="card"><h3>'+ic('phone',16)+' '+L(T.dev)+'</h3><div class="dev"><b dir="ltr">'+devId()+'</b><button class="btn" data-cp="'+devId()+'">'+L(T.cp)+'</button></div><div class="mut">'+L(T.devH)+'</div></div>'+
    '<div class="card"><h3><em class="stn">1</em> '+L(T.payT)+'</h3><div class="ord" id="payOrd">'+ordTxt()+'</div>'+
     '<div class="pm"><span class="lg bm"><img src="data:image/webp;base64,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" alt="BaridiMob"></span><div class="tx"><small>'+L(T.rip)+'</small><b class="pnum" dir="ltr" data-v="'+PAY.rip+'">'+MASK+'</b></div><button class="btn pcp" style="display:none" data-cp="'+PAY.rip+'">'+L(T.cp)+'</button></div>'+
@@ -9575,16 +9577,16 @@ const RM=[
   try{if(!localStorage.getItem('qcAuto1')){for(const k in (S.pr||{}))delete S.pr[k].p;S.exq={};localStorage.setItem('qcAuto1','1')}}catch(e){}
   /* step 211: doors and windows each with their own size (the old counters become one line each) */
   if(!Array.isArray(S.ops)){S.ops=[];if(S.dr>0)S.ops.push({k:'d',w:.9,h:2.1,n:S.dr});if(S.wn>0)S.ops.push({k:'w',w:1.2,h:1.2,n:S.wn})}
-  if(S.un!=='cm')S.un='m';opsSync()};
+  if(!Array.isArray(S.gops))S.gops=[];if(S.un!=='cm')S.un='m';opsSync()};
  /* step 211: lengths in metres or centimetres (a tape measure is read in cm) */
  const UL=['L','W','H','gL','gW','gH','gdl'],UC=()=>S.un==='cm'?100:1;
  const LN=k=>{let x=num(S[k]);return isFinite(x)?x/UC():x};
  const uFm=v=>{let x=Math.round(v*UC()*100)/100;return String(x)};
  const uLab=lb=>{let t=L(lb);return S.un==='cm'?t.replace('(م)','(سم)').replace('(m)','(cm)'):t};
  function opsSync(){let d=0,w=0;(S.ops||[]).forEach(o=>{if(o.k==='d')d+=o.n||0;else w+=o.n||0});S.dr=d;S.wn=w}
- const opA=()=>(S.ops||[]).reduce((s,o)=>s+(o.n||0)*(o.w>0?o.w:0)*(o.h>0?o.h:0),0);
+ const opA=(k)=>(S[k||'ops']||[]).reduce((s,o)=>s+(o.n||0)*(o.w>0?o.w:0)*(o.h>0?o.h:0),0);
  const opTape=()=>(S.ops||[]).reduce((s,o)=>s+(o.n||0)*(o.k==='d'?2*(o.h||0)+(o.w||0):2*((o.w||0)+(o.h||0))),0);
- function opsTxt(){let r=(S.ops||[]).filter(o=>o.n>0&&o.w>0&&o.h>0).map(o=>L(o.k==='d'?T.door:T.win)+' '+fmU(o.w)+'×'+fmU(o.h)+(o.n>1?' ×'+o.n:''));return r.join(' · ')}
+ function opsTxt(k){let r=(S[k||'ops']||[]).filter(o=>o.n>0&&o.w>0&&o.h>0).map(o=>L(o.k==='d'?T.door:T.win)+' '+fmU(o.w)+'×'+fmU(o.h)+(o.n>1?' ×'+o.n:''));return r.join(' · ')}
  const fmU=v=>String(Math.round(v*100)/100);
  const save=()=>{try{localStorage.setItem('qcS',JSON.stringify(S))}catch(e){}};
  const prOf=p=>{let c=Object.assign({r:p.r,p:p.p,on:p.on},S.pr[p.k]||{});if(p.ps.indexOf(+c.p)<0)c.p=p.p;return c};
@@ -9638,7 +9640,7 @@ const RM=[
     add(["شوفي + براغي (Chevilles)","Wall plugs + screws","Chevilles + vis"],["قطعة|قطع","pc|pcs","pc|pcs"],n+P/0.6,null,1);trpf(n*2)}
    scr(Ab);tape(Ab);arm(dl);comp(Ab);wool(A);fin(Ab);
    return{A:Ab,R}}
-  let two=S.gm!=='d',f=two?2:1,l=LN('gL')||0,h=LN('gH')||2.8,A=Math.max(0,l*h-num(S.go)),sp=num(S.gsp)===40?.4:num(S.gsp)===50?.5:.6,r=num(S.gr)===70?70:48,nx=Math.max(0,Math.round(num(S.gx)));if(!l)return null;
+  let two=S.gm!=='d',f=two?2:1,l=LN('gL')||0,h=LN('gH')||2.8,A=Math.max(0,l*h-(num(S.go)||0)-opA('gops')),sp=num(S.gsp)===40?.4:num(S.gsp)===50?.5:.6,r=num(S.gr)===70?70:48,nx=Math.max(0,Math.round(num(S.gx)));if(!l)return null;
   brd(f*A,1+W,f);let ml=Math.ceil(l/sp-1e-9)+1;
   if(!two&&S.gds!=='r'){/* lining on furring (omega) held by brackets, as the plasterers do it */
    let bars=Math.ceil(ml*h*(1+W)/FL()-1e-9);add(FN(),["قضيب|قضبان","bar|bars","barre|barres"],bars,[ml+" خطوط · "+num(S.gsp)+" سم",ml+" lines · "+num(S.gsp)+" cm",ml+" lignes · "+num(S.gsp)+" cm"]);
@@ -9659,7 +9661,7 @@ const RM=[
   if(S.tab==='p'&&pc.a>0){o.push('▪ '+L(T.paint)+' · '+L(S.st==='r'?T.stR:T.stN)+' · '+L(T.area)+': '+f1(pc.a)+' '+M2());if(pc.op>0&&opsTxt())o.push('  '+L(T.open)+': '+opsTxt()+' = '+f1(pc.op)+' '+M2());
    pc.items.forEach(x=>{if(!x.c.on||x.q<=0||!x.n)return;o.push('- '+L(x.p.n)+': '+(x.n?x.n+' × '+f1(x.c.p)+' '+L(x.p.u)+' ('+f1(x.n*x.c.p)+' '+L(x.p.u)+')':f1(x.q)+' '+L(x.p.u)))});
    let ex=pc.ex.filter(x=>x.q>0);if(ex.length){o.push('');o.push('▪ '+L(T.extra));ex.forEach(x=>o.push('- '+L(x.e.n)+': '+x.q+' '+U(x.q,x.e.u)))}}
-  if(S.tab==='g'&&gc){o.push('▪ '+L(T.gyp)+' · '+L(S.gm==='c'?T.sc:S.gm==='d'?T.db:T.pt)+' · '+L(T.area)+': '+f1(gc.A)+' '+M2());gItems(gc).forEach(x=>{let p=S.gpz?gPrice(x):0;o.push('- '+L(x.n)+': '+x.q+' '+U(x.q,x.u)+(x.sub?' ('+L(x.sub)+')':'')+(p?' — '+fDA(p)+' '+L(T.each):''))});
+  if(S.tab==='g'&&gc){o.push('▪ '+L(T.gyp)+' · '+L(S.gm==='c'?T.sc:S.gm==='d'?T.db:T.pt)+' · '+L(T.area)+': '+f1(gc.A)+' '+M2());if(S.gm!=='c'&&opsTxt('gops'))o.push('  '+L(T.open)+': '+opsTxt('gops')+' = '+f1(opA('gops'))+' '+M2());gItems(gc).forEach(x=>{let p=S.gpz?gPrice(x):0;o.push('- '+L(x.n)+': '+x.q+' '+U(x.q,x.u)+(x.sub?' ('+L(x.sub)+')':'')+(p?' — '+fDA(p)+' '+L(T.each):''))});
    if(S.gpz&&gTotal(gc)>0){o.push('');o.push(L(T.tot)+': '+fDA(gTotal(gc)))}}
   if(o.length<=2)return'';o.push('');o.push('iDecor PRO');return o.join('\n')}
  function share(){let t=listText();if(!t){try{toast(L(T.empty))}catch(e){}return}hp();
@@ -9696,6 +9698,8 @@ const RM=[
    let det=P?L(S.st==='r'?T.stR:T.stN)+'  ·  '+L(S.pm==='w'?T.wall1:T.walls)+' '+f1(pc.walls)+(pc.ce?' + '+L(T.ceil)+' '+f1(pc.ce):'')+' − '+L(T.open)+' '+f1(pc.op)+' '+M2()
     :L(S.gm==='c'?T.sc:S.gm==='d'?T.db:T.pt)+'  ·  '+L(T.brdA);
    t(L(PT.dims)+' : '+det,MG,y+20,{s:22,c:'#6b6f7a',mw:W-2*MG});y+=60;
+   /* step 217: each door / window with its size */
+   {let ok2=P?opsTxt('ops'):(S.gm!=='c'?opsTxt('gops'):''),oa=P?pc.op:opA('gops');if(ok2){t(L(T.open)+' : '+ok2+' = '+f1(oa)+' '+M2(),MG,y-8,{s:21,c:'#6b6f7a',mw:W-2*MG});y+=40}}
    /* table */
    let rows=[],pr=!P&&S.gpz;
    if(P){pc.items.forEach(x=>{if(!x.c.on||x.q<=0||!x.n)return;rows.push([L(x.p.n),x.n+' × '+f1(x.c.p)+' '+L(x.p.u)+' ('+f1(x.n*x.c.p)+' '+L(x.p.u)+')','',''])});
@@ -9771,10 +9775,10 @@ const RM=[
  const UNI=()=>'<div class="sg sm un"><span>'+L(T.unL)+'</span><button data-un="m" class="'+(S.un!=='cm'?'on':'')+'">'+L(T.unM)+'</button><button data-un="cm" class="'+(S.un==='cm'?'on':'')+'">'+L(T.unC)+'</button></div>';
  const ck=(on,attr)=>'<button class="ck'+(on?' on':'')+'" '+attr+'>'+I.ok+'</button>';
  /* step 211: every door / window with its own width x height and how many */
- function OPS(){let u=L(S.un==='cm'?["سم","cm","cm"]:["م","m","m"]);
-  return '<div class="ol">'+(S.ops||[]).map((o,i)=>'<div class="orw"><i>'+(o.k==='d'?I.door:I.win)+'</i><input inputmode="decimal" data-ow="'+i+'" value="'+uFm(o.w)+'"><span>×</span><input inputmode="decimal" data-oh="'+i+'" value="'+uFm(o.h)+'"><small>'+u+'</small>'+
-   '<div class="stp"><button data-on="'+i+'" data-d="-1">'+I.minus+'</button><b>'+o.n+'</b><button data-on="'+i+'" data-d="1">'+I.plus+'</button></div></div>').join('')+
-   '<div class="op"><button class="oa" data-oad="d">'+I.plus+I.door+L(T.door)+'</button><button class="oa" data-oad="w">'+I.plus+I.win+L(T.win)+'</button></div></div>'}
+ function OPS(K){K=K||'ops';let u=L(S.un==='cm'?["سم","cm","cm"]:["م","m","m"]);
+  return '<div class="ol">'+(S[K]||[]).map((o,i)=>'<div class="orw"><i>'+(o.k==='d'?I.door:I.win)+'</i><input inputmode="decimal" data-ow="'+K+':'+i+'" value="'+uFm(o.w)+'"><span>×</span><input inputmode="decimal" data-oh="'+K+':'+i+'" value="'+uFm(o.h)+'"><small>'+u+'</small>'+
+   '<div class="stp"><button data-on="'+K+':'+i+'" data-d="-1">'+I.minus+'</button><b>'+o.n+'</b><button data-on="'+K+':'+i+'" data-d="1">'+I.plus+'</button></div></div>').join('')+
+   '<div class="op"><button class="oa" data-oad="'+K+':d">'+I.plus+I.door+L(T.door)+'</button><button class="oa" data-oad="'+K+':w">'+I.plus+I.win+L(T.win)+'</button></div></div>'}
  function paintIn(){let r=S.pm==='r';
   return '<div class="sg sm"><button data-pm="r" class="'+(r?'on':'')+'">'+L(T.room)+'</button><button data-pm="w" class="'+(!r?'on':'')+'">'+L(T.wall)+'</button></div>'+
    UNI()+'<div class="fs'+(r?'':' two')+'">'+inp('L',T.len)+(r?inp('W',T.wid):'')+inp('H',T.hei,'2.8')+'</div>'+OPS()+
@@ -9795,7 +9799,7 @@ const RM=[
    UNI()+'<div class="fs two">'+inp('gL',T.len)+(cm?inp('gW',T.wid):inp('gH',T.hei,'2.8'))+'</div>'+
    (cm?'<div class="fs two">'+inp('gpl',T.pln,'10')+'<div class="hn2">'+L(T.plnH)+'</div></div>'+
      '<h3>'+L(T.drop)+'</h3><div class="fs three">'+inp('gdl',T.dl)+inp('gdh',T.dh,'20')+inp('gdw',T.dw,'50')+'</div>'
-    :'<div class="fs two">'+inp('go',T.opn)+inp('gx',T.xc)+'</div>')+
+    :OPS('gops')+'<div class="fs two">'+(String(S.go||'').trim()?inp('go',T.opn):'')+inp('gx',T.xc)+'</div>')+
    '<h3>'+L(T.plq)+'</h3>'+ch('gp',[[3,'3.00 m'],[2.5,'2.50 m']])+
    '<h3>'+L(T.gty)+'</h3>'+ch('gt',[['n',["أبيض BA13","White BA13","Blanc BA13"]],['h',["أخضر Hydro","Green Hydro","Vert Hydro"]],['f',["وردي Feu","Pink fire","Rose Feu"]]],1)+'<div class="hn2">'+L(T.gtyH)+'</div>'+
    (cm?'<h3>'+L(T.gsp)+'</h3>'+ch('gs',[[60,'60 cm'],[50,'50 cm'],[40,'40 cm']])+FLUI():
@@ -9844,7 +9848,7 @@ const RM=[
   try{if(localStorage.getItem('nhTheme')==='light')o.classList.add('qcl')}catch(e){}
   o.innerHTML=body();document.body.appendChild(o);if(S.tab==='g')flSync();
   o.addEventListener('input',e=>{let px=e.target.dataset.px;if(px){S.gpx=S.gpx||{};let v=num(e.target.value);if(v)S.gpx[px]=v;else delete S.gpx[px];save();let t=$('qcTot');if(t)t.textContent=fDA(gTotal(gypCalc()));return}
-   let ow=e.target.dataset.ow,oh=e.target.dataset.oh;if(ow!=null||oh!=null){let q=S.ops[+(ow!=null?ow:oh)];if(q){let x=num(e.target.value)/UC();q[ow!=null?'w':'h']=x>0?x:0}S.pd={};S.exq={};save();refresh();return}
+   let ow=e.target.dataset.ow,oh=e.target.dataset.oh;if(ow!=null||oh!=null){let z=String(ow!=null?ow:oh).split(':'),K=z.length>1?z[0]:'ops',q=(S[K]||[])[+z[z.length-1]];if(q){let x=num(e.target.value)/UC();q[ow!=null?'w':'h']=x>0?x:0}S.pd={};S.exq={};save();refresh();return}
    let k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;if(k==='who')S.whoPh='';if(k!=='who'){S.pd={};S.exq={}}save();if(k!=='who')refresh();if(k==='gflc')flSync()});
   o.addEventListener('click',e=>{if(e.target.closest('#qcE'))return;let t=e.target.closest('button');if(!t)return;let d=t.dataset;
    if(t.classList.contains('bk')){o.remove();return}
@@ -9852,8 +9856,8 @@ const RM=[
    if(t.classList.contains('cl')){let tx=listText();if(!tx){try{toast(L(T.empty))}catch(x){}return}clPick(pid=>{setWho(pid,1);clAddNote(pid,tx.split('\n')[0],tx,{qc:JSON.parse(JSON.stringify(S))})},S.who);return}if(t.classList.contains('cp')){copy();return}if(t.classList.contains('pf')){pdf();return}
    if(d.tab){S.tab=d.tab;save();o.innerHTML=body();return}
    if(d.un){if(d.un!==S.un){let f=d.un==='cm'?100:.01;UL.forEach(k=>{let x=num(S[k]);if(String(S[k]).trim()!==''&&isFinite(x))S[k]=String(Math.round(x*f*100)/100)});S.un=d.un;hp();save();refresh(1)}return}
-   if(d.oad){S.ops=S.ops||[];S.ops.push(d.oad==='d'?{k:'d',w:.9,h:2.1,n:1}:{k:'w',w:1.2,h:1.2,n:1});opsSync();S.pd={};S.exq={};hp();save();refresh(1);return}
-   if(d.on!=null&&d.on!==''){let q=S.ops[+d.on];if(q){q.n=(q.n||0)+(+d.d);if(q.n<=0)S.ops.splice(+d.on,1)}opsSync();S.pd={};S.exq={};hp();save();refresh(1);return}
+   if(d.oad){let z=d.oad.split(':'),K=z.length>1?z[0]:'ops',t=z[z.length-1];S[K]=S[K]||[];S[K].push(t==='d'?{k:'d',w:.9,h:2.1,n:1}:{k:'w',w:1.2,h:1.2,n:1});opsSync();S.pd={};S.exq={};hp();save();refresh(1);return}
+   if(d.on!=null&&d.on!==''){let z=String(d.on).split(':'),K=z.length>1?z[0]:'ops',i=+z[z.length-1],L0=S[K]||[],q=L0[i];if(q){q.n=(q.n||0)+(+d.d);if(q.n<=0)L0.splice(i,1)}opsSync();S.pd={};S.exq={};hp();save();refresh(1);return}
    if(d.pm){S.pm=d.pm;S.pd={};S.exq={};save();refresh(1);return}if(d.st){S.st=d.st;S.pd={};S.exq={};hp();save();refresh(1);return}if(d.dw){S.dw=d.dw;S.pd={};hp();save();refresh();return}if(d.gm){S.gm=d.gm;save();refresh(1);return}if(d.gs){let z=d.gs.split(':');S[z[0]]=isNaN(+z[1])?z[1]:+z[1];if(z[0]==='gfl')S.gflc='';hp();save();refresh(1);return}
    if(d.op){S[d.op]=Math.max(0,Math.min(20,S[d.op]+(+d.d)));S.pd={};S.exq={};hp();save();refresh(1);return}
    if(d.tg){S[d.tg]=S[d.tg]?0:1;if(d.tg==='ce'){S.pd={};S.exq={}}if(d.tg==='gw'&&S.gw&&num(S.gbs)===120)S.gbs=100;save();refresh(1);return}
@@ -10663,9 +10667,20 @@ const RM=[
    else if(SAVEC){let c=SAVEC;SAVEC=null;t.applyConstraints(c).catch(()=>{})}}catch(e){}}
  /* timing of each step, shown while recording */
  const TM={d:0,dn:0,m:0,mn:0};
- if(typeof lvDraw==='function'){const _d=lvDraw;lvDraw=function(){let t0=performance.now();let r=_d.apply(this,arguments);TM.d+=performance.now()-t0;TM.dn++;return r}}
+ if(typeof lvDraw==='function'){const _d=lvDraw;lvDraw=function(){let t0=performance.now();let r=_d.apply(this,arguments);TM.d+=performance.now()-t0;TM.dn++;try{LV.dn=(LV.dn||0)+1}catch(e){}return r}}
+ /* step 218: the live picture is drawn only when the camera gives a new frame. The old loop drew on every screen
+    refresh: on a 120 Hz phone the same camera picture went to the GPU up to 4 times, leaving less time for the
+    camera and the recording. If the phone sends no frame signal for a second, it draws on every refresh as before. */
+ const NF={n:0,d:-1,lt:0,on:0,ok:1,miss:0};
+ function nfWatch(){let V=vid();if(!V||!V.requestVideoFrameCallback){NF.ok=0;return}if(NF.on)return;NF.on=1;
+  const f=()=>{NF.n++;if(typeof LV!=='undefined'&&LV.on)V.requestVideoFrameCallback(f);else NF.on=0};V.requestVideoFrameCallback(f)}
+ if(typeof lvLoop==='function'){const _lp=lvLoop;lvLoop=function(t){try{if(LV.on&&NF.ok&&LV.sized&&v.readyState>=2&&v.videoWidth){nfWatch();
+     if(NF.n===NF.d){if(t-NF.lt<250){if(t-LV.t>110){LV.t=t;lvMask()}requestAnimationFrame(lvLoop);return}if(++NF.miss>=4)NF.ok=0}else NF.miss=0;
+     NF.d=NF.n;NF.lt=t}}catch(e){NF.ok=0}
+   return _lp.apply(this,arguments)}}
+ window.__lvNF=NF;
  if(typeof lvMask==='function'){const _k=lvMask;lvMask=function(){let t0=performance.now();let r=_k.apply(this,arguments);TM.m+=performance.now()-t0;TM.mn++;return r}}
- if(typeof lvStart==='function'){const _ls=lvStart;lvStart=function(){let r=_ls.apply(this,arguments);let n=0;const w=()=>{if(typeof LV!=='undefined'&&LV.on&&vtrack()){fpsLock(true);return}if(++n<20)setTimeout(w,250)};setTimeout(w,300);return r}}
+ if(typeof lvStart==='function'){const _ls=lvStart;lvStart=function(){NF.ok=1;NF.miss=0;NF.d=-1;let r=_ls.apply(this,arguments);let n=0;const w=()=>{if(typeof LV!=='undefined'&&LV.on&&vtrack()){fpsLock(true);return}if(++n<20)setTimeout(w,250)};setTimeout(w,300);return r}}
  if(typeof lvStop==='function'){const _lt=lvStop;lvStop=function(){try{fpsLock(false)}catch(e){}return _lt.apply(this,arguments)}}
  /* ask the camera for 30 frames per second */
  try{const md=navigator.mediaDevices;if(md&&md.getUserMedia&&!md.__fps){const _g=md.getUserMedia.bind(md);md.__fps=1;
@@ -10760,12 +10775,13 @@ const RM=[
   let a3=seg(t,2.15,2.55);if(cs.length){if(a3>0){g.save();g.globalAlpha=eo(a3);let n=cs.length,gap=150,x0=RW/2-(n-1)*gap/2,cc=LANG==='ar'?cs.slice().reverse():cs;
     cc.forEach((c,i)=>{let x=x0+i*gap,dd=eo(seg(t,2.15+i*.05,2.5+i*.05));g.fillStyle=c[1];g.beginPath();g.arc(x,y+60,40*dd+4,0,7);g.fill();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=3;g.stroke();txt(g,String(c[0]),x,y+134,'700 26px system-ui,sans-serif','#CBD5E1','center',140)});g.restore()}y+=190}
   let a4=seg(t,2.4,2.8),sy=Math.min(Math.max(y,1330),1440);g.save();g.globalAlpha=eo(a4)*.9;if(me&&lg){let h=56,w=h*lg.width/lg.height;g.drawImage(lg,(RW-w)/2,sy,w,h)}if(!an)txt(g,L(T.made),RW/2,sy+(me&&lg?96:20),'600 30px system-ui,sans-serif','#8B93A3','center');g.restore()}
- function frame(now){if(!R.on)return;if(now-R.lr<29){requestAnimationFrame(frame);return}R.lr=now;let g=R.g,el=now-R.t0;
-  try{if(R.end){let k=(now-R.end)/ENDMS;endCard(g,Math.min(1,k))}
+ function frame(now){if(!R.on)return;if(now-R.lr<(R.end?29:20)){requestAnimationFrame(frame);return}let g=R.g,el=now-R.t0,pu=0;
+  try{if(R.end){R.lr=now;let k=(now-R.end)/ENDMS;endCard(g,Math.min(1,k));pu=1}
    /* step 167: a studio recording is the coloured camera only; before/after, colour codes and the painter cards belong to the Reel and the montage */
-   else{if(LV.c&&LV.c.width)drawLive(g)}
+   /* step 218: a frame goes into the video only when the live picture really changed (no copies of the same picture) */
+   else if(LV.c&&LV.c.width&&(LV.dn==null||LV.dn!==R.ldn||now-R.lr>400)){R.ldn=LV.dn;R.lr=now;drawLive(g);pu=1}
   }catch(e){}
-  R.fr++;try{if(R.tr&&R.tr.requestFrame)R.tr.requestFrame()}catch(e){}
+  if(pu){R.fr++;try{if(R.tr&&R.tr.requestFrame)R.tr.requestFrame()}catch(e){}}
   requestAnimationFrame(frame)}
  /* frames per second on screen while recording (not in the video) */
  function fpsUi(on){document.body.classList.toggle('rlRec',!!on);let b=$('rlF');if(!on){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='rlF';b.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 64px);left:50%;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:14px;text-align:center;line-height:1.35;background:rgba(0,0,0,.6);color:#F8FAFC;font:700 12px system-ui;direction:ltr;pointer-events:none';document.body.appendChild(b)}}
@@ -10793,7 +10809,7 @@ const RM=[
     REC.ch=[];REC.mt=mt;REC.t1=0;
     let mr=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:6000000}:{videoBitsPerSecond:6000000});
     mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.ch.push(e.data)};mr.onstop=()=>{R.on=false;fpsUi(false);clearTimeout(R.tk);micOff();recDone()};
-    Object.assign(R,{on:true,stp:0,c:c,g:g,tr:tr,t0:performance.now(),lr:0,end:0,used:[],lab:null,lc:'',fr:0,cf:0,last:null});plogo();
+    Object.assign(R,{on:true,stp:0,c:c,g:g,tr:tr,t0:performance.now(),lr:0,ldn:-1,end:0,used:[],lab:null,lc:'',fr:0,cf:0,last:null});plogo();
     g.fillStyle='#000';g.fillRect(0,0,RW,RH);requestAnimationFrame(frame);
     mr.start(1000);REC.mr=mr;REC.t0=Date.now();fpsUi(true);camCount();tick();
     try{toast(at?L(T.tip):L(T.noMic))}catch(e){}
@@ -11550,14 +11566,17 @@ const RM=[
    i.onchange=async()=>{let f=i.files&&i.files[0];i.remove();if(!f)return;let n=document.getElementById('rvMuN');if(n){n.className='';n.textContent='…'}
     try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let buf=await AC.decodeAudioData(await f.arrayBuffer());S.mfile={buf:buf,name:(f.name||'').replace(/\.[^.]+$/,'')||L(T.fromPh)};S.mus='file';draw();stopPrev();
      let my=++PV;await AC.resume();SRC=AC.createBufferSource();SRC.buffer=buf;SRC.connect(AC.destination);SRC.start(0,0,Math.min(12,buf.duration));if(S.onFile)S.onFile()}catch(e){if(n){n.className='w';n.textContent=L(T.fileBad)}}};i.click()};
-  const choose=m=>{S.mus=m;S.mseed=fseed(m);draw();preview(S.mus,S.mseed)};
+  const choose=m=>{S.mus=m;S.mseed=fseed(m);try{let u=JSON.parse(localStorage.getItem('muUse')||'{}'),g=grp(m);u[g]=(u[g]||0)+1;localStorage.setItem('muUse',JSON.stringify(u))}catch(e){}draw();preview(S.mus,S.mseed)};
   /* step 215: music like the sound effects: folders (genres); a folder opens its tracks as cards (play, name, wave), a back button returns to the folders */
   const fI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M10 16.5v-4.6l4.5-1v4.4"/><circle cx="9" cy="16.6" r="1.2"/><circle cx="13.5" cy="15.4" r="1.2"/></svg>',
    wv='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>',
    bk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
    ckI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
    noI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5"/><path d="M22 9.5l-5 5"/></svg>';
-  const FOL=()=>[{g:'idc',n:'iDecor',c:STY.length}].concat(PK.map(k=>({g:k[0],n:L(k[1]),c:TK.filter(t=>t[1]===k[0]).length})),GORD.map(id=>({g:id,n:L(GN[id].n),c:5})));
+  /* step 217: the folders used most come first (counted on this phone), then the rest in their usual order */
+  const useN=()=>{try{return JSON.parse(localStorage.getItem('muUse')||'{}')}catch(e){return{}}};
+  const FOL=()=>{let u=useN(),a=[{g:'idc',n:'iDecor',c:STY.length}].concat(PK.map(k=>({g:k[0],n:L(k[1]),c:TK.filter(t=>t[1]===k[0]).length})),GORD.map(id=>({g:id,n:L(GN[id].n),c:5})));
+   return a.map((f,i)=>({f,i,u:u[f.g]||0})).sort((x,y)=>(y.u-x.u)||(x.i-y.i)).map(x=>x.f)};
   const tracks=g=>g==='idc'?STY.map(x=>({m:x[0],n:L(x[1])})):PK.some(k=>k[0]===g)?TK.filter(t=>t[1]===g).map(t=>({m:'p:'+t[0],n:L(t[2])})):GN[g]?[0,1,2,3,4].map(v=>({m:'g:'+g+':'+v,n:L(GN[g].n)+' '+(v+1)})):[];
   const cnt=n=>L(["مقاطع","tracks","morceaux"]).replace(/^/,n+' ');
   const draw=()=>{let gs=grp(S.mus),fo=box.__fo&&box.__fo!=='none'&&box.__fo!=='file'?box.__fo:null,h='';
@@ -12180,11 +12199,13 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.6.7.009',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
-  ["الحاسبة والمخطط: القياس بالمتر أو بالسنتيمتر، وكل باب ونافذة بمقاسه الحقيقي","Calculator and plan: metres or centimetres, every door and window at its real size","Calcul et plan : mètres ou centimètres, portes et fenêtres à leur vraie taille"],
-  ["المونتاج: الثواني مكتوبة على الشريط الزمني، ومؤشر التشغيل أصفر","Video editor: seconds written on the timeline, yellow playhead","Montage : secondes sur la timeline, curseur jaune"],
-  ["التعليق الصوتي: زر تسجيل جديد يعرض الدقائق والثواني، ومسطرة لصوت التعليق والموسيقى","Voice-over: new record button with minutes and seconds, ruler for voice and music volume","Voix off : nouveau bouton d'enregistrement, règle pour le volume voix et musique"],
-  ["شكل أوضح لكل أقسام المونتاج، والموسيقى صارت مجلدات: افتح المجلد واختر المقطع","Clearer editor sections; music is now in folders: open one and pick a track","Sections plus claires ; la musique est rangée en dossiers"]],ok:["حسناً","OK","OK"]};
+ const NEWS={v:'1.6.7.013',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["ملفي: زر «إزالة خلفية الشعار»، فيظهر شعارك نظيفاً في البطاقات والـPDF والفيديو","My profile: «Remove the logo background», so your logo looks clean on cards, PDF and videos","Mon profil : « Retirer le fond du logo », un logo net sur les cartes, PDF et vidéos"],
+  ["اشتراك سنة كاملة بـ8000 دج: تدفع 8 أشهر وتعمل 12","Yearly plan 8000 DA: pay 8 months, work 12","Abonnement annuel 8000 DA : 8 mois payés, 12 mois d'usage"],
+  ["حاسبة الجبس: كل باب ونافذة بمقاسه وعدده، والخصم دقيق","Plaster calculator: every door and window with its size and count","Calcul plâtre : chaque porte et fenêtre à sa taille"],
+  ["الـPDF وقائمة المشتريات: الأبواب والنوافذ بمقاساتها","PDF and shopping list: doors and windows with their sizes","PDF et liste : portes et fenêtres avec leurs tailles"],
+  ["الموسيقى: المجلدات التي تستعملها أكثر في الأعلى، والظهور والاختفاء التدريجي أزرار تشغيل وإيقاف واضحة","Music: your most used folders first, clear on/off fade buttons","Musique : dossiers les plus utilisés en premier, fondus plus clairs"],
+  ["التلوين المباشر: الصورة تُرسم مرة واحدة لكل لقطة من الكاميرا، فالعرض والتسجيل أخف على الهاتف","Live colouring: each camera frame is drawn once, lighter for the phone while showing and recording","Couleur en direct : chaque image de la caméra est dessinée une seule fois, plus léger pour le téléphone"]],ok:["حسناً","OK","OK"]};
  function news(){let b=+(window.APP_BUILD||0),last=+lsg('lastBuild','0');
   if(!last){lss('lastBuild',String(b));if(!lsg('privOK',''))return;last=b-1}
   if(last>=b)return;if($('tu2')||$('prvG')||$('welO')||$('roleO')){setTimeout(news,3000);return}lss('lastBuild',String(b));
@@ -14925,6 +14946,139 @@ window.__micGet=window.__micGet||(()=>new Promise(async res=>{let d=false;const 
  '#rvO #rvB .mt-cd button.on::after{content:"";position:absolute;top:8px;left:8px;width:20px;height:20px;border-radius:50%;background:#FFD200 '+CK+' center/14px no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.4)}'+
  /* sheet header */
  '#rvO #rvB .mt-shh{padding:6px 2px 10px;margin-bottom:12px}'+
- '#rvO #rvB .mt-shh b{font-size:16px;color:#FFD200}';
+ '#rvO #rvB .mt-shh b{font-size:16px;color:#FFD200}'+
+ /* step 217: fade in / fade out are two on/off switches, not a choice between two: dark, and yellow only when on */
+ '#rvO #rvB #mtFd{gap:10px;padding:0;background:none;box-shadow:none}'+
+ '#rvO #rvB #mtFd button{position:relative;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:#1E1E24;color:#CBD5E1;padding-inline-start:34px}'+
+ '#rvO #rvB #mtFd button::before{content:"";position:absolute;inset-inline-start:12px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2px solid #64748B;box-sizing:border-box}'+
+ '#rvO #rvB #mtFd button.on{border:2px solid #FFD200;background:linear-gradient(160deg,#2E2A1A,#1B1A14);color:#FFD200}'+
+ '#rvO #rvB #mtFd button.on::before{border-color:#FFD200;background:#FFD200 '+CK+' center/11px no-repeat}';
  document.head.appendChild(st);
 }catch(e){(window.__iErr=window.__iErr||[]).push('step213:'+e)}})();
+
+/* ---------- step 220: remove the background of the shop logo («ملفي»).
+   Most painters have a logo on a white (or one-colour) background, so it shows as a white box on the cards, the PDF
+   and the videos. The background colour is read from the edges and removed from the outside in (white inside the logo
+   stays), with soft edges; small holes inside letters are cleared too (can be turned off). Preview on dark and light,
+   a «precision» slider, and the original is kept so «back to the original» always works. Everything runs on the phone. */
+(function(){try{
+ const $=id=>document.getElementById(id);
+ const LI3={ar:0,en:1,fr:2};const L=a=>{try{return a[LI3[LANG]]!=null?a[LI3[LANG]]:a[1]}catch(e){return a[1]}};
+ const rtl=()=>{try{return LANG==='ar'}catch(e){return false}};
+ const tst=m=>{try{toast(m)}catch(e){}};
+ const hp=()=>{try{hap&&hap(1)}catch(e){}};
+ const T={
+  btn:["إزالة خلفية الشعار","Remove the logo background","Retirer le fond du logo"],
+  ttl:["خلفية الشعار","Logo background","Fond du logo"],
+  dk:["على خلفية داكنة","On dark","Sur fond sombre"],lt:["على خلفية فاتحة","On light","Sur fond clair"],
+  prc:["الدقة","Precision","Précision"],less:["أقل","Less","Moins"],more:["أكثر","More","Plus"],
+  holes:["داخل الحروف أيضاً","Inside the letters too","Aussi dans les lettres"],
+  save:["حفظ الشعار","Save the logo","Enregistrer le logo"],cancel:["إلغاء","Cancel","Annuler"],
+  orig:["رجوع للشعار الأصلي","Back to the original logo","Revenir au logo d'origine"],
+  hint:["إذا بقيت بقايا من الخلفية زِد الدقة، وإذا اختفى جزء من الشعار أنقصها","If bits of background remain, raise the precision; if part of the logo disappears, lower it","S'il reste du fond, augmentez ; si une partie du logo disparaît, diminuez"],
+  cx:["الخلفية معقّدة (صورة أو ألوان متعددة): النتيجة قد لا تكون نظيفة. الأفضل شعار بخلفية بسيطة","The background is complex (a photo or several colours): the result may not be clean. A logo on a plain background works best","Fond complexe (photo ou plusieurs couleurs) : le résultat peut ne pas être net. Un logo sur fond uni est préférable"],
+  tr:["هذا الشعار بدون خلفية أصلاً","This logo already has no background","Ce logo n'a déjà pas de fond"],
+  gone:["لم يبق شيء من الشعار تقريباً: يبدو أنه بنفس لون الخلفية. أنقص الدقة أو اختر شعاراً آخر","Almost nothing of the logo is left: it seems to be the same colour as the background. Lower the precision or pick another logo","Il ne reste presque rien du logo : il a la même couleur que le fond. Baissez la précision ou choisissez un autre logo"],
+  ok:["حُفظ الشعار بدون خلفية","Logo saved without background","Logo enregistré sans fond"],back:["رجع الشعار الأصلي","Original logo restored","Logo d'origine rétabli"],
+  big:["الذاكرة ممتلئة: تعذّر الحفظ","Storage is full: could not save","Mémoire pleine : enregistrement impossible"],
+  ask:["وجدنا خلفية حول شعارك. تحب نزيلها؟","Your logo has a background. Remove it?","Votre logo a un fond. Le retirer ?"]};
+ const SV=d=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+ const IC={er:SV('<path d="M16.5 4.5l3 3a1.6 1.6 0 010 2.3L11 18.3H6.4l-2-2a1.6 1.6 0 010-2.3l9.8-9.5a1.6 1.6 0 012.3 0z"/><path d="M9.2 9.5l5.3 5.3M11 18.3h8.5"/>'),
+  x:SV('<path d="M7 7l10 10M17 7L7 17"/>'),bk:SV('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>')};
+ const ORG='lgOrg';
+ const pj=()=>{try{return JSON.parse(localStorage.getItem('pjDef')||'{}')}catch(e){return{}}};
+ const pjSet=d=>{try{localStorage.setItem('pjDef',JSON.stringify(d));return true}catch(e){return false}};
+ const img=src=>new Promise(ok=>{let i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+
+ /* read the picture and its edges: background colour (median of the opaque edge pixels), how uniform the edge is,
+    how much of the edge is already transparent */
+ function analyse(im){let s=Math.min(1,800/Math.max(im.naturalWidth||im.width,im.naturalHeight||im.height)),w=Math.max(2,Math.round((im.naturalWidth||im.width)*s)),h=Math.max(2,Math.round((im.naturalHeight||im.height)*s));
+  let c=document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d');g.drawImage(im,0,0,w,h);let D=g.getImageData(0,0,w,h).data;
+  let R=[],G=[],B=[],tr=0,nb=0;const add=i=>{nb++;let p=i*4;if(D[p+3]<24){tr++;return}R.push(D[p]);G.push(D[p+1]);B.push(D[p+2])};
+  for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}for(let y=1;y<h-1;y++){add(y*w);add(y*w+w-1)}
+  const med=a=>{if(!a.length)return 255;a.sort((p,q)=>p-q);return a[a.length>>1]};let bg=[med(R),med(G),med(B)],un=0;
+  for(let i=0;i<R.length;i++){let dr=R[i]-bg[0],dg=G[i]-bg[1],db=B[i]-bg[2];if(dr*dr+dg*dg+db*db<900)un++}
+  /* distance of every pixel to the background colour (0..255) */
+  let n=w*h,Dt=new Uint8Array(n);for(let i=0,p=0;i<n;i++,p+=4){let dr=D[p]-bg[0],dg=D[p+1]-bg[1],db=D[p+2]-bg[2];Dt[i]=Math.min(255,Math.sqrt(dr*dr+dg*dg+db*db)*.6|0)}
+  return{w:w,h:h,D:D,Dt:Dt,bg:bg,uni:R.length?un/R.length:0,trans:nb?tr/nb:0}}
+
+ /* remove: flood from the edges through background-coloured pixels; optional small enclosed holes (inside letters);
+    soft edge with colour unmixing; crop to the logo */
+ function run(A,tol,holes){let w=A.w,h=A.h,n=w*h,D=A.D,Dt=A.Dt,bg=A.bg,m=new Uint8Array(n),q=new Int32Array(n),qh=0,qt=0;
+  const isBg=i=>Dt[i]<tol||D[i*4+3]<24;
+  const seed=i=>{if(!m[i]&&isBg(i)){m[i]=1;q[qt++]=i}};
+  for(let x=0;x<w;x++){seed(x);seed((h-1)*w+x)}for(let y=1;y<h-1;y++){seed(y*w);seed(y*w+w-1)}
+  while(qh<qt){let i=q[qh++],x=i%w;if(x>0)seed(i-1);if(x<w-1)seed(i+1);if(i>=w)seed(i-w);if(i<n-w)seed(i+w)}
+  if(holes){let lim=n*.03,t2=tol*.8,seen=new Uint8Array(n);
+   for(let s=0;s<n;s++){if(m[s]||seen[s]||!(Dt[s]<t2))continue;qh=0;qt=0;seen[s]=1;q[qt++]=s;
+    while(qh<qt){let i=q[qh++],x=i%w,nb=[x>0?i-1:-1,x<w-1?i+1:-1,i>=w?i-w:-1,i<n-w?i+w:-1];for(let k=0;k<4;k++){let j=nb[k];if(j<0||seen[j]||m[j]||!(Dt[j]<t2))continue;seen[j]=1;q[qt++]=j}}
+    if(qt<lim)for(let k=0;k<qt;k++)m[q[k]]=2}}
+  let out=new ImageData(w,h),O=out.data,x0=w,y0=h,x1=-1,y1=-1,kept=0;
+  for(let i=0,p=0;i<n;i++,p+=4){if(m[i]){O[p+3]=0;continue}let x=i%w,a=D[p+3]/255;
+   let edge=(x>0&&m[i-1])||(x<w-1&&m[i+1])||(i>=w&&m[i-w])||(i<n-w&&m[i+w]);
+   if(edge){let k=Math.max(.12,Math.min(1,(Dt[i]-tol*.55)/(tol*1.5+8)));a*=k;
+    for(let c=0;c<3;c++){let v=bg[c]+(D[p+c]-bg[c])/k;O[p+c]=v<0?0:v>255?255:v}}
+   else{O[p]=D[p];O[p+1]=D[p+1];O[p+2]=D[p+2]}
+   O[p+3]=Math.round(a*255);if(O[p+3]>10){kept++;let y=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').putImageData(out,0,0);
+  if(x1<0)return{c:c,kept:0};
+  let pd=Math.round(Math.max(x1-x0,y1-y0)*.04)+2;x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(w-1,x1+pd);y1=Math.min(h-1,y1+pd);
+  let t=document.createElement('canvas');t.width=x1-x0+1;t.height=y1-y0+1;t.getContext('2d').drawImage(c,x0,y0,t.width,t.height,0,0,t.width,t.height);
+  return{c:t,kept:kept/n}}
+
+ function css(){if($('lbCss'))return;let s=document.createElement('style');s.id='lbCss';s.textContent=
+  '#lbO{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}'+
+  '#lbO .lbx{width:100%;max-width:520px;max-height:94vh;overflow:auto;background:#121216;border-radius:24px 24px 0 0;border-top:1px solid rgba(255,210,0,.25);padding:14px 16px max(16px,env(safe-area-inset-bottom));color:#E2E8F0;font-family:inherit}'+
+  '#lbO .lbh{display:flex;align-items:center;gap:10px;margin-bottom:12px}#lbO .lbh b{flex:1;font-size:16px;color:#FFD200;display:flex;align-items:center;gap:8px}#lbO .lbh button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#CBD5E1;display:flex;align-items:center;justify-content:center}'+
+  '#lbO .lbp{display:grid;grid-template-columns:1fr 1fr;gap:10px}#lbO .lbp div{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}#lbO .lbp canvas{display:block;width:100%;aspect-ratio:1}'+
+  '#lbO .lbp .d{background:#0B0B0F}#lbO .lbp .l{background:#F7F6F2}#lbO .lbp small{display:block;text-align:center;font-size:11.5px;padding:6px 4px;color:#94A3B8;background:#17171c}'+
+  '#lbO .lbm{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.6;display:none}#lbO .lbm.on{display:block}#lbO .lbm.w{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#FCD34D}#lbO .lbm.e{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);color:#FCA5A5}'+
+  '#lbO .lbr{margin-top:14px}#lbO .lbr .lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}#lbO .lbr .lbl small{color:#94A3B8;font-weight:600}#lbO .lbr input{width:100%;accent-color:#FFD200}#lbO .lbn{font-size:11.5px;color:#94A3B8;margin-top:4px;line-height:1.6}'+
+  '#lbO .lbt{margin-top:12px;width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#E2E8F0;font:inherit;font-size:13.5px;font-weight:700}#lbO .lbt i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.35);flex:none;display:flex;align-items:center;justify-content:center}#lbO .lbt.on{border-color:rgba(255,210,0,.6);background:rgba(255,210,0,.08)}#lbO .lbt.on i{background:#FFD200;border-color:#FFD200}#lbO .lbt.on i:after{content:"";width:9px;height:5px;border:2px solid #1A1400;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}'+
+  '#lbO .lbb{display:flex;gap:8px;margin-top:16px}#lbO .lbb button{flex:1;height:50px;border-radius:15px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#E2E8F0;font:inherit;font-size:14.5px;font-weight:800}#lbO .lbb .lbs{flex:1.6;background:#FFD200;border-color:#FFD200;color:#1A1400}#lbO .lbb .lbs:disabled{opacity:.4}'+
+  '#lbO .lbo{margin-top:10px;width:100%;height:44px;border-radius:14px;border:1px dashed rgba(255,255,255,.2);background:none;color:#CBD5E1;font:inherit;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}'+
+  '.prf .lgbB{width:100%;height:42px;margin:-2px 0 12px;border-radius:13px;border:1px solid rgba(255,210,0,.35);background:rgba(255,210,0,.06);color:#FFD200;font:inherit;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}'+
+  '.prf .lgr img:not([style]){background:repeating-conic-gradient(#E9E9EE 0 25%,#FFFFFF 0 50%) 0 0/10px 10px}';
+  document.head.appendChild(s)}
+
+ /* the sheet */
+ async function open(src,auto){css();let im=await img(src);if(!im){tst('?');return}let A=analyse(im),st={tol:A.uni>.85?34:44,holes:true,R:null};
+  let o=$('lbO');if(o)o.remove();o=document.createElement('div');o.id='lbO';o.dir=rtl()?'rtl':'ltr';let hasO=!!localStorage.getItem(ORG);
+  o.innerHTML='<div class="lbx"><div class="lbh"><b>'+IC.er+' '+(auto?L(T.ask):L(T.ttl))+'</b><button data-a="x" aria-label="close">'+IC.x+'</button></div>'+
+   '<div class="lbp"><div><canvas class="d"></canvas><small>'+L(T.dk)+'</small></div><div><canvas class="l"></canvas><small>'+L(T.lt)+'</small></div></div>'+
+   '<div class="lbm" id="lbM"></div>'+
+   '<div class="lbr"><div class="lbl"><span>'+L(T.prc)+'</span><small id="lbV"></small></div><input type="range" min="8" max="120" step="2" value="'+st.tol+'" id="lbR"><div class="lbn">'+L(T.hint)+'</div></div>'+
+   '<button class="lbt on" data-a="h"><i></i>'+L(T.holes)+'</button>'+
+   '<div class="lbb"><button data-a="x">'+L(T.cancel)+'</button><button class="lbs" data-a="s">'+L(T.save)+'</button></div>'+
+   (hasO?'<button class="lbo" data-a="o">'+IC.bk+' '+L(T.orig)+'</button>':'')+'</div>';
+  document.body.appendChild(o);
+  let cs=o.querySelectorAll('.lbp canvas'),ms=$('lbM'),sv=o.querySelector('[data-a="s"]'),rv=$('lbR'),vl=$('lbV'),raf=0;
+  const msg=(t,k)=>{ms.className='lbm'+(t?' on '+k:'');ms.textContent=t||''};
+  const draw=()=>{raf=0;let R=run(A,st.tol,st.holes);st.R=R;vl.textContent=Math.round((st.tol-8)/112*100)+'%';
+   cs.forEach(c=>{let S=Math.min(520,Math.round(c.getBoundingClientRect().width*(window.devicePixelRatio||1)))||300;c.width=S;c.height=S;let g=c.getContext('2d'),k=Math.min(S*.84/R.c.width,S*.84/R.c.height);g.drawImage(R.c,(S-R.c.width*k)/2,(S-R.c.height*k)/2,R.c.width*k,R.c.height*k)});
+   if(A.trans>.5)msg(L(T.tr),'w');else if(R.kept<.015)msg(L(T.gone),'e');else if(A.uni<.6)msg(L(T.cx),'w');else msg('');
+   sv.disabled=R.kept<.015};
+  const later=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  rv.oninput=()=>{st.tol=+rv.value;later()};
+  o.onclick=e=>{if(e.target===o){o.remove();return}let b=e.target.closest('[data-a]');if(!b)return;let a=b.dataset.a;hp();
+   if(a==='x'){o.remove();return}
+   if(a==='h'){st.holes=!st.holes;b.classList.toggle('on',st.holes);later();return}
+   if(a==='s'){if(!st.R||st.R.kept<.015)return;let d=pj(),old=d.pLogo,nw=st.R.c.toDataURL('image/png');
+    if(old&&!localStorage.getItem(ORG)){try{localStorage.setItem(ORG,old)}catch(x){}}
+    d.pLogo=nw;MINE=nw;if(!pjSet(d)){tst(L(T.big));return}swap(old,nw);o.remove();tst(L(T.ok));return}
+   if(a==='o'){let org=localStorage.getItem(ORG);if(!org)return;let d=pj(),old=d.pLogo;d.pLogo=org;MINE=org;if(!pjSet(d)){tst(L(T.big));return}try{localStorage.removeItem(ORG)}catch(x){}swap(old,org);o.remove();tst(L(T.back))}};
+  requestAnimationFrame(draw)}
+ /* show the new logo where the profile already shows it, without re-drawing the form (typed values stay) */
+ function swap(old,nw){LAST=nw;document.querySelectorAll('img').forEach(i=>{if(old&&i.getAttribute('src')===old)i.setAttribute('src',nw)});try{window.LOGO&&LOGO.src===old&&(LOGO.src=nw)}catch(e){}}
+ window.lgBg=function(){let d=pj();if(d.pLogo)open(d.pLogo,false)};
+
+ /* the button under the logo row in «ملفي», and an offer right after a new logo with a plain background is chosen */
+ let LAST=null,INIT=false,MINE='';
+ if(typeof window.prfOpen==='function'){const _po=window.prfOpen;window.prfOpen=function(){let r=_po.apply(this,arguments);
+   try{let d=pj();
+    let b=document.querySelector('.prf .lgr button[onclick="prfLogo()"]');
+    if(b&&d.pLogo&&!document.querySelector('.prf .lgbB')){css();let row=b.closest('.lgr'),k=document.createElement('button');k.className='lgbB';k.type='button';k.innerHTML=IC.er+' '+L(T.btn);k.onclick=()=>{hp();window.lgBg()};row.parentNode.insertBefore(k,row.nextSibling)}
+    if(INIT&&d.pLogo&&d.pLogo!==LAST&&d.pLogo!==MINE){let src=d.pLogo;img(src).then(im=>{if(!im)return;let A=analyse(im);if(A.trans<.2&&A.uni>=.8)open(src,true)})}
+    INIT=true;LAST=d.pLogo||''}catch(e){}
+   return r}}
+}catch(e){(window.__iErr=window.__iErr||[]).push('step220:'+e)}})();

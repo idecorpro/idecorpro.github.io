@@ -629,8 +629,10 @@ const origCol=(bi,ai)=>{try{if(!bi||!ai)return null;let w=160,h=Math.max(1,Math.
    ms.forEach((z,j)=>{P=mk(p);g=P.g;header(P,app,pl,null);P.bi('meas',M,250,{s:36,w:700,c:'#B8901E'});
     let y0=P.two?330:305,cw=PW-2*M,ch=PH-y0-300,r=fit(g,ims[j],M,y0,cw,ch,18,1),ty=y0+((r&&r[3])||ch)+60;
     P.t(z.t+' · '+D.wallN[P.i1]+' '+(z.k+1),M,ty,{s:28,w:700,c:'#B8901E',mw:cw});
-    P.t(ul(z.m.w)+' × '+ul(z.m.h)+' '+uM+(z.m.o>0?'   − '+ua(z.m.o)+' '+uA:''),M,ty+46,{s:27,c:'#3b3f4a',mw:cw});
-    P.t('= '+ua(z.m.net)+' '+uA,M,ty+96,{s:34,w:700,c:'#0B0B0F',mw:cw});pages.push(P.c)});
+    /* step 207: the area is the product of the sizes printed, read left to right in every language */
+    {let r2=v=>Math.round(v*100)/100,mw=r2(z.m.w),mh=r2(z.m.h),mo=r2(z.m.o||0),mn=r2(Math.max(0,r2(mw*mh)-mo)),E='\u202A',X='\u202C';
+    P.t(E+ul(mw)+' × '+ul(mh)+' '+uM+(mo>0?'   − '+ua(mo)+' '+uA:'')+X,M,ty+46,{s:27,c:'#3b3f4a',mw:cw});
+    P.t(E+'= '+ua(mn)+' '+uA+X,M,ty+96,{s:34,w:700,c:'#0B0B0F',mw:cw})}pages.push(P.c)});
    }}
  /* page 3: colours */
  const colHead=()=>{P=mk(p);g=P.g;header(P,app,pl,'colours');y=330;
@@ -3110,10 +3112,15 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
     q.pl=[0,1,2].map(c=>{let b=S2L[Math.max(0,Math.min(255,base[c]|0))],f=b>.002?g.pl[c]/b:1;f=Math.max(.5,Math.min(2,f));return S2L[[s.r,s.g,s.b][c]|0]*f});
     if(MATS[q.dec])MTC.set(q,tex(q.dec,s.hex));SPQ.set(g,q)}}}}
  if(typeof sh==='function'){const _sh=sh;sh=function(g,R,G,B,x,y,k,Yb){
-  if(g&&(g.sp||MATS[g.dec])){let cx=x,cy=y;if(XF&&k!==1){cx=XF.x+(x+.5)*XF.sx;cy=XF.y+(y+.5)*XF.sy}
-   if(g.sp&&sideB(g.sp,cx,cy)){let q=SPQ.get(g);if(q)g=q}
-   let T=MATS[g.dec]?MTC.get(g):null;
-   if(T){let tx=((cx*TP)|0)%T.w,ty=((cy*TP)|0)%T.h;if(tx<0)tx+=T.w;if(ty<0)ty+=T.h;let q=(ty*T.w+tx)*3;TMP.ri=g.ri;TMP.pl[0]=T.d[q];TMP.pl[1]=T.d[q+1];TMP.pl[2]=T.d[q+2];return _sh(TMP,R,G,B,x,y,k,Yb)}}
+  if(g&&(g.sp||MATS[g.dec])){let cx=x,cy=y,pw=1;if(XF&&k!==1){cx=XF.x+(x+.5)*XF.sx;cy=XF.y+(y+.5)*XF.sy;pw=Math.max(1e-3,Math.max(XF.sx,XF.sy))}
+   const one=gg=>{let T=MATS[gg.dec]?MTC.get(gg):null;
+    if(T){let tx=((cx*TP)|0)%T.w,ty=((cy*TP)|0)%T.h;if(tx<0)tx+=T.w;if(ty<0)ty+=T.h;let q=(ty*T.w+tx)*3;TMP.ri=gg.ri;TMP.pl[0]=T.d[q];TMP.pl[1]=T.d[q+1];TMP.pl[2]=T.d[q+2];return _sh(TMP,R,G,B,x,y,k,Yb)}
+    return _sh(gg,R,G,B,x,y,k,Yb)};
+   if(g.sp){let q=SPQ.get(g);if(q){/* step 207: anti-aliased split line (no stair steps, also when zoomed or exported) */
+    let s=g.sp,dx=(s.x2-s.x1)*W,dy=(s.y2-s.y1)*H,ln=Math.hypot(dx,dy)||1,px=(XF&&k!==1)?cx:cx+.5,py=(XF&&k!==1)?cy:cy+.5,t=.5+(dx*(py-s.y1*H)-dy*(px-s.x1*W))/ln/pw;
+    if(t>=1)return one(q);if(t<=0)return one(g);
+    one(g);let r0=NR,g0=NG,b0=NB;one(q);NR=Math.round(r0+(NR-r0)*t);NG=Math.round(g0+(NG-g0)*t);NB=Math.round(b0+(NB-b0)*t);return}}
+   return one(g)}
   return _sh(g,R,G,B,x,y,k,Yb)}}
  if(typeof recolorHi==='function'){const _rh=recolorHi;recolorHi=function(){try{if(hi&&hi.R)XF={x:hi.R.x,y:hi.R.y,sx:hi.R.w/hi.c.width,sy:hi.R.h/hi.c.height};else if(hi&&hi.k)XF={x:0,y:0,sx:1/hi.k,sy:1/hi.k}}catch(e){XF=null}
   try{return _rh.apply(this,arguments)}finally{XF=null}}}
@@ -3152,6 +3159,13 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  window.nSplit=function(){if(SPON){SPON=0;spSync();return}if(!spCreate())return;SPON=1;spSync();toast(L(TT.spT))};
  function vis(){let r=canvas.getBoundingClientRect(),nt=$('nTop'),t=(nt?nt.getBoundingClientRect().bottom:60)+26,bt=document.querySelector('.btm'),b=(bt?bt.getBoundingClientRect().top:innerHeight)-26;
   return{r:r,x0:(24-r.left)/r.width,x1:(innerWidth-24-r.left)/r.width,y0:(t-r.top)/r.height,y1:(b-r.top)/r.height}}
+ /* step 207: an end of the line dragged near a corner of the wall goes exactly to that corner */
+ let SPB=null,SPBK=null;
+ function spSnap(s){if(!DR)return;if(SPBK!==DR){SPBK=DR;SPB=spBox(SPID)}let b=SPB;if(!b)return;
+  let X0=b.x0/W,X1=(b.x1+1)/W,Y0=b.y0/H,Y1=(b.y1+1)/H,C=[[X0,Y0],[X1,Y0],[X1,Y1],[X0,Y1]],th=.04*Math.hypot(X1-X0,Y1-Y0);
+  const near=(x,y)=>{let bi=-1,bd=th;C.forEach((c,i)=>{let d=Math.hypot(x-c[0],y-c[1]);if(d<bd){bd=d;bi=i}});return bi};
+  let a=near(s.x1,s.y1),z=near(s.x2,s.y2);if(a>=0&&a===z)z=-1;
+  if(a>=0){s.x1=C[a][0];s.y1=C[a][1]}if(z>=0){s.x2=C[z][0];s.y2=C[z][1]}}
  function spClamp(s){let v=vis(),c=(a,lo,hi)=>Math.max(lo,Math.min(hi,a));s.x1=c(s.x1,v.x0,v.x1);s.x2=c(s.x2,v.x0,v.x1);s.y1=c(s.y1,v.y0,v.y1);s.y2=c(s.y2,v.y0,v.y1)}
  function spSync(){let g=regions&&regions[SPID],ok=SPON&&g&&g.sp&&!isLive&&mode==='ar'&&!cmpOn()&&!(typeof homeOn==='function'&&homeOn());
   so.classList.toggle('on',!!ok);let bt=$('nSp');if(bt)bt.classList.toggle('on',!!ok);if(!ok){if(SPON&&(!g||!g.sp))SPON=0;return}
@@ -3178,7 +3192,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
     D=Math.max(24,Math.min(D,room(ux,uy),room(-ux,-uy)));let k=DR.h===2?1:-1;
     s.x2=(cx+k*ux*D)/W2;s.y2=(cy+k*uy*D)/H2;s.x1=(cx-k*ux*D)/W2;s.y1=(cy-k*uy*D)/H2}}
   else{let ddx=c(dx,Math.max(v.x0-o.x1,v.x0-o.x2),Math.min(v.x1-o.x1,v.x1-o.x2)),ddy=c(dy,Math.max(v.y0-o.y1,v.y0-o.y2),Math.min(v.y1-o.y1,v.y1-o.y2));s.x1=o.x1+ddx;s.x2=o.x2+ddx;s.y1=o.y1+ddy;s.y2=o.y2+ddy}
-  spSync();if(!RQ)RQ=requestAnimationFrame(()=>{RQ=0;render()})},{passive:false});
+  try{spSnap(s)}catch(z){}spSync();if(!RQ)RQ=requestAnimationFrame(()=>{RQ=0;render()})},{passive:false});
  const end=()=>{so.style.pointerEvents='';if(DR){DR=null;render();spSync()}};so.addEventListener('pointerup',end);so.addEventListener('pointercancel',end);
  so.addEventListener('click',e=>{let s=e.target.closest('.sd');if(s){last={x:last?last.x:0,y:last?last.y:0,id:SPID,side:s.dataset.s};try{let t=tgt();if(t){let c=hx2(t.hex);selCol={r:c.r,g:c.g,b:c.b}}}catch(x){}spSync();return}
   if(e.target.closest('.dl')){let g=regions[SPID];if(g&&g.sp){try{nPush()}catch(x){}delete g.sp;if(last)last.side='t';SPON=0;render();spSync()}}});
@@ -3300,7 +3314,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=206;window.APP_VER='1.6.5';
+ window.APP_BUILD=207;window.APP_VER='1.6.6';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
 /* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
 window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
@@ -3704,7 +3718,7 @@ window.__pjD=(()=>{let t=0,v={};return()=>{let n=performance.now();if(n-t>800){t
    '</div><div class="mf"><div class="row">'+(S.walls.length?'<button class="g" data-a="fin">'+ic('check',16)+' '+L(T.apply)+'</button>':'')+
    '<button data-a="cam">'+ic('camera',16)+' '+L(T.cam)+'</button><button data-a="gal">'+ic('gallery',16)+' '+L(T.gal)+'</button>'+(typeof baseData!=='undefined'&&baseData?'<button data-a="stu">'+ic('room',16)+' '+L(T.stu)+'</button>':'')+'</div></div>';
   bind(o)}
- function wlist(){let tot=0;let h='<div class="wl">'+S.walls.map((w,i)=>{tot+=w.net;return'<div><span>'+L(T.wall)+' '+(i+1)+': '+fL(w.w)+' × '+fL(w.h)+(w.o>0?' − '+fN(w.o):'')+'</span><b>'+fA(w.net)+'</b></div>'}).join('')+'</div>';
+ function wlist(){let tot=0;let h='<div class="wl">'+S.walls.map((w,i)=>{tot+=w.net;return'<div><span>'+L(T.wall)+' '+(i+1)+': <bdi dir="ltr">'+fL(w.w)+' × '+fL(w.h)+(w.o>0?' − '+fN(w.o):'')+'</bdi></span><b><bdi dir="ltr">'+fA(w.net)+'</bdi></b></div>'}).join('')+'</div>';
   return h+'<div class="res">'+L(T.net)+': <b>'+fA(tot)+'</b></div>'}
  let FIN=null;
  function pick(capture){if(!FIN){FIN=document.createElement('input');FIN.type='file';FIN.accept='image/*';FIN.style.display='none';document.body.appendChild(FIN)}
@@ -3752,7 +3766,9 @@ window.__pjD=(()=>{let t=0,v={};return()=>{let n=performance.now();if(n-t>800){t
   if(!Hm)return{ok:0};let wq=order(S.wall);if(!convex(wq))return{ok:0};let w=wq.map(p=>app(Hm,p));
   let ww=(dist(w[0],w[1])+dist(w[3],w[2]))/2,hh=(dist(w[0],w[3])+dist(w[1],w[2]))/2,area=shoelace(w),o=0;
   S.ops.forEach(op=>{let q=order(op);if(convex(q))o+=shoelace(q.map(p=>app(Hm,p)))});
-  if(!isFinite(area)||area<=0||area>2000)return{ok:0};return{ok:1,w:ww,h:hh,area:area,o:o,net:Math.max(0,area-o),Hm:Hm}}
+  /* step 207: everything from the numbers the painter sees (rounded to the cm), so the measure page, the quantities and the PDF give the same area */
+  const r2=v=>Math.round(v*100)/100;ww=r2(ww);hh=r2(hh);o=r2(o);area=r2(ww*hh);
+  if(!isFinite(area)||area<=0||area>2000)return{ok:0};return{ok:1,w:ww,h:hh,area:area,o:o,net:r2(Math.max(0,area-o)),Hm:Hm}}
  function draw(fx,fy){let cv=document.querySelector('#msO canvas.v');if(!cv||!S||!S.img)return;let g=cv.getContext('2d'),d=S.dpr;g.setTransform(d,0,0,d,0,0);g.fillStyle='#07070a';g.fillRect(0,0,S.cw,S.ch);
   g.save();g.translate(S.view.x,S.view.y);g.scale(S.view.s,S.view.s);g.drawImage(S.img,0,0);g.restore();
   const poly=(q,stroke,fill,lw)=>{let p=q.map(S.toScr);g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();if(fill){g.fillStyle=fill;g.fill()}g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=lw+2;g.stroke();g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()};
@@ -3764,7 +3780,7 @@ window.__pjD=(()=>{let t=0,v={};return()=>{let n=performance.now();if(n-t>800){t
    if(m.ok){let q=order(S.wall).map(S.toScr);tag(fL(m.w),(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2-18);tag(fL(m.h),(q[0][0]+q[3][0])/2+(LANG==='ar'?0:0),(q[0][1]+q[3][1])/2);
     S.ops.forEach(op=>{let qq=order(op);if(!convex(qq))return;let a=shoelace(qq.map(p=>app(m.Hm,p))),c=qq.map(S.toScr).reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);tag(fA(a),c[0],c[1],'#FCA5A5')})}}
   if(S.step===1)dots(S.paper,'#38BDF8');if(S.step>=2){dots(S.wall,'#FFD700');S.ops.forEach(op=>dots(op,'#F87171'))}
-  let r=$('msRes');if(r){if(S.step===1)r.innerHTML='<small>A4 = '+(FT()?'8.27 × 11.69 in':'21 × 29.7 cm')+'</small>';else if(m&&m.ok)r.innerHTML=fL(m.w)+' × '+fL(m.h)+' = '+fA(m.area)+(m.o>0?' − '+fN(m.o)+' ('+L(T.opn)+')':'')+'<br>'+L(T.net)+': <b>'+fA(m.net)+'</b>';else r.innerHTML='<small style="color:#FCA5A5">'+L(m&&m.need?T.need:T.bad)+'</small>'}
+  let r=$('msRes');if(r){if(S.step===1)r.innerHTML='<small>A4 = '+(FT()?'8.27 × 11.69 in':'21 × 29.7 cm')+'</small>';else if(m&&m.ok)r.innerHTML='<bdi dir="ltr">'+fL(m.w)+' × '+fL(m.h)+' = '+fA(m.area)+(m.o>0?' − '+fN(m.o):'')+'</bdi>'+(m.o>0?' ('+L(T.opn)+')':'')+'<br>'+L(T.net)+': <b><bdi dir="ltr">'+fA(m.net)+'</bdi></b>';else r.innerHTML='<small style="color:#FCA5A5">'+L(m&&m.need?T.need:T.bad)+'</small>'}
   /* magnifier */
   let lp=document.querySelector('#msO canvas.lp');if(lp){if(S.drag&&S.drag.h&&fx!=null){let p=S.drag.h.q[S.drag.h.i],lg=lp.getContext('2d'),z=Math.max(3,S.view.s*3),R=170;lp.style.display='block';lp.style.left=(fx>S.cw/2?12:S.cw-R-12)+'px';lp.style.top=(fy>S.ch*.45?12:S.ch-R-12)+'px';
     lg.setTransform(2,0,0,2,0,0);lg.fillStyle='#000';lg.fillRect(0,0,R,R);lg.save();lg.translate(R/2-p[0]*z,R/2-p[1]*z);lg.scale(z,z);lg.drawImage(S.img,0,0);lg.restore();lg.strokeStyle='#FFD700';lg.lineWidth=1.5;lg.beginPath();lg.moveTo(R/2,R/2-20);lg.lineTo(R/2,R/2+20);lg.moveTo(R/2-20,R/2);lg.lineTo(R/2+20,R/2);lg.stroke()}else lp.style.display='none'}}
@@ -9521,7 +9537,7 @@ const RM=[
   list:["قائمة مشتريات","Shopping list","Liste d'achats"],area:["المساحة","Area","Surface"],
   sc:["سقف معلق","Suspended ceiling","Faux plafond"],pt:["حاجز (فاصل)","Partition","Cloison"],
   drop:["كيسون الديكور (اختياري)","Decorative box (optional)","Caisson déco (facultatif)"],dl:["طول الكيسون (م)","Box length (m)","Longueur (m)"],dh:["ارتفاعه (سم)","Height (cm)","Hauteur (cm)"],
-  plq:["طول اللوح","Board length","Longueur de plaque"],db:["تغليف جدار (وجه)","Wall lining (1 face)","Doublage (1 face)"],pln:["نزول السقف عن الأصلي (سم)","Ceiling drop from slab (cm)","Plénum (cm)"],plnH:["أكثر من 15 سم: قضبان ملولبة بدل السوسبونت","Over 15 cm: threaded rods instead of hangers","Plus de 15 cm : tiges filetées au lieu des suspentes"],dw:["عرض الكيسون (سم)","Box width (cm)","Largeur caisson (cm)"],opn:["خصم الأبواب والنوافذ (م²)","Doors and windows (m²)","Ouvertures (m²)"],xc:["زوايا خارجية (عدد)","Outer corners (count)","Angles sortants (nombre)"],gty:["نوع اللوح","Board type","Type de plaque"],gtyH:["الأبيض للغرف والصالونات، الأخضر للحمام والمطبخ، الوردي قرب المدفأة","White for rooms, green for bathrooms and kitchens, pink near heaters","Blanc pour les pièces, vert pour salle de bain et cuisine, rose près du chauffage"],gsp:["المسافة بين الفورور","Furring spacing","Entraxe fourrures"],gst:["الهيكل (رايل ومونتون)","Frame (rail and stud)","Ossature (rail et montant)"],gsp2:["المسافة بين المونتون","Stud spacing","Entraxe montants"],gceram:["40 سم إذا سيُركّب السيراميك فوق البلاكو","40 cm if tiles go on the boards","40 cm si du carrelage est posé sur les plaques"],gbd:["لفة البوند","Tape roll","Rouleau de bande"],brdA:["مساحة الألواح","board area","surface de plaques"],wool:["عازل (صوف زجاجي أو صخري)","Insulation (glass or rock wool)","Isolant (laine de verre ou de roche)"],
+  plq:["طول لوح BA13","BA13 board length","Longueur de plaque BA13"],gfl:["طول قضيب الفورور F530","F530 furring rail length","Longueur de fourrure F530"],gflc:["طول آخر (م)","Other length (m)","Autre longueur (m)"],gflH:["طول الفورور غير طول اللوح: اختر طول القضبان التي تشتريها","Rail length is not board length: pick the rails you buy","La fourrure n'a pas la longueur de la plaque : choisissez vos barres"],db:["تغليف جدار (وجه)","Wall lining (1 face)","Doublage (1 face)"],pln:["نزول السقف عن الأصلي (سم)","Ceiling drop from slab (cm)","Plénum (cm)"],plnH:["أكثر من 15 سم: قضبان ملولبة بدل السوسبونت","Over 15 cm: threaded rods instead of hangers","Plus de 15 cm : tiges filetées au lieu des suspentes"],dw:["عرض الكيسون (سم)","Box width (cm)","Largeur caisson (cm)"],opn:["خصم الأبواب والنوافذ (م²)","Doors and windows (m²)","Ouvertures (m²)"],xc:["زوايا خارجية (عدد)","Outer corners (count)","Angles sortants (nombre)"],gty:["نوع اللوح","Board type","Type de plaque"],gtyH:["الأبيض للغرف والصالونات، الأخضر للحمام والمطبخ، الوردي قرب المدفأة","White for rooms, green for bathrooms and kitchens, pink near heaters","Blanc pour les pièces, vert pour salle de bain et cuisine, rose près du chauffage"],gsp:["المسافة بين الفورور","Furring spacing","Entraxe fourrures"],gst:["الهيكل (رايل ومونتون)","Frame (rail and stud)","Ossature (rail et montant)"],gsp2:["المسافة بين المونتون","Stud spacing","Entraxe montants"],gceram:["40 سم إذا سيُركّب السيراميك فوق البلاكو","40 cm if tiles go on the boards","40 cm si du carrelage est posé sur les plaques"],gbd:["لفة البوند","Tape roll","Rouleau de bande"],brdA:["مساحة الألواح","board area","surface de plaques"],wool:["عازل (صوف زجاجي أو صخري)","Insulation (glass or rock wool)","Isolant (laine de verre ou de roche)"],
   est:["كميات تقديرية حسب المعايير، راجعها قبل الشراء","Estimated from standard ratios, check before buying","Quantités estimées, à vérifier avant l'achat"],
   edit:["اختر حجم العبوة، واضغط على «العبوة تغطي» لضبطها حسب ماركتك","Pick the pack size; tap «One pack covers» to match your brand","Choisissez le conditionnement ; touchez « Un pack couvre » pour votre marque"],
   empty:["أدخل القياسات أولاً","Enter the measurements first","Saisissez d'abord les mesures"],
@@ -9537,7 +9553,7 @@ const RM=[
   {k:'bac',n:["باش بلاستيك (Bâche)","Plastic sheet","Bâche"],u:["لفة|لفات","roll|rolls","rouleau|rouleaux"],q:(a,c)=>Math.max(1,Math.ceil(a/50))},
   {k:'pap',n:["ورق الصنفرة P120 + P240","Sandpaper P120 + P240","Papier verre P120 + P240"],u:["ورقة|أوراق","sheet|sheets","feuille|feuilles"],q:(a,c)=>Math.max(2,Math.ceil(a/(c&&c.st==='r'?10:5)))}];
  const DEF={tab:'p',pm:'r',L:'',W:'',H:'2.8',dr:1,wn:1,ce:0,mg:1,who:'',pr:{},exq:{},st:'n',dw:'w1',
-  gm:'c',gL:'',gW:'',gH:'2.8',gdl:'',gdh:'',gdw:'',gpl:'',go:'',gx:'',gp:3,gw:0,gt:'n',gs:60,gsp:60,gr:48,gb:150,
+  gm:'c',gL:'',gW:'',gH:'2.8',gdl:'',gdh:'',gdw:'',gpl:'',go:'',gx:'',gp:3,gw:0,gt:'n',gs:60,gsp:60,gfl:3,gflc:'',gr:48,gb:150,
   gds:'o',gbf:1,gbs:120,gwt:'v',gwp:'5',gfn:0,gf1:'1',gf2:'20',gf3:'0.1',gf4:'10',gf5:'0.12',gf6:'2',gcv:0,gpz:0,gpx:{}};let LOCK='';
  let S=null;const load=()=>{try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('qcS')||'{}'))}catch(e){S=Object.assign({},DEF)}
   try{if(!localStorage.getItem('qcG174')){if(num(S.gp)!==2.5)S.gp=3;localStorage.setItem('qcG174','1')}if(num(S.gp)!==2.5&&num(S.gp)!==3)S.gp=3}catch(e){}
@@ -9570,6 +9586,8 @@ const RM=[
   const scr=a=>{let n=Math.ceil(a*28);if(n<=0)return;let kg=Math.max(1,Math.ceil(n/280*2)/2);R.push({n:["براغي بلاكو TTPC 25","Board screws TTPC 25","Vis TTPC 25"],u:["كغ","kg","kg"],q:kg,sub:["≈ "+n+" برغي","≈ "+n+" screws","≈ "+n+" vis"],h:1})};
   const trpf=k=>{if(k>0)add(["براغي ربط الهيكل TRPF","Frame screws TRPF","Vis TRPF (ossature)"],["برغي|براغي","screw|screws","vis|vis"],k,null,1)};
   const tape=a=>{let m=a*2.1,rl=num(S.gb)===75?75:150;add(["بوند ورق (Bande papier)","Paper joint tape","Bande papier"],["لفة "+rl+" م|لفات "+rl+" م","roll "+rl+" m|rolls "+rl+" m","rouleau "+rl+" m|rouleaux "+rl+" m"],m/rl,["≈ "+Math.ceil(m)+" م","≈ "+Math.ceil(m)+" m","≈ "+Math.ceil(m)+" m"],1)};
+  /* step 207: furring rail length chosen apart from the board length */
+  const FL=()=>{let c=num(S.gflc);if(c>=1&&c<=6)return c;return num(S.gfl)===4?4:3},FN=()=>{let l=FL(),t=String(Math.round(l*100)/100);return["فورور F530 ("+t+" م)","Furring F530 ("+t+" m)","Fourrure F530 ("+t+" m)"]};
   const comp=a=>{let kg=Math.ceil(a*.45);add(["أوندوي جوان (Enduit joint)","Joint compound","Enduit joint"],["كيس 25 كغ|أكياس 25 كغ","bag 25 kg|bags 25 kg","sac 25 kg|sacs 25 kg"],kg/25,["≈ "+kg+" كغ","≈ "+kg+" kg","≈ "+kg+" kg"],1)};
   const arm=m=>{if(m>0)add(["باند أرمي / زاوية (Bande armée)","Reinforced corner tape","Bande armée / cornière d'angle"],["لفة 30 م|لفات 30 م","roll 30 m|rolls 30 m","rouleau 30 m|rouleaux 30 m"],m*1.1/30,["≈ "+Math.ceil(m*1.1)+" م","≈ "+Math.ceil(m*1.1)+" m","≈ "+Math.ceil(m*1.1)+" m"])};
   const wool=a=>{if(S.gw)add(S.gwt==='r'?["عازل صوف صخري (Laine de roche)","Rock wool","Laine de roche"]:S.gwt==='a'?["عازل صوتي كثيف","Dense acoustic insulation","Isolant phonique dense"]:["عازل صوف زجاجي (Laine de verre)","Glass wool","Laine de verre"],["م²","m²","m²"],a*(1+W))};
@@ -9577,10 +9595,10 @@ const RM=[
    add(["معجون تسوية (Enduit de lissage)","Finishing filler","Enduit de lissage"],["كيس "+pp+" كغ|أكياس "+pp+" كغ","bag "+pp+" kg|bags "+pp+" kg","sac "+pp+" kg|sacs "+pp+" kg"],pt/pp,["≈ "+pt+" كغ","≈ "+pt+" kg","≈ "+pt+" kg"]);
    add(["أساس / برايمر (Primaire)","Primer","Primaire"],["عبوة "+pq+" ل|عبوات "+pq+" ل","pack "+pq+" L|packs "+pq+" L","bidon "+pq+" L|bidons "+pq+" L"],pr/pq,["≈ "+f1(pr)+" لتر","≈ "+f1(pr)+" L","≈ "+f1(pr)+" L"]);
    add(["طلاء (Peinture)","Paint","Peinture"],["لتر","L","L"],pa,[co+" طبقات","× "+co+" coats","× "+co+" couches"])};
-  if(S.gm==='c'){let l=num(S.gL),w=num(S.gW),A=l*w,P=2*(l+w),dl=num(S.gdl),dh=(num(S.gdh)||(dl?20:0))/100,dw=(num(S.gdw)||(dl?50:0))/100,Ad=dl*(dh+dw),sp=num(S.gs)===50?.5:.6,pln=num(S.gpl)/100;if(!A)return null;
+  if(S.gm==='c'){let l=num(S.gL),w=num(S.gW),A=l*w,P=2*(l+w),dl=num(S.gdl),dh=(num(S.gdh)||(dl?20:0))/100,dw=(num(S.gdw)||(dl?50:0))/100,Ad=dl*(dh+dw),sp=num(S.gs)===50?.5:num(S.gs)===40?.4:.6,pln=num(S.gpl)/100;if(!A)return null;
    let Ab=A+Ad,n=Math.ceil(A/(sp*1.2));
    brd(Ab,1+W+(dl>0?.05:0),1);
-   add(["فورور F530 (3 م)","Furring F530 (3 m)","Fourrure F530 (3 m)"],["قضيب|قضبان","bar|bars","barre|barres"],(A/sp*1.1+dl*2+(dw>.6?dl:0))/3);
+   add(FN(),["قضيب|قضبان","bar|bars","barre|barres"],(A/sp*1.1+dl*2+(dw>.6?dl:0))/FL(),[Math.ceil(A/sp*1.1)+" م · "+num(S.gs)+" سم",Math.ceil(A/sp*1.1)+" m · "+num(S.gs)+" cm",Math.ceil(A/sp*1.1)+" m · "+num(S.gs)+" cm"]);
    add(["كورنيار (Cornière 3 م)","Perimeter angle (3 m)","Cornière (3 m)"],["قضيب|قضبان","bar|bars","barre|barres"],P*1.05/3);
    if(pln>.15){let per=Math.max(1,Math.floor(1/(pln+.05)));
     add(["قضيب ملولب (Tige filetée 1 م)","Threaded rod (1 m)","Tige filetée (1 m)"],["قضيب|قضبان","rod|rods","tige|tiges"],n/per);
@@ -9594,8 +9612,8 @@ const RM=[
   let two=S.gm!=='d',f=two?2:1,l=num(S.gL),h=num(S.gH)||2.8,A=Math.max(0,l*h-num(S.go)),sp=num(S.gsp)===40?.4:.6,r=num(S.gr)===70?70:48,nx=Math.max(0,Math.round(num(S.gx)));if(!l)return null;
   brd(f*A,1+W,f);let ml=Math.ceil(l/sp-1e-9)+1;
   if(!two&&S.gds!=='r'){/* lining on furring (omega) held by brackets, as the plasterers do it */
-   let bars=Math.ceil(ml*h*(1+W)/3-1e-9);add(["فورور F530 (3 م)","Furring F530 (3 m)","Fourrure F530 (3 m)"],["قضيب|قضبان","bar|bars","barre|barres"],bars,[ml+" خطوط · "+num(S.gsp)+" سم",ml+" lines · "+num(S.gsp)+" cm",ml+" lignes · "+num(S.gsp)+" cm"]);
-   if(h>3)add(["وصلات فورور (Raccords)","Furring joints","Éclisses / raccords"],["قطعة|قطع","pc|pcs","pc|pcs"],ml*Math.floor(h/3),null,1);
+   let bars=Math.ceil(ml*h*(1+W)/FL()-1e-9);add(FN(),["قضيب|قضبان","bar|bars","barre|barres"],bars,[ml+" خطوط · "+num(S.gsp)+" سم",ml+" lines · "+num(S.gsp)+" cm",ml+" lignes · "+num(S.gsp)+" cm"]);
+   if(h>FL())add(["وصلات فورور (Raccords)","Furring joints","Éclisses / raccords"],["قطعة|قطع","pc|pcs","pc|pcs"],ml*(Math.ceil(h/FL()-1e-9)-1),null,1);
    let ch=0;if(S.gbf){let bs=(num(S.gbs)||120)/100,pts=Math.ceil(h/bs-1e-9)+1,bc=ml*pts;add(["بارفيكس (Appui / Barfixe)","Brackets (Appui)","Appuis (Barfixe)"],["قطعة|قطع","pc|pcs","pc|pcs"],bc,[pts+" لكل خط",pts+" per line",pts+" par ligne"]);ch=bc;trpf(bc*2)}
    else ch=ml*Math.ceil(h/.6-1e-9);
    add(["شوفي + براغي (Chevilles)","Wall plugs + screws","Chevilles + vis"],["قطعة|قطع","pc|pcs","pc|pcs"],ch,null,1)}
@@ -9739,6 +9757,7 @@ const RM=[
    '<div class="tg">'+L(T.marg)+'<button class="sw'+(S.mg?' on':'')+'" data-tg="mg"></button></div>'+
    '<h3>'+L(T.extra)+'</h3>'+c.ex.map(x=>'<div class="pr'+(x.q>0?'':' off')+'"><div class="nm"><b>'+esc(L(x.e.n))+'</b><small class="eu">'+U(x.q,x.e.u)+'</small></div><div class="stp"><button data-xq="'+x.e.k+'" data-d="-1">'+I.minus+'</button><b>'+x.q+'</b><button data-xq="'+x.e.k+'" data-d="1">'+I.plus+'</button></div></div>').join('')}
  function gypIn(){let cm=S.gm==='c',ch=(k,vals,lab)=>'<div class="sg sm">'+vals.map(v=>'<button data-gs="'+k+':'+v[0]+'" class="'+(String(S[k])===String(v[0])?'on':'')+'"><bdi>'+(lab?L(v[1]):v[1])+'</bdi></button>').join('')+'</div>';
+  const FLUI=()=>{let c=num(S.gflc),cu=c>=1&&c<=6,sv=S.gfl;if(cu)S.gfl='-';let h=ch('gfl',[[3,'3.00 m'],[4,'4.00 m']]);S.gfl=sv;return '<h3>'+L(T.gfl)+'</h3>'+h+'<div class="fs two">'+inp('gflc',T.gflc,'')+'<div class="hn2">'+L(T.gflH)+'</div></div>'};
   return '<div class="sg sm"><button data-gm="c" class="'+(cm?'on':'')+'">'+L(T.sc)+'</button><button data-gm="p" class="'+(S.gm==='p'?'on':'')+'">'+L(T.pt)+'</button><button data-gm="d" class="'+(S.gm==='d'?'on':'')+'">'+L(T.db)+'</button></div>'+
    '<div class="fs two">'+inp('gL',T.len)+(cm?inp('gW',T.wid):inp('gH',T.hei,'2.8'))+'</div>'+
    (cm?'<div class="fs two">'+inp('gpl',T.pln,'10')+'<div class="hn2">'+L(T.plnH)+'</div></div>'+
@@ -9746,9 +9765,9 @@ const RM=[
     :'<div class="fs two">'+inp('go',T.opn)+inp('gx',T.xc)+'</div>')+
    '<h3>'+L(T.plq)+'</h3>'+ch('gp',[[3,'3.00 m'],[2.5,'2.50 m']])+
    '<h3>'+L(T.gty)+'</h3>'+ch('gt',[['n',["أبيض BA13","White BA13","Blanc BA13"]],['h',["أخضر Hydro","Green Hydro","Vert Hydro"]],['f',["وردي Feu","Pink fire","Rose Feu"]]],1)+'<div class="hn2">'+L(T.gtyH)+'</div>'+
-   (cm?'<h3>'+L(T.gsp)+'</h3>'+ch('gs',[[60,'60 cm'],[50,'50 cm']]):
+   (cm?'<h3>'+L(T.gsp)+'</h3>'+ch('gs',[[60,'60 cm'],[50,'50 cm'],[40,'40 cm']])+FLUI():
     (S.gm==='d'?'<h3>'+L(T.gds)+'</h3>'+ch('gds',[['o',T.gdO],['r',T.gdR]],1):'')+
-    (S.gm==='d'&&S.gds!=='r'?'<h3>'+L(T.gsp)+'</h3>'+ch('gsp',[[60,'60 cm'],[40,'40 cm']])+
+    (S.gm==='d'&&S.gds!=='r'?'<h3>'+L(T.gsp)+'</h3>'+ch('gsp',[[60,'60 cm'],[40,'40 cm']])+FLUI()+
       '<div class="tg"><span>'+L(T.gbf)+'<small class="hn2" style="display:block;padding:0">'+L(T.gbfH)+'</small></span><button class="sw'+(S.gbf?' on':'')+'" data-tg="gbf"></button></div>'+
       (S.gbf?'<h3>'+L(T.gbs)+'</h3>'+ch('gbs',[[80,'80 cm'],[100,'100 cm'],[120,'120 cm']]):'')
     :'<h3>'+L(T.gst)+'</h3>'+ch('gr',[[48,'48'],[70,'70']])+'<h3>'+L(T.gsp2)+'</h3>'+ch('gsp',[[60,'60 cm'],[40,'40 cm']]))+'<div class="hn2">'+L(T.gceram)+'</div>')+
@@ -9794,7 +9813,7 @@ const RM=[
    if(t.classList.contains('sd')){share();return}
    if(t.classList.contains('cl')){let tx=listText();if(!tx){try{toast(L(T.empty))}catch(x){}return}clPick(pid=>{setWho(pid,1);clAddNote(pid,tx.split('\n')[0],tx,{qc:JSON.parse(JSON.stringify(S))})},S.who);return}if(t.classList.contains('cp')){copy();return}if(t.classList.contains('pf')){pdf();return}
    if(d.tab){S.tab=d.tab;save();o.innerHTML=body();return}
-   if(d.pm){S.pm=d.pm;S.pd={};S.exq={};save();refresh(1);return}if(d.st){S.st=d.st;S.pd={};S.exq={};hp();save();refresh(1);return}if(d.dw){S.dw=d.dw;S.pd={};hp();save();refresh();return}if(d.gm){S.gm=d.gm;save();refresh(1);return}if(d.gs){let z=d.gs.split(':');S[z[0]]=isNaN(+z[1])?z[1]:+z[1];hp();save();refresh(1);return}
+   if(d.pm){S.pm=d.pm;S.pd={};S.exq={};save();refresh(1);return}if(d.st){S.st=d.st;S.pd={};S.exq={};hp();save();refresh(1);return}if(d.dw){S.dw=d.dw;S.pd={};hp();save();refresh();return}if(d.gm){S.gm=d.gm;save();refresh(1);return}if(d.gs){let z=d.gs.split(':');S[z[0]]=isNaN(+z[1])?z[1]:+z[1];if(z[0]==='gfl')S.gflc='';hp();save();refresh(1);return}
    if(d.op){S[d.op]=Math.max(0,Math.min(20,S[d.op]+(+d.d)));S.pd={};S.exq={};hp();save();refresh(1);return}
    if(d.tg){S[d.tg]=S[d.tg]?0:1;if(d.tg==='ce'){S.pd={};S.exq={}}if(d.tg==='gw'&&S.gw&&num(S.gbs)===120)S.gbs=100;save();refresh(1);return}
    if(d.pr){let c=prOf(PR.find(x=>x.k===d.pr));S.pr[d.pr]=Object.assign({},S.pr[d.pr]||{},{on:c.on?0:1});save();refresh();return}
@@ -12101,10 +12120,10 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.6.5',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
-  ["مشاريع المونتاج: تُحفظ آخر 5 مشاريع تلقائياً عند الخروج، وتفتحها من «المشاريع» لتكمل العمل","Montage projects: the last 5 are saved when you leave; open them from «Projects» to carry on","Projets de montage : les 5 derniers sont gardés, rouvrez-les depuis «Projets»"],
-  ["الصور والتعليق الصوتي والموسيقى تُحفظ مع المشروع، والفيديوهات تختارها من جديد فتبقى النصوص والملصقات في مكانها","Photos, voice-over and music are kept; videos are picked again and texts and stickers stay in place","Photos, voix et musique gardées ; les vidéos sont rechoisies, textes et autocollants restent"],
-  ["زر «احفظ كمشروع» في القوالب وفي المشاريع","«Save as project» button in templates and projects","Bouton «Enregistrer en projet»"]],ok:["حسناً","OK","OK"]};
+ const NEWS={v:'1.6.6',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["حاسبة الجبس: مسافة 40 سم بين الفورور، واختيار طول قضيب F530 (3 م أو 4 م أو طول آخر)","Plaster calculator: 40 cm stud spacing and F530 rail length (3 m, 4 m or custom)","Calcul plâtre : entraxe 40 cm et longueur de fourrure F530 (3 m, 4 m ou autre)"],
+  ["المساحة نفسها في القياس والحاسبة والـPDF، والمعادلة تُقرأ من اليسار لليمين","The same area in measure, calculator and PDF; formulas read left to right","Même surface partout (mesure, calcul, PDF) ; formules de gauche à droite"],
+  ["الجدار بلونين: خط القسمة ناعم، وطرفه يلتصق بزاوية الجدار فيصل اللون للزاوية","Two-tone wall: smooth split line that snaps to the wall corner","Mur bicolore : ligne de partage lisse qui s'aimante au coin du mur"]],ok:["حسناً","OK","OK"]};
  function news(){let b=+(window.APP_BUILD||0),last=+lsg('lastBuild','0');
   if(!last){lss('lastBuild',String(b));if(!lsg('privOK',''))return;last=b-1}
   if(last>=b)return;if($('tu2')||$('prvG')||$('welO')||$('roleO')){setTimeout(news,3000);return}lss('lastBuild',String(b));

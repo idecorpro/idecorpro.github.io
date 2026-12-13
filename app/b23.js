@@ -2949,6 +2949,13 @@ module.exports = QRCode;
 
 return module.exports})();
 var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new QRCode(-1,ECL[lvl||"M"]);q.addData(unescape(encodeURIComponent(txt)));q.make();var n=q.getModuleCount(),r=[];for(var y=0;y<n;y++){var row=[];for(var x=0;x<n;x++)row.push(q.isDark(y,x)?1:0);r.push(row)}return r}})();
+/* ===== step 208: a long video (live painting with sound) goes to the phone in pieces, so the phone does not run out of memory
+   and say «تعذّر الحفظ». Small videos still go in one piece. ===== */
+(function(){try{let B=window.AndroidBridge;if(!B||typeof B.saveVideo!=='function'||typeof B.vidOpen!=='function')return;const f=B.saveVideo.bind(B);
+ B.saveVideo=function(b64,name){b64=String(b64||'');if(b64.length<1500000)return f(b64,name);
+  let r='';try{r=''+B.vidOpen(String(name))}catch(e){r='err:'+e}if(r.indexOf('ok')!==0)return f(b64,name);
+  const CH=1048576;for(let i=0;i<b64.length;i+=CH){try{r=''+B.vidWrite(b64.substr(i,CH))}catch(e){r='err:'+e}if(r.indexOf('ok')!==0)return r}
+  try{return ''+B.vidClose(String(name))}catch(e){return 'err:'+e}}}catch(e){(window.__iErr=window.__iErr||[]).push('step208vid:'+e)}})();
 
 /* ---------- step 62: two-tone walls, harmony colours, design versions A/B/C, before/after image, materials & wallpaper ---------- */
 (function(){try{
@@ -3314,7 +3321,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=207;window.APP_VER='1.6.6';
+ window.APP_BUILD=210;window.APP_VER='1.6.7.003';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
 /* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
 window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
@@ -9537,14 +9544,14 @@ const RM=[
   list:["قائمة مشتريات","Shopping list","Liste d'achats"],area:["المساحة","Area","Surface"],
   sc:["سقف معلق","Suspended ceiling","Faux plafond"],pt:["حاجز (فاصل)","Partition","Cloison"],
   drop:["كيسون الديكور (اختياري)","Decorative box (optional)","Caisson déco (facultatif)"],dl:["طول الكيسون (م)","Box length (m)","Longueur (m)"],dh:["ارتفاعه (سم)","Height (cm)","Hauteur (cm)"],
-  plq:["طول لوح BA13","BA13 board length","Longueur de plaque BA13"],gfl:["طول قضيب الفورور F530","F530 furring rail length","Longueur de fourrure F530"],gflc:["طول آخر (م)","Other length (m)","Autre longueur (m)"],gflH:["طول الفورور غير طول اللوح: اختر طول القضبان التي تشتريها","Rail length is not board length: pick the rails you buy","La fourrure n'a pas la longueur de la plaque : choisissez vos barres"],db:["تغليف جدار (وجه)","Wall lining (1 face)","Doublage (1 face)"],pln:["نزول السقف عن الأصلي (سم)","Ceiling drop from slab (cm)","Plénum (cm)"],plnH:["أكثر من 15 سم: قضبان ملولبة بدل السوسبونت","Over 15 cm: threaded rods instead of hangers","Plus de 15 cm : tiges filetées au lieu des suspentes"],dw:["عرض الكيسون (سم)","Box width (cm)","Largeur caisson (cm)"],opn:["خصم الأبواب والنوافذ (م²)","Doors and windows (m²)","Ouvertures (m²)"],xc:["زوايا خارجية (عدد)","Outer corners (count)","Angles sortants (nombre)"],gty:["نوع اللوح","Board type","Type de plaque"],gtyH:["الأبيض للغرف والصالونات، الأخضر للحمام والمطبخ، الوردي قرب المدفأة","White for rooms, green for bathrooms and kitchens, pink near heaters","Blanc pour les pièces, vert pour salle de bain et cuisine, rose près du chauffage"],gsp:["المسافة بين الفورور","Furring spacing","Entraxe fourrures"],gst:["الهيكل (رايل ومونتون)","Frame (rail and stud)","Ossature (rail et montant)"],gsp2:["المسافة بين المونتون","Stud spacing","Entraxe montants"],gceram:["40 سم إذا سيُركّب السيراميك فوق البلاكو","40 cm if tiles go on the boards","40 cm si du carrelage est posé sur les plaques"],gbd:["لفة البوند","Tape roll","Rouleau de bande"],brdA:["مساحة الألواح","board area","surface de plaques"],wool:["عازل (صوف زجاجي أو صخري)","Insulation (glass or rock wool)","Isolant (laine de verre ou de roche)"],
+  plq:["طول لوح BA13","BA13 board length","Longueur de plaque BA13"],gfl:["طول قضيب الفورور F530","F530 furring rail length","Longueur de fourrure F530"],gflc:["طول آخر (م)","Other length (m)","Autre longueur (m)"],gflBad:["الطول بين 1 و 6 م، الحساب الآن بـ # م","Length must be 1 to 6 m, using # m for now","Longueur entre 1 et 6 m, calcul avec # m pour l'instant"],gflH:["طول الفورور غير طول اللوح: اختر طول القضبان التي تشتريها","Rail length is not board length: pick the rails you buy","La fourrure n'a pas la longueur de la plaque : choisissez vos barres"],db:["تغليف جدار (وجه)","Wall lining (1 face)","Doublage (1 face)"],pln:["نزول السقف عن الأصلي (سم)","Ceiling drop from slab (cm)","Plénum (cm)"],plnH:["أكثر من 15 سم: قضبان ملولبة بدل السوسبونت","Over 15 cm: threaded rods instead of hangers","Plus de 15 cm : tiges filetées au lieu des suspentes"],dw:["عرض الكيسون (سم)","Box width (cm)","Largeur caisson (cm)"],opn:["خصم الأبواب والنوافذ (م²)","Doors and windows (m²)","Ouvertures (m²)"],xc:["زوايا خارجية (عدد)","Outer corners (count)","Angles sortants (nombre)"],gty:["نوع اللوح","Board type","Type de plaque"],gtyH:["الأبيض للغرف والصالونات، الأخضر للحمام والمطبخ، الوردي قرب المدفأة","White for rooms, green for bathrooms and kitchens, pink near heaters","Blanc pour les pièces, vert pour salle de bain et cuisine, rose près du chauffage"],gsp:["المسافة بين الفورور","Furring spacing","Entraxe fourrures"],gst:["الهيكل (رايل ومونتون)","Frame (rail and stud)","Ossature (rail et montant)"],gsp2:["المسافة بين المونتون","Stud spacing","Entraxe montants"],gceram:["40 سم إذا سيُركّب السيراميك فوق البلاكو","40 cm if tiles go on the boards","40 cm si du carrelage est posé sur les plaques"],gbd:["لفة البوند","Tape roll","Rouleau de bande"],brdA:["مساحة الألواح","board area","surface de plaques"],wool:["عازل (صوف زجاجي أو صخري)","Insulation (glass or rock wool)","Isolant (laine de verre ou de roche)"],
   est:["كميات تقديرية حسب المعايير، راجعها قبل الشراء","Estimated from standard ratios, check before buying","Quantités estimées, à vérifier avant l'achat"],
   edit:["اختر حجم العبوة، واضغط على «العبوة تغطي» لضبطها حسب ماركتك","Pick the pack size; tap «One pack covers» to match your brand","Choisissez le conditionnement ; touchez « Un pack couvre » pour votre marque"],
   empty:["أدخل القياسات أولاً","Enter the measurements first","Saisissez d'abord les mesures"],
-  per:["لكل","per","par"],need:["المطلوب","Needed","Besoin"],cov:["العبوة تغطي","One pack covers","Un pack couvre"],covQ:["كم متر مربع تغطي العبوة الواحدة؟","How many m² does one pack cover?","Combien de m² couvre un pack ?"],sendS:["إرسال","Send","Envoyer"],tP:["حاسبة الدهان","Paint calculator","Calcul peinture"],tG:["حاسبة الجبس","Plaster board calculator","Calcul placo"],save:["حفظ","Save","Enregistrer"],cl:["للزبون","To client","Au client"],reset:["القيم الأصلية","Defaults","Par défaut"],gds:["هيكل التغليف","Lining frame","Ossature du doublage"],gdO:["فورور (أوميغا)","Furring (omega)","Fourrures (oméga)"],gdR:["رايل ومونتون","Rail and stud","Rail et montant"],gbf:["بارفيكس (Appui / Barfixe)","Brackets (Appui / Barfixe)","Appuis (Barfixe)"],gbfH:["تثبيت الفورور على الجدار","Fixes the furring to the wall","Fixe les fourrures au mur"],gbs:["المسافة بين نقاط البارفيكس","Bracket spacing","Entraxe des appuis"],gwp:["الهدر والقصاصات (%)","Waste and offcuts (%)","Chutes (%)"],gwt:["نوع العازل","Insulation type","Type d'isolant"],wV:["صوف زجاجي","Glass wool","Laine de verre"],wR:["صوف صخري","Rock wool","Laine de roche"],wA:["عازل صوتي","Acoustic","Isolant phonique"],gfn:["مواد التشطيب (معجون + أساس + طلاء)","Finishing (filler + primer + paint)","Finition (enduit + primaire + peinture)"],gf1:["المعجون كغ/م²","Filler kg/m²","Enduit kg/m²"],gf2:["كيس المعجون (كغ)","Filler bag (kg)","Sac d'enduit (kg)"],gf3:["الأساس لتر/م²","Primer L/m²","Primaire L/m²"],gf4:["عبوة الأساس (لتر)","Primer pack (L)","Bidon primaire (L)"],gf5:["الطلاء لتر/م² للطبقة","Paint L/m² per coat","Peinture L/m² par couche"],gf6:["عدد طبقات الطلاء","Paint coats","Couches de peinture"],gfH:["معدلات تقديرية: عدّلها حسب منتجك","Estimated rates: adjust to your product","Taux estimés : ajustez selon votre produit"],gpz:["أسعار الوحدة والمجموع","Unit prices and total","Prix unitaires et total"],gcv:["نسخة الزبون (بدون البراغي والمواد الصغيرة)","Client version (no screws or small items)","Version client (sans vis ni petites fournitures)"],up:["سعر الوحدة","Unit price","Prix unitaire"],each:["للوحدة","each","l'unité"],tot:["التكلفة التقديرية للمواد","Estimated material cost","Coût estimé des matériaux"],da:["دج","DA","DA"]};
+  per:["لكل","per","par"],totW:["الوزن الإجمالي","Total weight","Poids total"],needQ:["الكمية المطلوبة","Quantity needed","Quantité nécessaire"],need:["المطلوب","Needed","Besoin"],cov:["العبوة تغطي","One pack covers","Un pack couvre"],covQ:["كم متر مربع تغطي العبوة الواحدة؟","How many m² does one pack cover?","Combien de m² couvre un pack ?"],sendS:["إرسال","Send","Envoyer"],tP:["حاسبة الدهان","Paint calculator","Calcul peinture"],tG:["حاسبة الجبس","Plaster board calculator","Calcul placo"],save:["حفظ","Save","Enregistrer"],cl:["للزبون","To client","Au client"],reset:["القيم الأصلية","Defaults","Par défaut"],gds:["هيكل التغليف","Lining frame","Ossature du doublage"],gdO:["فورور (أوميغا)","Furring (omega)","Fourrures (oméga)"],gdR:["رايل ومونتون","Rail and stud","Rail et montant"],gbf:["بارفيكس (Appui / Barfixe)","Brackets (Appui / Barfixe)","Appuis (Barfixe)"],gbfH:["تثبيت الفورور على الجدار","Fixes the furring to the wall","Fixe les fourrures au mur"],gbs:["المسافة بين نقاط البارفيكس","Bracket spacing","Entraxe des appuis"],gwp:["الهدر والقصاصات (%)","Waste and offcuts (%)","Chutes (%)"],gwt:["نوع العازل","Insulation type","Type d'isolant"],wV:["صوف زجاجي","Glass wool","Laine de verre"],wR:["صوف صخري","Rock wool","Laine de roche"],wA:["عازل صوتي","Acoustic","Isolant phonique"],gfn:["مواد التشطيب (معجون + أساس + طلاء)","Finishing (filler + primer + paint)","Finition (enduit + primaire + peinture)"],gf1:["المعجون كغ/م²","Filler kg/m²","Enduit kg/m²"],gf2:["كيس المعجون (كغ)","Filler bag (kg)","Sac d'enduit (kg)"],gf3:["الأساس لتر/م²","Primer L/m²","Primaire L/m²"],gf4:["عبوة الأساس (لتر)","Primer pack (L)","Bidon primaire (L)"],gf5:["الطلاء لتر/م² للطبقة","Paint L/m² per coat","Peinture L/m² par couche"],gf6:["عدد طبقات الطلاء","Paint coats","Couches de peinture"],gfH:["معدلات تقديرية: عدّلها حسب منتجك","Estimated rates: adjust to your product","Taux estimés : ajustez selon votre produit"],gpz:["أسعار الوحدة والمجموع","Unit prices and total","Prix unitaires et total"],gcv:["نسخة الزبون (بدون البراغي والمواد الصغيرة)","Client version (no screws or small items)","Version client (sans vis ni petites fournitures)"],up:["سعر الوحدة","Unit price","Prix unitaire"],each:["للوحدة","each","l'unité"],tot:["التكلفة التقديرية للمواد","Estimated material cost","Coût estimé des matériaux"],da:["دج","DA","DA"]};
  /* paint products: consumption per m² (all coats / passes together) and pack size, editable and saved */
  const PR=[
-  {k:'end',n:["لاندوي (Enduit)","Filler (Enduit)","Enduit"],u:["كغ","kg","kg"],r:1.2,p:25,ps:[5,20,25],pu:["كيس|أكياس","bag|bags","sac|sacs"],on:1},
+  {k:'end',br:'Teraco',n:["لاندوي فينيسيون (Enduit finition)","Finishing filler (Enduit finition)","Enduit de finition"],u:["كغ","kg","kg"],r:1.2,p:25,ps:[5,20,25],pu:["كيس|أكياس","bag|bags","sac|sacs"],on:1},
   {k:'fix',n:["فيكساتور (Fixateur)","Primer (Fixateur)","Fixateur"],u:["كغ","kg","kg"],r:.12,p:10,ps:[5,10,25],pu:["دلو|دلاء","bucket|buckets","seau|seaux"],on:1},
   {k:'eau',n:["دهان مائي","Water-based paint","Peinture à eau"],u:["كغ","kg","kg"],r:.28,p:25,ps:[5,10,25],pu:["دلو|دلاء","bucket|buckets","seau|seaux"],on:1},
   {k:'dec',n:["دهان ديكوري","Decorative paint","Peinture décorative"],u:["كغ","kg","kg"],r:.25,p:5,ps:[1,5],pu:["علبة|علب","tin|tins","pot|pots"],on:0}];
@@ -9566,7 +9573,8 @@ const RM=[
 
  /* ---------- calculations ---------- */
  function paintCalc(){let l=num(S.L),w=num(S.W),h=num(S.H)||2.8,walls=S.pm==='r'?2*(l+w)*h:l*h,op=S.dr*0.9*2.1+S.wn*1.2*1.2,ce=S.pm==='r'&&S.ce?l*w:0;
-  op=Math.min(op,walls);let wn=Math.max(0,walls-op),a=wn+ce,k=S.mg?1.1:1;
+  /* step 208: the shown (rounded) numbers are the ones used, so 44.8 − 3.3 = 41.5 and the quantities follow 41.5 */
+  const r1=v=>Math.round(v*10)/10;walls=r1(walls);op=r1(Math.min(op,walls));ce=r1(ce);let wn=r1(Math.max(0,walls-op)),a=r1(wn+ce),k=S.mg?1.1:1;
   /* decorative paint never goes on the ceiling: one wall (the longest) or all the walls, and the water paint is not needed under it */
   let dOn=prOf(PR.find(x=>x.k==='dec')).on,ad=0;if(dOn&&a>0)ad=S.pm==='r'&&S.dw!=='wa'?Math.min(wn,Math.max(l,w)*h):wn;
   const area=p=>p.k==='dec'?ad:p.k==='eau'?Math.max(0,a-ad):a;
@@ -9609,7 +9617,7 @@ const RM=[
     add(["شوفي + براغي (Chevilles)","Wall plugs + screws","Chevilles + vis"],["قطعة|قطع","pc|pcs","pc|pcs"],n+P/0.6,null,1);trpf(n*2)}
    scr(Ab);tape(Ab);arm(dl);comp(Ab);wool(A);fin(Ab);
    return{A:Ab,R}}
-  let two=S.gm!=='d',f=two?2:1,l=num(S.gL),h=num(S.gH)||2.8,A=Math.max(0,l*h-num(S.go)),sp=num(S.gsp)===40?.4:.6,r=num(S.gr)===70?70:48,nx=Math.max(0,Math.round(num(S.gx)));if(!l)return null;
+  let two=S.gm!=='d',f=two?2:1,l=num(S.gL),h=num(S.gH)||2.8,A=Math.max(0,l*h-num(S.go)),sp=num(S.gsp)===40?.4:num(S.gsp)===50?.5:.6,r=num(S.gr)===70?70:48,nx=Math.max(0,Math.round(num(S.gx)));if(!l)return null;
   brd(f*A,1+W,f);let ml=Math.ceil(l/sp-1e-9)+1;
   if(!two&&S.gds!=='r'){/* lining on furring (omega) held by brackets, as the plasterers do it */
    let bars=Math.ceil(ml*h*(1+W)/FL()-1e-9);add(FN(),["قضيب|قضبان","bar|bars","barre|barres"],bars,[ml+" خطوط · "+num(S.gsp)+" سم",ml+" lines · "+num(S.gsp)+" cm",ml+" lignes · "+num(S.gsp)+" cm"]);
@@ -9628,7 +9636,7 @@ const RM=[
  /* ---------- shopping list text ---------- */
  function listText(){let o=[L(T.list)+' · '+L(S.tab==='p'?T.paint:T.gyp)+(S.who.trim()?' — '+S.who.trim():''),''];let pc=paintCalc(),gc=gypCalc();
   if(S.tab==='p'&&pc.a>0){o.push('▪ '+L(T.paint)+' · '+L(S.st==='r'?T.stR:T.stN)+' · '+L(T.area)+': '+f1(pc.a)+' '+M2());
-   pc.items.forEach(x=>{if(!x.c.on||x.q<=0||!x.n)return;o.push('- '+L(x.p.n)+': '+(x.n?x.n+' '+U(x.n,x.p.pu)+' × '+f1(x.c.p)+' '+L(x.p.u):f1(x.q)+' '+L(x.p.u)))});
+   pc.items.forEach(x=>{if(!x.c.on||x.q<=0||!x.n)return;o.push('- '+L(x.p.n)+': '+(x.n?x.n+' × '+f1(x.c.p)+' '+L(x.p.u)+' ('+f1(x.n*x.c.p)+' '+L(x.p.u)+')':f1(x.q)+' '+L(x.p.u)))});
    let ex=pc.ex.filter(x=>x.q>0);if(ex.length){o.push('');o.push('▪ '+L(T.extra));ex.forEach(x=>o.push('- '+L(x.e.n)+': '+x.q+' '+U(x.q,x.e.u)))}}
   if(S.tab==='g'&&gc){o.push('▪ '+L(T.gyp)+' · '+L(S.gm==='c'?T.sc:S.gm==='d'?T.db:T.pt)+' · '+L(T.area)+': '+f1(gc.A)+' '+M2());gItems(gc).forEach(x=>{let p=S.gpz?gPrice(x):0;o.push('- '+L(x.n)+': '+x.q+' '+U(x.q,x.u)+(x.sub?' ('+L(x.sub)+')':'')+(p?' — '+fDA(p)+' '+L(T.each):''))});
    if(S.gpz&&gTotal(gc)>0){o.push('');o.push(L(T.tot)+': '+fDA(gTotal(gc)))}}
@@ -9669,7 +9677,7 @@ const RM=[
    t(L(PT.dims)+' : '+det,MG,y+20,{s:22,c:'#6b6f7a',mw:W-2*MG});y+=60;
    /* table */
    let rows=[],pr=!P&&S.gpz;
-   if(P){pc.items.forEach(x=>{if(!x.c.on||x.q<=0||!x.n)return;rows.push([L(x.p.n),x.n+' '+U(x.n,x.p.pu)+' × '+f1(x.c.p)+' '+L(x.p.u),'',''])});
+   if(P){pc.items.forEach(x=>{if(!x.c.on||x.q<=0||!x.n)return;rows.push([L(x.p.n),x.n+' × '+f1(x.c.p)+' '+L(x.p.u)+' ('+f1(x.n*x.c.p)+' '+L(x.p.u)+')','',''])});
     pc.ex.filter(x=>x.q>0).forEach(x=>rows.push([L(x.e.n),x.q+' '+U(x.q,x.e.u),'','']))}
    else if(gc)gItems(gc).forEach(x=>{let p=pr?gPrice(x):0;rows.push([L(x.n)+(x.sub?' — '+L(x.sub):''),x.q+' '+U(x.q,x.u),p?fDA(p):'',p?fDA(p*x.q):''])});
    const C=pr?[[0,560],[560,230],[790,150],[940,140]]:[[0,700],[700,380]];const tw=W-2*MG;
@@ -9730,7 +9738,7 @@ const RM=[
   '#qcE{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}#qcE .bx{width:100%;padding:16px 14px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#17171D}#qcE b{display:block;margin-bottom:10px;font-size:15px}#qcE .bs{display:flex;gap:8px;margin-top:12px}#qcE .bs button{flex:1;height:46px;border-radius:13px;border:0;font:inherit;font-weight:800}#qcE .ok{background:#FFD200;color:#1A1400}#qcE .no{background:#26262E;color:#E5E7EB}#qcO.qcl #qcE .bx{background:#fff}'+
   '#qcO .pks{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}#qcO .pks button{height:28px;padding:0 10px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:none;color:#CBD5E1;font:inherit;font-size:12px;font-weight:700}#qcO .pks button.on{background:#FFD200;border-color:#FFD200;color:#1A1400}'+
   '#qcO .stp{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;max-height:none;overflow:visible;white-space:normal;color:inherit;margin:0}#qcO .stp button{width:36px;height:36px;border-radius:11px;border:0;background:rgba(255,255,255,.1);color:inherit;display:flex;align-items:center;justify-content:center;padding:0}#qcO .stp svg{width:18px}#qcO .stp b{min-width:22px;text-align:center;font-size:17px;color:#FFD200}#qcO .eu{display:block;color:#94A3B8;font-size:11.5px;margin-top:2px}#qcO.qcl .stp button,#qcO.qcl .pks button{background:rgba(0,0,0,.06);color:#111}#qcE label{display:block;font-size:12px;color:#94A3B8;margin-bottom:6px}#qcE input{width:100%;box-sizing:border-box;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0F0F14;color:#F8FAFC;font:inherit;font-size:18px;font-weight:800;text-align:center}'+
-  '#qcO .qt2{display:flex;flex-direction:column;align-items:center;gap:4px}#qcO .qt2 small{font-size:11px;color:#CBD5E1;white-space:nowrap;font-weight:700}#qcO .qt2 small.nd{color:#94A3B8;font-weight:500}'+
+  '#qcO .qt2{display:flex;flex-direction:column;align-items:center;gap:4px}#qcO .qt2 small{font-size:11px;color:#CBD5E1;white-space:nowrap;font-weight:700}#qcO .qt2 small.nd{color:#94A3B8;font-weight:500}#qcO input.bad,#qcO input.bad:focus,#qcO .fs input.bad:focus{border-color:#EF4444!important;outline:2px solid #EF4444!important;outline-offset:-2px;box-shadow:none!important;color:#FCA5A5}#qcO .gflw{display:none;color:#F87171;font-size:12.5px;font-weight:700;margin:6px 2px 0}#qcO i.brd{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#F2C94C;background:rgba(242,201,76,.12);border:1px solid rgba(242,201,76,.35);border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}'+
   '#qcO .rt small.ly{display:block;font-size:11px;color:#94A3B8;margin-top:2px}#qcO .nm>small.ly{display:block;font-size:11.5px;color:#CBD5E1;margin-top:6px}#qcO .sg.dw{margin-top:8px}#qcO .sg.dw button{font-size:12.5px;padding:6px 4px}'+
   '#qcO .qt.nd2{max-width:120px;font-size:12px;line-height:1.5;color:#86EFAC;text-align:center}#qcO.qcl .qt.nd2{color:#15803D}'+
   '#qcO .px{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:#94A3B8}#qcO .px input{width:96px;height:34px;font-size:14px;border-radius:9px}#qcO .gtot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(255,210,0,.1);border:1px solid rgba(255,210,0,.35)}#qcO .gtot span{font-size:13px;font-weight:700}#qcO .gtot b{font-size:18px;color:#FFD200}'+
@@ -9750,14 +9758,14 @@ const RM=[
  function paintOut(){let c=paintCalc();
   return '<div class="rs"><div class="big">'+f1(c.a)+' <small>'+M2()+' · '+L(T.net)+'</small></div><div class="dt">'+L(S.pm==='w'?T.wall1:T.walls)+' '+f1(c.walls)+(c.ce?' + '+L(T.ceil)+' '+f1(c.ce):'')+' − '+L(T.open)+' '+f1(c.op)+'</div></div>'+
    '<h3>'+L(T.prod)+'</h3><div class="hn">'+L(T.edit)+'</div>'+
-   c.items.map(x=>'<div class="pr'+(x.c.on?'':' off')+'">'+ck(x.c.on,'data-pr="'+x.p.k+'"')+'<div class="nm"><b>'+esc(L(x.p.n))+'</b><div class="pks">'+x.p.ps.map(v=>'<button data-pk="'+x.p.k+':'+v+'" class="'+(+x.c.p===v?'on':'')+'">'+v+' '+L(x.p.u)+'</button>').join('')+'</div><div class="rt"><button data-ed="'+x.p.k+'">'+L(T.cov)+' ≈ '+f1(x.c.p/(x.c.r*fOf(x.p.k)))+' '+M2()+'</button><small class="ly">'+L(x.p.k==='end'&&S.st==='r'?T.ly.endR:T.ly[x.p.k]||T.ly.dec)+'</small></div>'+
+   c.items.map(x=>'<div class="pr'+(x.c.on?'':' off')+'">'+ck(x.c.on,'data-pr="'+x.p.k+'"')+'<div class="nm"><b>'+esc(L(x.p.n))+(x.p.br?' <i class="brd">'+x.p.br+'</i>':'')+'</b><div class="pks">'+x.p.ps.map(v=>'<button data-pk="'+x.p.k+':'+v+'" class="'+(+x.c.p===v?'on':'')+'">'+v+' '+L(x.p.u)+'</button>').join('')+'</div><div class="rt"><button data-ed="'+x.p.k+'">'+L(T.cov)+' ≈ '+f1(x.c.p/(x.c.r*fOf(x.p.k)))+' '+M2()+'</button><small class="ly">'+L(x.p.k==='end'&&S.st==='r'?T.ly.endR:T.ly[x.p.k]||T.ly.dec)+'</small></div>'+
     (x.p.k==='dec'&&x.c.on&&S.pm==='r'?'<div class="sg sm dw"><button data-dw="w1" class="'+(S.dw!=='wa'?'on':'')+'">'+L(T.dw1)+'</button><button data-dw="wa" class="'+(S.dw==='wa'?'on':'')+'">'+L(T.dwA)+'</button></div>':'')+
     (x.p.k==='dec'&&x.c.on&&c.a>0?'<small class="ly">'+L(T.on_)+' '+f1(x.ar)+' '+M2()+'</small>':'')+'</div>'+
-    (c.a>0&&x.c.on&&x.p.k==='eau'&&x.ar<=0&&c.ad>0?'<div class="qt nd2">'+L(T.decAll)+'</div>':c.a>0&&x.c.on?'<div class="qt2"><div class="stp"><button data-pq="'+x.p.k+'" data-d="-1">'+I.minus+'</button><b>'+x.n+'</b><button data-pq="'+x.p.k+'" data-d="1">'+I.plus+'</button></div><small>'+U(x.n,x.p.pu)+' = '+f1(x.n*x.c.p)+' '+L(x.p.u)+'</small><small class="nd">'+L(T.need)+' '+f1(x.q)+' '+L(x.p.u)+'</small></div>':'<div class="qt">—</div>')+'</div>').join('')+
+    (c.a>0&&x.c.on&&x.p.k==='eau'&&x.ar<=0&&c.ad>0?'<div class="qt nd2">'+L(T.decAll)+'</div>':c.a>0&&x.c.on?'<div class="qt2"><div class="stp"><button data-pq="'+x.p.k+'" data-d="-1">'+I.minus+'</button><b>'+x.n+'</b><button data-pq="'+x.p.k+'" data-d="1">'+I.plus+'</button></div><small>'+L(T.totW)+': '+f1(x.n*x.c.p)+' '+L(x.p.u)+'</small><small class="nd">'+L(T.needQ)+': '+f1(x.q)+' '+L(x.p.u)+'</small></div>':'<div class="qt">—</div>')+'</div>').join('')+
    '<div class="tg">'+L(T.marg)+'<button class="sw'+(S.mg?' on':'')+'" data-tg="mg"></button></div>'+
    '<h3>'+L(T.extra)+'</h3>'+c.ex.map(x=>'<div class="pr'+(x.q>0?'':' off')+'"><div class="nm"><b>'+esc(L(x.e.n))+'</b><small class="eu">'+U(x.q,x.e.u)+'</small></div><div class="stp"><button data-xq="'+x.e.k+'" data-d="-1">'+I.minus+'</button><b>'+x.q+'</b><button data-xq="'+x.e.k+'" data-d="1">'+I.plus+'</button></div></div>').join('')}
- function gypIn(){let cm=S.gm==='c',ch=(k,vals,lab)=>'<div class="sg sm">'+vals.map(v=>'<button data-gs="'+k+':'+v[0]+'" class="'+(String(S[k])===String(v[0])?'on':'')+'"><bdi>'+(lab?L(v[1]):v[1])+'</bdi></button>').join('')+'</div>';
-  const FLUI=()=>{let c=num(S.gflc),cu=c>=1&&c<=6,sv=S.gfl;if(cu)S.gfl='-';let h=ch('gfl',[[3,'3.00 m'],[4,'4.00 m']]);S.gfl=sv;return '<h3>'+L(T.gfl)+'</h3>'+h+'<div class="fs two">'+inp('gflc',T.gflc,'')+'<div class="hn2">'+L(T.gflH)+'</div></div>'};
+ function gypIn(){/* step 208: 50 cm is for furring only; studs (rail + montant) stay 60 or 40 */if(!(S.gm==='d'&&S.gds!=='r')&&num(S.gsp)===50)S.gsp=60;let cm=S.gm==='c',ch=(k,vals,lab)=>'<div class="sg sm">'+vals.map(v=>'<button data-gs="'+k+':'+v[0]+'" class="'+(String(S[k])===String(v[0])?'on':'')+'"><bdi>'+(lab?L(v[1]):v[1])+'</bdi></button>').join('')+'</div>';
+  const FLUI=()=>{let c=num(S.gflc),cu=c>=1&&c<=6,sv=S.gfl;if(cu)S.gfl='-';let h=ch('gfl',[[3,'3.00 m'],[4,'4.00 m']]);S.gfl=sv;return '<h3>'+L(T.gfl)+'</h3>'+h+'<div class="fs two">'+inp('gflc',T.gflc,'')+'<div class="hn2">'+L(T.gflH)+'</div></div><div id="gflW" class="gflw"></div>'};
   return '<div class="sg sm"><button data-gm="c" class="'+(cm?'on':'')+'">'+L(T.sc)+'</button><button data-gm="p" class="'+(S.gm==='p'?'on':'')+'">'+L(T.pt)+'</button><button data-gm="d" class="'+(S.gm==='d'?'on':'')+'">'+L(T.db)+'</button></div>'+
    '<div class="fs two">'+inp('gL',T.len)+(cm?inp('gW',T.wid):inp('gH',T.hei,'2.8'))+'</div>'+
    (cm?'<div class="fs two">'+inp('gpl',T.pln,'10')+'<div class="hn2">'+L(T.plnH)+'</div></div>'+
@@ -9767,7 +9775,7 @@ const RM=[
    '<h3>'+L(T.gty)+'</h3>'+ch('gt',[['n',["أبيض BA13","White BA13","Blanc BA13"]],['h',["أخضر Hydro","Green Hydro","Vert Hydro"]],['f',["وردي Feu","Pink fire","Rose Feu"]]],1)+'<div class="hn2">'+L(T.gtyH)+'</div>'+
    (cm?'<h3>'+L(T.gsp)+'</h3>'+ch('gs',[[60,'60 cm'],[50,'50 cm'],[40,'40 cm']])+FLUI():
     (S.gm==='d'?'<h3>'+L(T.gds)+'</h3>'+ch('gds',[['o',T.gdO],['r',T.gdR]],1):'')+
-    (S.gm==='d'&&S.gds!=='r'?'<h3>'+L(T.gsp)+'</h3>'+ch('gsp',[[60,'60 cm'],[40,'40 cm']])+FLUI()+
+    (S.gm==='d'&&S.gds!=='r'?'<h3>'+L(T.gsp)+'</h3>'+ch('gsp',[[60,'60 cm'],[50,'50 cm'],[40,'40 cm']])+FLUI()+
       '<div class="tg"><span>'+L(T.gbf)+'<small class="hn2" style="display:block;padding:0">'+L(T.gbfH)+'</small></span><button class="sw'+(S.gbf?' on':'')+'" data-tg="gbf"></button></div>'+
       (S.gbf?'<h3>'+L(T.gbs)+'</h3>'+ch('gbs',[[80,'80 cm'],[100,'100 cm'],[120,'120 cm']]):'')
     :'<h3>'+L(T.gst)+'</h3>'+ch('gr',[[48,'48'],[70,'70']])+'<h3>'+L(T.gsp2)+'</h3>'+ch('gsp',[[60,'60 cm'],[40,'40 cm']]))+'<div class="hn2">'+L(T.gceram)+'</div>')+
@@ -9795,8 +9803,12 @@ const RM=[
    '<div id="qcI">'+(S.tab==='p'?paintIn():gypIn())+'</div><div id="qcR">'+(S.tab==='p'?paintOut():gypOut())+'</div>'+
    '<h3>'+L(T.who)+'</h3><input class="tx" data-k="who" value="'+esc(S.who)+'">'+
    '<div class="bar"><button class="pf" aria-label="PDF">'+I.pdf+'PDF</button><button class="cp">'+I.copy+L(T.copy)+'</button>'+(window.clPick&&localStorage.getItem('role')!=='client'?'<button class="cl">'+I.user+L(T.cl)+'</button>':'')+'<button class="sd">'+I.send+L(T.sendS)+'</button></div>'}
- function refresh(all){let o=$('qcO');if(!o)return;if(all)$('qcI').innerHTML=S.tab==='p'?paintIn():gypIn();$('qcR').innerHTML=S.tab==='p'?paintOut():gypOut()}
+ function refresh(all){let o=$('qcO');if(!o)return;if(all)$('qcI').innerHTML=S.tab==='p'?paintIn():gypIn();$('qcR').innerHTML=S.tab==='p'?paintOut():gypOut();if(S.tab==='g')flSync()}
  /* edit a product's consumption and pack size (saved for next time) */
+ /* step 208: a rail length outside 1–6 m is not used silently: the field turns red and says which length is used */
+ function flSync(){try{let o=$('qcO');if(!o)return;let i=o.querySelector('input[data-k="gflc"]');if(!i)return;let raw=String(S.gflc||'').trim(),c=num(raw),ok=c>=1&&c<=6,bad=raw!==''&&!ok,use=num(S.gfl)===4?4:3;
+  i.classList.toggle('bad',bad);o.querySelectorAll('[data-gs^="gfl:"]').forEach(b=>b.classList.toggle('on',!ok&&String(S.gfl)===b.dataset.gs.split(':')[1]));
+  let w=o.querySelector('#gflW');if(w){w.textContent=bad?L(T.gflBad).replace('#',use):'';w.style.display=bad?'block':'none'}}catch(e){}}
  function editPr(k){let p=PR.find(x=>x.k===k),it=paintCalc().items.find(x=>x.p.k===k),c=it?it.c:prOf(p),o=$('qcO'),e=document.createElement('div');e.id='qcE';
   e.innerHTML='<div class="bx"><b>'+esc(L(p.n))+' · '+c.p+' '+L(p.u)+'</b><label>'+L(T.covQ)+'</label><input inputmode="decimal" id="qeC" value="'+f1(c.p/(c.r*fOf(k)))+'">'+
    '<div class="bs"><button class="no">'+L(T.reset)+'</button><button class="ok">'+L(T.save)+'</button></div></div>';
@@ -9805,9 +9817,9 @@ const RM=[
   e.querySelector('.no').onclick=()=>{S.pr[k]={on:c.on,p:c.p};save();e.remove();refresh()}}
  window.qcOpen=function(tab){load();S.pd={};LOCK=tab||'';if(tab)S.tab=tab;let o=$('qcO');if(o)o.remove();o=document.createElement('div');o.id='qcO';o.dir=(typeof LANG!=='undefined'&&LANG==='ar')?'rtl':'ltr';
   try{if(localStorage.getItem('nhTheme')==='light')o.classList.add('qcl')}catch(e){}
-  o.innerHTML=body();document.body.appendChild(o);
+  o.innerHTML=body();document.body.appendChild(o);if(S.tab==='g')flSync();
   o.addEventListener('input',e=>{let px=e.target.dataset.px;if(px){S.gpx=S.gpx||{};let v=num(e.target.value);if(v)S.gpx[px]=v;else delete S.gpx[px];save();let t=$('qcTot');if(t)t.textContent=fDA(gTotal(gypCalc()));return}
-   let k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;if(k==='who')S.whoPh='';if(k!=='who'){S.pd={};S.exq={}}save();if(k!=='who')refresh()});
+   let k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;if(k==='who')S.whoPh='';if(k!=='who'){S.pd={};S.exq={}}save();if(k!=='who')refresh();if(k==='gflc')flSync()});
   o.addEventListener('click',e=>{if(e.target.closest('#qcE'))return;let t=e.target.closest('button');if(!t)return;let d=t.dataset;
    if(t.classList.contains('bk')){o.remove();return}
    if(t.classList.contains('sd')){share();return}
@@ -12120,10 +12132,13 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.6.6',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
-  ["حاسبة الجبس: مسافة 40 سم بين الفورور، واختيار طول قضيب F530 (3 م أو 4 م أو طول آخر)","Plaster calculator: 40 cm stud spacing and F530 rail length (3 m, 4 m or custom)","Calcul plâtre : entraxe 40 cm et longueur de fourrure F530 (3 m, 4 m ou autre)"],
-  ["المساحة نفسها في القياس والحاسبة والـPDF، والمعادلة تُقرأ من اليسار لليمين","The same area in measure, calculator and PDF; formulas read left to right","Même surface partout (mesure, calcul, PDF) ; formules de gauche à droite"],
-  ["الجدار بلونين: خط القسمة ناعم، وطرفه يلتصق بزاوية الجدار فيصل اللون للزاوية","Two-tone wall: smooth split line that snaps to the wall corner","Mur bicolore : ligne de partage lisse qui s'aimante au coin du mur"]],ok:["حسناً","OK","OK"]};
+ const NEWS={v:'1.6.7.003',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["حاسبة الدهان: «لاندوي فينيسيون» Teraco، مع الوزن الإجمالي والكمية المطلوبة","Paint calculator: Teraco finishing filler, with total weight and quantity needed","Calcul peinture : enduit de finition Teraco, poids total et quantité nécessaire"],
+  ["الكمية تُحسب من نفس المساحة المعروضة: 44.8 − 3.3 = 41.5","Quantities use the same area you see: 44.8 − 3.3 = 41.5","Les quantités suivent la surface affichée : 44,8 − 3,3 = 41,5"],
+  ["بطاقة نهاية «مروحة الألوان»: مروحة كبيرة تنفتح تحت شعارك، و«شريط المتر» في «الشعار والرقم»","«Colour fan» end card: a big fan opens under your logo; «Tape measure» in «Logo & number»","Carte de fin «Nuancier» : un grand éventail s'ouvre sous votre logo ; «Mètre ruban» dans «Logo & numéro»"],
+  ["«شعارك» في الفيديو: خيار «بدون خلفية مع الاسم»","«Your logo» in videos: «No background + name»","«Votre logo» : «Sans fond + nom»"],
+  ["فيديو «تلوين مباشر» الطويل يُحفظ في الهاتف بدون «تعذّر الحفظ»","Long «Live painting» videos now save to the phone","Les longues vidéos «Peinture en direct» s'enregistrent"],
+  ["زر «أرسل تقرير خطأ» في الإعدادات: يرسل رقم الإصدار والأخطاء فقط، بدون صور ولا زبائن","«Send an error report» in settings: version and errors only, no photos or clients","«Envoyer un rapport d'erreur» : version et erreurs seulement, sans photos ni clients"]],ok:["حسناً","OK","OK"]};
  function news(){let b=+(window.APP_BUILD||0),last=+lsg('lastBuild','0');
   if(!last){lss('lastBuild',String(b));if(!lsg('privOK',''))return;last=b-1}
   if(last>=b)return;if($('tu2')||$('prvG')||$('welO')||$('roleO')){setTimeout(news,3000);return}lss('lastBuild',String(b));
@@ -13412,8 +13427,10 @@ const RM=[
  /* ---------- step 183: the painter's strip (logo, name, number): tap it on the video to choose another design ---------- */
  /* step 189: five strips that match the five card families (colours from window.__FAM, set in the cards module) */
  const FAMS=['navy','terra','sage','mono','wine'];
- const FTS=['def','card','light','bar','chip'].concat(FAMS.map(x=>'f_'+x),['none']),FTB={b:null};
- window.__ftMatch=id=>{try{if(FAMS.indexOf(id)<0)return;if(!M.ft)M.ft=ftLoad();M.ft.st='f_'+id;M.ft.dy=0;ftSave();if(M.on){pvDraw(PW.t);tools()}}catch(e){}};
+ const FTS=['def','card','light','bar','chip'].concat(FAMS.map(x=>'f_'+x),['b_metre','b_nuanc','none']),FTB={b:null};
+ /* step 208: the two drawn badges (tape measure, colour fan) */
+ T.ft_b_metre=["شريط المتر","Tape measure","Mètre ruban"];T.ft_b_nuanc=["مروحة الألوان","Colour fan","Nuancier"];
+ window.__ftMatch=id=>{try{let bd=id.indexOf('b_')===0&&FTS.indexOf(id)>=0;if(FAMS.indexOf(id)<0&&!bd)return;if(!M.ft)M.ft=ftLoad();M.ft.st=bd?id:'f_'+id;M.ft.dy=0;ftSave();if(M.on){pvDraw(PW.t);tools()}}catch(e){}};
  function ftLoad(){let o={st:'def',dy:0,s:1,tg:null};try{Object.assign(o,JSON.parse(localStorage.getItem('mtFt')||'{}'))}catch(e){}if(FTS.indexOf(o.st)<0)o.st='def';return o}
  function ftSave(){try{localStorage.setItem('mtFt',JSON.stringify(M.ft))}catch(e){}}
  const ftBase=st=>st==='bar'?1920-170:st==='chip'?280:st==='def'?288:310;
@@ -13421,7 +13438,7 @@ const RM=[
  const ftTag=f=>f.tg==null?L(T.tagD):String(f.tg).slice(0,40);
  function ftDraw(g,k,f,cy0){let W=k.RW,st=f.st,cy=cy0!=null?cy0:ftBase(st)+(f.dy||0),s=f.s||1,b=null;if(st==='none'){if(cy0==null)FTB.b=null;return}
   g.save();g.translate(W/2,cy);g.scale(s,s);g.translate(-W/2,-cy);
-  if(st==='def'){g.translate(0,cy-288);k.footer(g);b={w:W*.66,h:130}}else if(st==='card'||st==='light')b=ftCard(g,W,cy,st==='card',ftTag(f));else if(st==='bar')b=ftBar(g,W,cy,ftTag(f));else if(st.indexOf('f_')===0)b=ftFam(g,W,cy,(window.__FAM||{})[st.slice(2)],ftTag(f));else b=ftChip(g,W,cy);
+  if(st==='def'){g.translate(0,cy-288);k.footer(g);b={w:W*.66,h:130}}else if(st==='card'||st==='light')b=ftCard(g,W,cy,st==='card',ftTag(f));else if(st==='bar')b=ftBar(g,W,cy,ftTag(f));else if(st.indexOf('f_')===0)b=ftFam(g,W,cy,(window.__FAM||{})[st.slice(2)],ftTag(f));else if(st.indexOf('b_')===0)b=ftBdg(g,W,cy,st.slice(2),ftTag(f));else b=ftChip(g,W,cy);
   g.restore();if(cy0==null)FTB.b=b?{cx:W/2,cy:cy,w:b.w*s,h:b.h*s}:null}
  const gold=(g,x0,y0,x1,y1)=>{let gb=g.createLinearGradient(x0,y0,x1,y1);gb.addColorStop(0,'#8A6D1F');gb.addColorStop(.5,'#F2C94C');gb.addColorStop(1,'#8A6D1F');return gb};
  function ftLogo(g,lg,cx,cy,r,gb,lw){g.save();g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.clip();let iw=lg.naturalWidth,ih=lg.naturalHeight,s=Math.max(2*r/iw,2*r/ih);g.drawImage(lg,cx-iw*s/2,cy-ih*s/2,iw*s,ih*s);g.restore();g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.strokeStyle=gb;g.lineWidth=lw;g.stroke()}
@@ -13451,6 +13468,7 @@ const RM=[
   let lh=56*u,y=cy-(rows.length+(ph?1:0)-1)*lh/2;rows.forEach(r=>{g.font=r[1];g.fillStyle=r[2];g.fillText(r[0],txs,y,tx);y+=lh});
   if(ph){g.font=AF(800,40);let w2=g.measureText(ph).width+70*u,h2=58*u,px=rt?txs-w2:txs;g.fillStyle=c.bb;rr2(g,px,y-h2/2,w2,h2,h2/2);g.fill();g.fillStyle=c.bf;g.textAlign='center';try{g.direction='ltr'}catch(z){}g.fillText(ph,px+w2/2,y+2)}
   g.restore();return{w:bw,h:bh}}
+ function ftBdg(g,W,cy,kind,tg){let B=window.__BDG;if(!B)return ftChip(g,W,cy);let p=pInfo(),o={n:p.n||'iDecor PRO',sub:tg,ph:p.ph,lg:pLogo()},sz=B.size(kind,g,o),u=Math.min(2.7,W*.9/sz.w);return B.draw(kind,g,W/2,cy,u,o,1)}
  function ftChip(g,W,cy){let p=pInfo(),t=p.ph||p.n||'iDecor PRO',h=92;g.save();try{g.direction='ltr'}catch(z){}g.font='800 46px system-ui,sans-serif';let tw=g.measureText(t).width,ic=p.ph?54:0,bw=tw+ic+70,x0=W/2-bw/2,y0=cy-h/2,gb=gold(g,x0,y0,x0+bw,y0);
   g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=24;g.fillStyle=gb;rr2(g,x0,y0,bw,h,h/2);g.fill();g.shadowBlur=0;
   if(ic){let ix=x0+34,iy=cy-24;g.strokeStyle='#1A1400';g.lineWidth=5;g.lineJoin='round';rr2(g,ix,iy,30,48,7);g.stroke();g.beginPath();g.moveTo(ix+11,iy+40);g.lineTo(ix+19,iy+40);g.stroke()}
@@ -13461,7 +13479,7 @@ const RM=[
  function ftMove(dy0,dn){let m=ftMap(),base=ftBase(M.ft.st);M.ft.dy=Math.max(110-base,Math.min(1810-base,dy0+dn*m.D.H/m.s))}
  function ftPanel(p){let k=K();if(!k){closeSheet();return}let f=M.ft;
   p.innerHTML='<div class="mt-ft">'+FTS.map(st=>'<button data-fs="'+st+'" class="'+(f.st===st?'on':'')+'"><canvas width="360" height="120"></canvas><span>'+L(ftName(st))+'</span></button>').join('')+'</div>'+
-   ((f.st==='card'||f.st==='light'||f.st==='bar'||f.st.indexOf('f_')===0)?'<div class="mt-er"><label><span>'+L(T.tag)+'</span></label><input type="text" id="mtFtg" maxlength="40" value="'+esc(ftTag(f))+'"></div>':'')+
+   ((f.st==='card'||f.st==='light'||f.st==='bar'||f.st.indexOf('f_')===0||f.st.indexOf('b_')===0)?'<div class="mt-er"><label><span>'+L(T.tag)+'</span></label><input type="text" id="mtFtg" maxlength="40" value="'+esc(ftTag(f))+'"></div>':'')+
    (f.st!=="none"&&isLandW()?'<div class="mt-sgw"><b class="mt-sgl">'+L(T.cnr)+'</b><div class="mt-sg">'+[['tr',T.cTR],['tl',T.cTL],['br',T.cBR],['bl',T.cBL]].map(q=>'<button data-cn="'+q[0]+'" class="'+((f.cn||'br')===q[0]?'on':'')+'">'+L(q[1])+'</button>').join('')+'</div></div>':'')+
    (f.st!=='none'?'<div class="mt-er"><label><span>'+L(T.sz)+'</span><span id="mtFsv">'+Math.round((f.s||1)*100)+'%</span></label><input type="range" id="mtFz" min="60" max="150" step="5" value="'+Math.round((f.s||1)*100)+'"></div>':'')+
    (f.st!=='none'?'<div class="mt-sgw"><b class="mt-sgl">'+L(T.hdL)+'</b><div class="mt-sg"><button data-hd="0" class="'+(f.hd?'':'on')+'">'+L(T.hd0)+'</button><button data-hd="1" class="'+(f.hd?'on':'')+'">'+L(T.hd1)+'</button></div></div>':'')+'<p class="mt-hn">'+L(T.ftH)+'</p>';
@@ -13610,9 +13628,9 @@ const RM=[
   else if(x.k==='blr')h=seg('sh',[['circ',T.circ],['rect',T.rect],['full',T.fullS]],x.sh,T.shp)+seg('str',[[1,T.n1],[2,T.n2],[3,T.n3]],x.str||2,T.str)+(x.sh==='full'?'':rng('mtLs',T.sz,10,100,1,Math.round(x.s*100)));
   else if(x.k==='stk'){let D=stkDef(x)||{},th=(window.__STK?__STK.themes:[]).map(z=>[z.id,z.n]);
    h=(D.logo?'':seg('th',th,x.th||'gold',T.stkTh));
-   if(D.logo){let o=D.lgo;h+=seg('ls',o.ls,x.ls||'circle',T.lgS)+seg('lr',o.lr,x.lr||'gold',T.lgR)+seg('la',o.la,x.la||'pop',T.lgA)+((x.ls||'circle')==='badge'?seg('th',th,x.th||'gold',T.stkTh):'')}
+   if(D.logo){let o=D.lgo;h+=seg('ls',o.ls,x.ls||'circle',T.lgS)+seg('lr',o.lr,x.lr||'gold',T.lgR)+seg('la',o.la,x.la||'pop',T.lgA)+(/^(badge|plainb)$/.test(x.ls||'circle')?seg('th',th,x.th||'gold',T.stkTh):'')}
    if(D.num)h+=seg('no',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],x.no||1,T.stkN);
-   if(D.tx!=null&&(!D.logo||(x.ls||'circle')==='badge'))h+='<div class="mt-er"><label><span>'+L(T.stkTx)+'</span></label><input id="mtStT" dir="auto" maxlength="40" value="'+esc(x.tx||'')+'" placeholder="'+esc(stkPh(x,D))+'"></div>';
+   if(D.tx!=null&&(!D.logo||/^(badge|plainb)$/.test(x.ls||'circle')))h+='<div class="mt-er"><label><span>'+L(T.stkTx)+'</span></label><input id="mtStT" dir="auto" maxlength="40" value="'+esc(x.tx||'')+'" placeholder="'+esc(stkPh(x,D))+'"></div>';
    if(D.pre)h+='<div class="mt-sgw"><div class="mt-sg mt-pre">'+D.pre.map((q,i)=>'<button data-pre="'+i+'">'+esc(L(q))+'</button>').join('')+'</div></div>';
    if(window.__STK&&__STK.dir&&__STK.dir(x.sid))h+=seg('fl',[['0',T.fl0],['h',T.flH],['v',T.flV],['hv',T.flHV]],(x.fh?'h':'')+(x.fv?'v':'')||'0',T.stkDir);
    h+=seg('an',[['loop',T.anL],['once',T.anO],['none',T.anN]],x.an||'loop',T.stkAn)+seg('bp',[[1,T.on1],[0,T.none]],x.bp?1:0,T.stkBp)+rng('mtLs',T.sz,6,160,1,Math.round(x.s*100))+rng('mtLo',T.op,20,100,5,Math.round((x.op==null?1:x.op)*100))+
@@ -14140,7 +14158,7 @@ const RM=[
     let sh=seg(t,1.8,2.3);if(sh>0&&sh<1){g.save();rr(g,RW/2-340,cy+660,680,140,70);g.clip();let x=RW/2-500+1000*sh,gr=g.createLinearGradient(x-120,0,x+120,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x-120,cy+660,240,140);g.restore()}
     phoneIc(g,RW/2-260,cy+730,46,c.bf);tf(g,p.ph,RW/2+30,cy+732,66,'800',c.bf,480,'center',1);g.restore()}}
   IN(g,t,1.6,2.1,()=>tf(g,'iDecor PRO',RW/2,OFF+VH-150,28,'700',c.su))}
- const LIST=['gold','gold0','clean','bold','lux','photo'].concat(Object.keys(FAM));
+ const LIST=['gold','gold0','clean','bold','lux','photo'].concat(Object.keys(FAM),['metre','nuanc']);
  let LG=null,LGs='';
  function pf(){let d={};try{d=(window.__pjD?__pjD():JSON.parse(localStorage.getItem('pjDef')||'{}'))}catch(e){}let sh=String(d.pName||'').trim(),ow=String(d.pOwner||'').trim();
   if(d.pLogo&&LGs!==d.pLogo){LGs=d.pLogo;LG=new Image();LG.src=d.pLogo}
@@ -14210,11 +14228,49 @@ const RM=[
    if(p.ph){rr(g,X+40,y+250,W-80,130,65);g.fillStyle='#FFD200';g.fill();phoneIc(g,RW/2-250,y+315,44,'#111');tx(g,p.ph,RW/2+30,y+317,62,'800','#111111',460,'center',1)}
    else tx(g,L(T.set),RW/2,y+315,32,'600','#FFFFFF',W-100);g.restore()}};
  Object.keys(FAM).forEach(id=>{D[id]=(g,k,R)=>famCard(g,k,R,FAM[id],id)});
+ /* step 208: end cards with the two drawn badges: the tape comes out / the colour fan opens on the blurred last picture */
+ T.metre=["المتر","Tape measure","Mètre ruban"];T.nuanc=["مروحة الألوان","Colour fan","Nuancier"];
+ function bdgCard(g,k,R,kind){let t=k*4,p=pf(),B=window.__BDG;if(!B)return D.photo(g,k,R);g.fillStyle='#0B0B0F';g.fillRect(0,0,RW,RH);
+  if(BG(R)){let b=document.createElement('canvas');b.width=18;b.height=32;b.getContext('2d').drawImage(BG(R),0,0,18,32);g.save();g.imageSmoothingQuality='high';bgI(g,b);g.restore()}
+  else{let gr=g.createLinearGradient(0,OFF,0,OFF+VH);gr.addColorStop(0,'#1C1C22');gr.addColorStop(1,'#0B0B0F');g.fillStyle=gr;g.fillRect(0,0,RW,RH)}
+  g.fillStyle='rgba(8,8,12,'+(.5*eo(seg(t,0,.5))+.1)+')';g.fillRect(0,0,RW,RH);
+  let o={n:p.n||'iDecor PRO',sub:String(lineTag(p)).split(' · ')[0],ph:p.ph,lg:p.lg},sz=B.size(kind,g,o),u=Math.min(3.2,(RW-110)/sz.w),cy=OFF+VH/2,h=sz.h*u;
+  IN(g,t,.1,.55,()=>tx(g,L(T.cta),RW/2,cy-h/2-80,46,'700','#FFFFFF',RW-160));
+  let e=seg(t,.25,1.35);if(e>0){g.save();g.globalAlpha=Math.min(1,e*2.5);B.draw(kind,g,RW/2,cy,u,o,e);g.restore()}
+  let s2=[p.city,yearsTxt(p)].filter(Boolean).join('  ·  ');if(s2)IN(g,t,1.2,1.7,()=>tx(g,s2,RW/2,cy+h/2+80,38,'600','#E5E7EB',RW-180));
+  if(!p.n&&!p.ph)IN(g,t,1.2,1.7,()=>tx(g,L(T.set),RW/2,cy+h/2+(s2?150:80),32,'500','#CBD5E1',RW-160))}
+ D.metre=(g,k,R)=>bdgCard(g,k,R,'metre');
+ /* step 208b: «مروحة الألوان» end card: a big colour fan opens under the logo, the painter's details under it.
+    Drawn in code (14 strips, 6 shades each, muted paint colours), no photo. Wide videos: fan on the left, text on the right. */
+ const FH=[352,8,24,38,48,62,95,140,168,188,204,222,258,300];
+ const fanC=(i,j)=>{let h=FH[i],sa=[58,52,46,42,38,34][j],li=[30,41,52,63,74,85][j];if(h>=40&&h<=62){sa+=8}return'hsl('+h+','+sa+'%,'+li+'%)'};
+ function fitParts(g,t,sz,mw){let a=String(t||'').split(' · ').filter(Boolean);while(a.length>1){g.save();g.font=AF('600',sz);let w=g.measureText(a.join(' · ')).width;g.restore();if(w<=mw)break;a.pop()}return a.join(' · ')}
+ function fanCard(g,k,R){let t=k*4,p=pf();g.fillStyle='#0B0B0F';g.fillRect(0,0,RW,RH);
+  if(BG(R)){let b=document.createElement('canvas');b.width=18;b.height=32;b.getContext('2d').drawImage(BG(R),0,0,18,32);g.save();g.imageSmoothingQuality='high';bgI(g,b);g.restore()}
+  g.fillStyle='rgba(6,6,9,'+(.62+.2*eo(seg(t,0,.5)))+')';g.fillRect(0,0,RW,RH);
+  let wide=RW>VH*1.1,s=wide?VH/1300:VH/1920,cx=wide?RW*.34:RW/2,py=OFF+(wide?VH*.17:390*s),Lf=(wide?VH*.62:730*s),cw=118*s*(wide?1.2:1),lr=(wide?150:125)*s,N=FH.length,spread=40*Math.PI/180;
+  /* the fan: strips turn around the logo, one after the other */
+  for(let i=0;i<N;i++){let tg=-spread+2*spread*i/(N-1),e=eo(seg(t,.25+i*.025,1.05+i*.025)),an=tg*e;if(seg(t,.2,.3)<=0)break;
+   g.save();g.translate(cx,py);g.rotate(an);g.globalAlpha=Math.min(1,seg(t,.2,.45));
+   g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=18*s;g.shadowOffsetY=4*s;rr(g,-cw/2,0,cw,Lf,14*s);g.fillStyle='#F4F1EA';g.fill();g.shadowColor='transparent';
+   let top=Lf*.24,gap=7*s,ch=(Lf-top-gap*7)/6;for(let j=0;j<6;j++){let y=top+gap+j*(ch+gap);rr(g,-cw/2+gap,y,cw-2*gap,ch,6*s);g.fillStyle=fanC(N-1-i,j);g.fill()}
+   g.restore()}
+  /* the logo on the pivot */
+  let le=eb(seg(t,.05,.5));if(le>0){g.save();g.translate(cx,py);g.scale(le,le);badge(g,p,0,0,lr,'','#0B0B0F','#D9B45A');
+   g.beginPath();g.arc(0,0,lr+5*s,0,Math.PI*2);g.strokeStyle=gold(g,-lr,lr);g.lineWidth=7*s;g.stroke();g.restore()}
+  /* the painter's details */
+  let tx0=wide?RW*.72:RW/2,mw=wide?RW*.46:RW-160,y=wide?OFF+VH*.3:py+Lf+120*s,big=wide?1.15:1;
+  if(!p.n&&!p.ph){IN(g,t,1.1,1.6,()=>{tx(g,'iDecor PRO',tx0,y,90*s*big,'800','#FFFFFF',mw);tx(g,L(T.set),tx0,y+90*s,34*s,'500','#CBD5E1',mw)});return}
+  IN(g,t,1.05,1.5,()=>{tx(g,p.n,tx0,y,84*s*big,'800','#FFFFFF',mw);let sp=fitParts(g,lineTag(p),Math.round(38*s*big),mw);if(sp)tx(g,sp,tx0,y+78*s*big,38*s*big,'600','#E3C07A',mw)});
+  if(p.ph)IN(g,t,1.25,1.7,()=>{let pw=Math.min(mw,640*s*big),ph=118*s*big,yy=y+150*s*big;rr(g,tx0-pw/2,yy,pw,ph,ph/2);g.fillStyle=gold(g,tx0-pw/2,tx0+pw/2);g.fill();
+   phoneIc(g,tx0-pw/2+70*s*big,yy+ph/2,40*s*big,'#1A1206');tx(g,p.ph,tx0+28*s*big,yy+ph/2+2,58*s*big,'800','#1A1206',pw-170*s*big,'center',1)});
+  let s2=[p.city,yearsTxt(p)].filter(Boolean).join('  ·  ');if(s2)IN(g,t,1.4,1.85,()=>tx(g,s2,tx0,y+(p.ph?330:170)*s*big,36*s*big,'600','#E5E7EB',mw))}
+ D.nuanc=fanCard;
  /* step 188: «no end card» exists for the admin only (unlocked this session); for anyone else a saved 'none' means the normal gold card */
  const ADM=()=>{try{return !!(window.admUnl&&admUnl())}catch(e){return false}};
  const lst=()=>ADM()?LIST.concat('none'):LIST;
  function sel(){try{let v=localStorage.getItem('cardTpl');if(v==='none')return ADM()?'none':'gold';return LIST.indexOf(v)>=0?v:'gold'}catch(e){return'gold'}}
- function set(v){try{localStorage.setItem('cardTpl',v)}catch(e){}try{if(FAM[v]&&window.__ftMatch)window.__ftMatch(v)}catch(e){}}
+ function set(v){try{localStorage.setItem('cardTpl',v)}catch(e){}try{if(FAM[v]&&window.__ftMatch)window.__ftMatch(v);else if((v==='metre'||v==='nuanc')&&window.__ftMatch)window.__ftMatch('b_'+v)}catch(e){}}
  /* the Reel and the montage call window.__RK.endCard: the chosen card replaces the gold one */
  function hook(){let K=window.__RK;if(!K||K.__cards)return!!K;let gold0=K.endCard;K.__cards=1;K.endCardGold=gold0;
   K.endCard=function(g,k){let s=sel();if(s==='none')s='gold0';if(s==='gold0'){K.R.anon=1;try{return gold0.apply(this,arguments)}finally{K.R.anon=0}}if(s==='gold'||!D[s])return gold0.apply(this,arguments);try{D[s](g,k,K.R)}catch(e){return gold0.apply(this,arguments)}};return true}
@@ -14554,16 +14610,16 @@ const RM=[
  add('sweep','fx',["لمعة تمر","Light sweep","Reflet"],400,(g,u,o,t)=>{let lp=LP(u,o,2.2),p=lp<0?sg(u,0,1.1):sg(lp,0,.55);if(p<=0||p>=1)return;let X=-300+600*p;g.save();g.rotate(-.35);let gr=g.createLinearGradient(X-90,0,X+90,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,250,230,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(X-90,-320,180,640);g.restore()});
  add('wipe','fx',["خط مسح ضوئي","Light wipe","Balayage"],400,(g,u,o,t)=>{let lp=LP(u,o,2.4),p=lp<0?eio(sg(u,0,1.2)):eio(sg(lp,0,.6));if(p<=0||p>=1)return;let X=-200+400*p;glint(g,X,0,120,'rgba(255,240,200,.9)',.6);g.save();let gr=g.createLinearGradient(0,-200,0,200);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(X-3,-200,6,400);g.restore()});
  /* the painter's logo as a sticker, with many looks (the logo strip of the video stays as it is) */
- const LGS=[['circle',["دائرة","Circle","Cercle"]],['square',["مربع","Square","Carré"]],['badge',["شارة مع الاسم","Badge + name","Badge + nom"]],['plain',["بدون خلفية","No background","Sans fond"]]],LGR=[['gold',["ذهبية","Gold","Dorée"]],['white',["بيضاء","White","Blanche"]],['none',["بدون","None","Aucune"]]],LGA=[['pop',["ظهور","Pop","Pop"]],['spin',["دوران","Spin","Rotation"]],['float',["طفو","Float","Flotter"]],['shine',["لمعة","Shine","Reflet"]]];
+ const LGS=[['circle',["دائرة","Circle","Cercle"]],['square',["مربع","Square","Carré"]],['badge',["شارة مع الاسم","Badge + name","Badge + nom"]],['plain',["بدون خلفية","No background","Sans fond"]],['plainb',["بدون خلفية مع الاسم","No background + name","Sans fond + nom"]]],LGR=[['gold',["ذهبية","Gold","Dorée"]],['white',["بيضاء","White","Blanche"]],['none',["بدون","None","Aucune"]]],LGA=[['pop',["ظهور","Pop","Pop"]],['spin',["دوران","Spin","Rotation"]],['float',["طفو","Float","Flotter"]],['shine',["لمعة","Shine","Reflet"]]];
  add('logo','lg',["شعارك","Your logo","Votre logo"],400,(g,u,o,t,I)=>{let lg=I.logo,sh=o.ls||'circle',ri=o.lr||'gold',an=o.la||'pop',p=o.an==='none'?1:sg(u,0,.5);if(p<=0)return;g.save();
    if(an==='spin'){g.rotate((1-eo(p))*-Math.PI);g.scale(.4+.6*eo(p),.4+.6*eo(p))}else{let z=.55+.45*eb(p);g.scale(z,z)}g.globalAlpha*=Math.min(1,p*2);if(an==='float'){let lp=o.an==='loop'?u:0;g.translate(0,Math.sin(lp*2.2)*10)}
-   let R=sh==='badge'?120:170,cy=sh==='badge'?-50:0,ringC=ri==='gold'?gold(g,-R,-R,R,R):'#FFFFFF';
+   let nb=sh==='badge'||sh==='plainb',pl=sh==='plain'||sh==='plainb',R=nb?120:170,cy=nb?-50:0,ringC=ri==='gold'?gold(g,-R,-R,R,R):'#FFFFFF';
    const path=()=>{g.beginPath();if(sh==='square'){rr(g,-R,cy-R,2*R,2*R,R*.22)}else g.arc(0,cy,R,0,TAU)};
-   if(sh!=='plain'){g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=24;path();g.fillStyle='#FFFFFF';g.fill();g.restore()}
-   g.save();if(sh!=='plain'){path();g.clip()}if(lg&&lg.width){let k=sh==='plain'?Math.min(2*R/lg.width,2*R/lg.height):Math.max(2*R/lg.width,2*R/lg.height)*.98;g.drawImage(lg,-lg.width*k/2,cy-lg.height*k/2,lg.width*k,lg.height*k)}else{g.fillStyle='#15151C';g.fillRect(-R,cy-R,2*R,2*R);tx(g,(I.name||'iD').trim().slice(0,2).toUpperCase(),0,cy,R*.8,800,'#F2C94C')}g.restore();
-   if(sh!=='plain'&&ri!=='none'){g.strokeStyle=ringC;g.lineWidth=12;let d=o.an==='none'?1:sg(u,.2,.8);g.beginPath();if(sh==='square'){path();g.setLineDash([8*R*d,8*R])}else g.arc(0,cy,R+2,-Math.PI/2,-Math.PI/2+TAU*d);g.stroke();g.setLineDash([])}
-   if(an==='shine'&&sh!=='plain'){let lp=LP(u,o,2.6);g.save();path();g.clip();let q=lp<0?sg(u,.5,1.3):sg(lp,0,.4),X=-R*1.6+R*3.2*q;if(q>0&&q<1){let gr=g.createLinearGradient(X-60,cy-R,X+60,cy);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(-R,cy-R,2*R,2*R)}g.restore()}
-   if(sh==='badge'){let s=o.tx||I.name||'iDecor PRO',w=Math.min(390,tw(g,s,40,800)+60);pill(g,t,-w/2,cy+R+14,w,70,35);tx(g,s,0,cy+R+49,40,800,t.fg,w-40)}g.restore()},{tx:'',logo:1,lgo:{ls:LGS,lr:LGR,la:LGA}});
+   if(!pl){g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=24;path();g.fillStyle='#FFFFFF';g.fill();g.restore()}
+   g.save();if(!pl){path();g.clip()}if(lg&&lg.width){let k=pl?Math.min(2*R/lg.width,2*R/lg.height):Math.max(2*R/lg.width,2*R/lg.height)*.98;g.drawImage(lg,-lg.width*k/2,cy-lg.height*k/2,lg.width*k,lg.height*k)}else{g.fillStyle='#15151C';g.fillRect(-R,cy-R,2*R,2*R);tx(g,(I.name||'iD').trim().slice(0,2).toUpperCase(),0,cy,R*.8,800,'#F2C94C')}g.restore();
+   if(!pl&&ri!=='none'){g.strokeStyle=ringC;g.lineWidth=12;let d=o.an==='none'?1:sg(u,.2,.8);g.beginPath();if(sh==='square'){path();g.setLineDash([8*R*d,8*R])}else g.arc(0,cy,R+2,-Math.PI/2,-Math.PI/2+TAU*d);g.stroke();g.setLineDash([])}
+   if(an==='shine'&&!pl){let lp=LP(u,o,2.6);g.save();path();g.clip();let q=lp<0?sg(u,.5,1.3):sg(lp,0,.4),X=-R*1.6+R*3.2*q;if(q>0&&q<1){let gr=g.createLinearGradient(X-60,cy-R,X+60,cy);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(-R,cy-R,2*R,2*R)}g.restore()}
+   if(nb){let s=o.tx||I.name||'iDecor PRO',w=Math.min(390,tw(g,s,40,800)+60);pill(g,t,-w/2,cy+R+14,w,70,35);tx(g,s,0,cy+R+49,40,800,t.fg,w-40)}g.restore()},{tx:'',logo:1,lgo:{ls:LGS,lr:LGR,la:LGA}});
  /* ---------- public api ---------- */
  const BY={};S.forEach(s=>BY[s.id]=s);
  let LOGO={src:'',img:null};
@@ -14582,10 +14638,20 @@ const RM=[
  const MSG={img:["تم حفظ الصورة في الهاتف","Picture saved to the phone","Image enregistrée"],vid:["تم حفظ الفيديو في الهاتف","Video saved to the phone","Vidéo enregistrée"],pdf:["تم حفظ ملف PDF","PDF saved","PDF enregistré"],no:["تعذّر الحفظ","Could not save","Échec de l'enregistrement"]};
  const L3=a=>{let l='ar';try{l=LANG}catch(e){}return a[{ar:0,en:1,fr:2}[l]]||a[1]};
  const ok=r=>!(r===false||r==null&&false||/^(err|fail|no)/i.test(String(r==null?'':r)));
- let lastT=0;const say=k=>{let n=Date.now();if(n-lastT<700)return;lastT=n;setTimeout(()=>{try{toast(L3(MSG[k]))}catch(e){}},30)};
+ let lastT=0;const say=(k,why)=>{let n=Date.now();if(n-lastT<700)return;lastT=n;
+  /* step 209: the reason is shown short next to «تعذّر الحفظ» (e.g. OutOfMemoryError), so a screenshot is enough to fix it */
+  let w=String(why||'').replace(/^err:\s*/,'').split(/[\s:]/)[0].split('.').pop().slice(0,40);setTimeout(()=>{try{toast(L3(MSG[k])+(w?' ('+w+')':''))}catch(e){}},30)};
+ /* step 209: a long video goes to the phone in pieces here, at the bridge itself (setting AndroidBridge.saveVideo does not always take) */
+ function bigVid(t,v,a){let b64=String(a[0]||''),name=String(a[1]||'');
+  /* step 209b: a video with sound has the type «video/mp4;codecs=avc1,mp4a.40.2»: the comma inside it cut the data at the wrong place
+     (IllegalArgumentException). The picture data starts after «base64,» */
+  let m=b64.indexOf('base64,');if(m>=0&&m<300)b64=b64.slice(m+7);else if(/^[^,]{0,120};base64/.test(b64)===false){let c=b64.indexOf(',');if(c>=0&&c<120&&/[;:]/.test(b64.slice(0,c)))b64=b64.slice(c+1)}
+  a=[b64,name].concat(Array.prototype.slice.call(a,2));if(b64.length<1500000||typeof t.vidOpen!=='function')return v.apply(t,a);
+  let r=''+t.vidOpen(name);if(r.indexOf('ok')!==0)return v.apply(t,a);const CH=1048576;
+  for(let i=0;i<b64.length;i+=CH){r=''+t.vidWrite(b64.substr(i,CH));if(r.indexOf('ok')!==0)return r}return ''+t.vidClose(name)}
  function wrap(){let B=window.AndroidBridge;if(!B||B.__w)return;const kind={saveImage:'img',saveImageIn:'img',saveVideo:'vid',savePdf:'pdf'};
   try{let P=new Proxy(B,{get(t,k){let v=t[k];if(typeof v!=='function')return k==='__w'?true:v;if(!kind[k])return v.bind(t);
-     return function(){let r=v.apply(t,arguments);try{say(ok(r)?kind[k]:'no')}catch(e){}return r}}});
+     return function(){let r;try{r=k==='saveVideo'?bigVid(t,v,arguments):v.apply(t,arguments)}catch(e){r='err:'+e}try{let g=ok(r);say(g?kind[k]:'no',g?'':r);/* step 208: the reason goes into the error report */if(!g)(window.__iErr=window.__iErr||[]).push(k+': '+String(r).slice(0,160))}catch(e){}return r}}});
    window.AndroidBridge=P;if(window.AndroidBridge!==P){try{Object.defineProperty(window,'AndroidBridge',{value:P,configurable:true,writable:true})}catch(e){}}}catch(e){}}
  wrap();document.addEventListener('DOMContentLoaded',wrap);setTimeout(wrap,1500);
 }catch(e){(window.__iErr=window.__iErr||[]).push('step195save:'+e)}})();
@@ -14620,3 +14686,111 @@ window.__micGet=window.__micGet||(()=>new Promise(async res=>{let d=false;const 
  let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{scan()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
  document.addEventListener('click',e=>{let r=e.target.closest&&e.target.closest('.pjr,.ncd');if(!r)return;if(r.classList.contains('pjr')&&e.target.closest('button'))return;let id=idOf(r);if(!id)return;let m=get();if(m[id]!==0){m[id]=0;put(m)}},true);
 }catch(e){}})();
+/* ===== step 208: «أرسل تقرير خطأ» in the settings. It sends only the app version, the Android version, the language and the
+   last errors of the app to support on WhatsApp. No photos, no clients, no codes, no files. The painter sees the text before sending. ===== */
+(function(){try{
+ const WA='213540495745';
+ const LG=()=>{try{return LANG}catch(e){return'ar'}},L3=a=>a[{ar:0,en:1,fr:2}[LG()]]||a[1];
+ const T={btn:["أرسل تقرير خطأ","Send an error report","Envoyer un rapport d'erreur"],
+  hd:["تقرير خطأ","Error report","Rapport d'erreur"],
+  info:["يُرسل هذا النص فقط عبر واتساب: رقم الإصدار ونوع أندرويد وآخر أخطاء التطبيق. لا صور ولا زبائن ولا أكواد.","Only this text is sent on WhatsApp: app version, Android version and the app's last errors. No photos, clients or codes.","Seul ce texte est envoyé par WhatsApp : version, Android et dernières erreurs. Ni photos, ni clients, ni codes."],
+  what:["اكتب ما حدث (اختياري)","What happened? (optional)","Que s'est-il passé ? (facultatif)"],
+  send:["أرسل عبر واتساب","Send on WhatsApp","Envoyer par WhatsApp"],
+  none:["لا توجد أخطاء مسجّلة","No errors recorded","Aucune erreur enregistrée"],
+  ver:["الإصدار","Version","Version"],lang:["اللغة","Language","Langue"],err:["الأخطاء","Errors","Erreurs"],note:["الملاحظة","Note","Note"]};
+ const E=window.__iErr=window.__iErr||[];
+ /* links, file names and long numbers are cut out so nothing personal leaves the phone */
+ const clean=v=>String(v||'').replace(/(content|file|blob|data|https?):[^\s'")]+/gi,'[link]').replace(/\d{6,}/g,'[n]').replace(/\s+/g,' ').slice(0,180);
+ const push=v=>{try{E.push(clean(v));if(E.length>30)E.splice(0,E.length-30)}catch(e){}};
+ addEventListener('error',e=>{try{let f=String(e.filename||'').split('/').pop();push((e.message||'error')+(f?' @'+f+':'+(e.lineno||0):''))}catch(z){}});
+ addEventListener('unhandledrejection',e=>{try{let r=e.reason;push('promise: '+(r&&r.message?r.message:r))}catch(z){}});
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ function report(note){let ua=navigator.userAgent||'',an=(ua.match(/Android\s*([\d.]+)/)||[])[1]||'?',errs=E.slice(-10).map(clean);
+  let o=['iDecor PRO · '+L3(T.hd),L3(T.ver)+': '+(window.APP_VER||'?')+' ('+(window.APP_BUILD||'?')+')','Android: '+an,L3(T.lang)+': '+LG(),'',L3(T.err)+':'];
+  if(errs.length)errs.forEach(x=>o.push('- '+x));else o.push('- '+L3(T.none));
+  if(note){o.push('');o.push(L3(T.note)+': '+String(note).slice(0,500))}
+  return o.join('\n')}
+ function openWA(t){let u='https://wa.me/'+WA+'?text='+encodeURIComponent(t);try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(u);return}}catch(e){}window.open(u,'_blank')}
+ window.errReport=function(){let old=document.getElementById('errO');if(old)old.remove();
+  let o=document.createElement('div');o.id='errO';o.dir=LG()==='ar'?'rtl':'ltr';
+  o.innerHTML='<div class="eb"><b>'+L3(T.hd)+'</b><p>'+L3(T.info)+'</p><textarea id="errN" rows="3" placeholder="'+esc(L3(T.what))+'"></textarea><pre id="errP" dir="'+o.dir+'"></pre><button class="es">'+L3(T.send)+'</button></div>';
+  document.body.appendChild(o);let pv=()=>{o.querySelector('#errP').textContent=report(o.querySelector('#errN').value.trim())};pv();
+  o.querySelector('#errN').addEventListener('input',pv);
+  o.onclick=e=>{if(e.target===o)o.remove()};
+  o.querySelector('.es').onclick=()=>{openWA(report(o.querySelector('#errN').value.trim()));o.remove()}};
+ const st=document.createElement('style');st.textContent='#errO{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}'+
+  '#errO .eb{width:100%;max-width:520px;background:#15151B;color:#F1F5F9;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));font-family:inherit}'+
+  '#errO b{font-size:17px}#errO p{font-size:12.5px;color:#94A3B8;margin:8px 0 12px;line-height:1.6}'+
+  '#errO textarea{width:100%;box-sizing:border-box;background:#0B0B0F;color:#F1F5F9;border:1px solid #2A2A33;border-radius:12px;padding:10px;font:inherit;font-size:14px;resize:none}'+
+  '#errO pre{max-height:150px;overflow:auto;background:#0B0B0F;border:1px solid #23232B;border-radius:12px;padding:10px;font-size:11px;color:#CBD5E1;white-space:pre-wrap;margin:10px 0;text-align:start}'+
+  '#errO .es{width:100%;border:0;border-radius:14px;padding:14px;background:#25D366;color:#05220F;font:inherit;font-weight:800;font-size:15px}';
+ document.head.appendChild(st);
+ {const _ob=window.onBackJS;window.onBackJS=function(){let q=document.getElementById('errO');if(q){q.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
+ /* the line in the settings, under the terms */
+ if(typeof window.cfgOpen==='function'){const _cf=window.cfgOpen;window.cfgOpen=function(){let r=_cf.apply(this,arguments);try{let c=document.querySelector('#sheet .cfg');if(!c||c.querySelector('#cf_err'))return r;
+  let b=document.createElement('button');b.className='row lnk';b.id='cf_err';b.onclick=()=>window.errReport();
+  b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.4v.1"/></svg><span style="flex:1">'+L3(T.btn)+'</span>';
+  let at=c.querySelector('#cf_terms')||c.querySelector('[onclick="cfgPriv()"]');if(at)at.after(b);else c.appendChild(b)}catch(e){}return r}}
+}catch(e){(window.__iErr=window.__iErr||[]).push('step208:'+e)}})();
+/* ===== step 208: two badges drawn in code, «المتر» (tape measure) and «مروحة الألوان» (colour fan), from the designer's HTML.
+   Sizes are the HTML ones (CSS px) times u. Used by «الشعار والرقم» in the video editor and by the end cards.
+   p (0..1) opens them: the tape comes out of its case, the colour fan opens. ===== */
+(function(){try{
+ const FN=(w,z)=>w+' '+z+'px Cairo,AppFont,AppLatin,system-ui,sans-serif',FT=(w,z)=>w+' '+z+'px Tajawal,AppFont,AppLatin,system-ui,sans-serif';
+ const RTL=s=>/[؀-ۿ]/.test(s||'');
+ let PHP=null;try{PHP=new Path2D('M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z')}catch(e){}
+ function rr(g,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+ function mw(g,t,f){if(!t)return 0;g.save();g.font=f;let w=g.measureText(t).width;g.restore();return w}
+ function tx(g,t,x,y,f,c){if(!t)return;g.save();g.font=f;g.fillStyle=c;g.textBaseline='middle';g.textAlign='left';try{g.direction=RTL(t)?'rtl':'ltr'}catch(e){}g.fillText(t,x,y);g.restore()}
+ function phone(g,x,cy,c){if(!PHP)return;g.save();g.translate(x,cy-5.5);g.scale(11/24,11/24);g.fillStyle=c;g.fill(PHP);g.restore()}
+ function logo(g,lg,cx,cy,r,nm,ac){g.save();g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.clip();
+  if(lg&&lg.naturalWidth){g.fillStyle='#fff';g.fillRect(cx-r,cy-r,2*r,2*r);let iw=lg.naturalWidth,ih=lg.naturalHeight,s=Math.max(2*r/iw,2*r/ih);g.drawImage(lg,cx-iw*s/2,cy-ih*s/2,iw*s,ih*s)}
+  else{let gr=g.createLinearGradient(cx-r,cy-r,cx+r,cy+r);gr.addColorStop(0,'#2A2B31');gr.addColorStop(1,'#0B0B0D');g.fillStyle=gr;g.fillRect(cx-r,cy-r,2*r,2*r);
+   g.fillStyle=ac;g.font=FN(800,Math.round(r*1.05));g.textAlign='center';g.textBaseline='middle';g.fillText((String(nm||'i').trim()[0]||'i').toUpperCase(),cx,cy+r*.08)}
+  g.restore()}
+ const metal=(g,x,w)=>{let m=g.createLinearGradient(x,0,x+w,0);m.addColorStop(0,'#8E959C');m.addColorStop(.45,'#E9EDF0');m.addColorStop(1,'#7C838A');return m};
+ const eo=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+ /* sizes of the parts, in CSS px */
+ function lay(kind,g,o){let nm=o.n||'iDecor PRO',sub=o.sub||'',ph=o.ph||'',nW=mw(g,nm,FN(800,17)),sW=mw(g,sub,FT(500,9.5)),col=Math.max(nW,sW);
+  if(kind==='metre'){let tW=ph?13+mw(g,ph,FN(700,15.5)):0,bw=43+col+(ph?24.9+tW:0)+16;return{nm,sub,ph,col,bw,w:35+bw+4,h:70}}
+  let tW=ph?13+mw(g,ph,FN(700,15)):0,lab=57+col+14,chip=ph?28.4+tW:0,fw=lab+chip;return{nm,sub,ph,col,lab,chip,fw,w:17+fw+3,h:97}}
+ function metre(g,L,o,p,u){
+  /* lock on the case */
+  rr(g,43,1,15,9,3.5);g.fillStyle='#1C1C20';g.fill();rr(g,45,2.4,11,2.2,1.1);g.fillStyle='#F5C518';g.fill();
+  /* the blade comes out of the case */
+  let bx=35,by=11,bw=L.bw,bh=48,e=eo(p);g.save();g.beginPath();g.rect(50,-6,L.w+10,82);g.clip();g.translate(-(1-e)*(bw-20),0);
+  g.save();g.shadowColor='rgba(0,0,0,.38)';g.shadowOffsetY=1.6*u;g.shadowBlur=1.8*u;let bg=g.createLinearGradient(0,by,0,by+bh);bg.addColorStop(0,'#FFE477');bg.addColorStop(.3,'#FFD22E');bg.addColorStop(.72,'#F3B90F');bg.addColorStop(1,'#DBA200');g.fillStyle=bg;g.fillRect(bx,by,bw,bh);g.restore();
+  const tk=(st,len,top,c)=>{g.fillStyle=c;for(let x=35;x<bw-9;x+=st)g.fillRect(bx+x,top?by:by+bh-len,.75,len)};
+  tk(10,2.4,0,'#1A1A1A');tk(20,4,0,'#1A1A1A');tk(2,3.2,1,'#1A1A1A');tk(10,5,1,'#1A1A1A');tk(20,7,1,'#1A1A1A');tk(100,9,1,'#C4231C');
+  g.fillStyle='rgba(255,246,200,.8)';g.fillRect(bx,by,bw,.9);g.fillStyle='rgba(156,115,0,.55)';g.fillRect(bx,by+bh-.9,bw,.9);
+  let ex=bx+bw-9;g.fillStyle=metal(g,ex,9);g.fillRect(ex,by,9,bh);g.fillStyle='#5E656B';[7,41].forEach(y=>{g.beginPath();g.arc(ex+4.5,by+y,1.4,0,Math.PI*2);g.fill()});
+  rr(g,bx+bw-.5,by-4,4,56,1.2);g.fillStyle=metal(g,bx+bw-.5,4);g.fill();
+  let x0=bx+43;tx(g,L.nm,x0,31.25,FN(800,17),'#141414');if(L.sub)tx(g,L.sub,x0,47.5,FT(500,9.5),'#4A3A06');
+  if(L.ph){let sx=x0+L.col+12;g.fillStyle='rgba(20,20,20,.32)';g.fillRect(sx,26,.9,23);let px=sx+.9+12;phone(g,px,37.5,'#141414');g.save();try{g.direction='ltr'}catch(z){}tx(g,L.ph,px+13,37.5,FN(700,15.5),'#141414');g.restore()}
+  g.restore();
+  /* mouth, then the case on top */
+  rr(g,61,8.5,9,53,3.5);g.fillStyle='#0E0E11';g.fill();
+  g.save();g.shadowColor='rgba(0,0,0,.38)';g.shadowOffsetY=1.6*u;g.shadowBlur=1.8*u;g.beginPath();g.arc(35,35,32,0,Math.PI*2);let cg=g.createRadialGradient(27.3,22.2,0,27.3,22.2,52);cg.addColorStop(0,'#34353B');cg.addColorStop(.8,'#0B0B0D');g.fillStyle=cg;g.fill();g.restore();
+  g.beginPath();g.arc(35,35,31.5,0,Math.PI*2);g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=1;g.stroke();
+  g.beginPath();g.arc(35,35,28.8,0,Math.PI*2);g.strokeStyle='#F5C518';g.lineWidth=1.8;g.stroke();
+  logo(g,o.lg,35,35,27,L.nm,'#F5C518')}
+ const FAN=[[-7,['#9CC3C6','#81AAAE','#669297','#4A7A80','#2F6168']],[-4.6,['#F0B9A0','#E4A286','#D78C6C','#CA7553','#BE5E39']],[-2.3,['#F6E2B0','#F0D598','#EAC87F','#E3BB66','#DDAE4E']]];
+ function nuanc(g,L,o,p,u){let X=17,Y=40,W=L.fw,H=50,e=eo(p);
+  FAN.forEach(f=>{g.save();g.translate(33,65);g.rotate(f[0]*Math.PI/180*e);g.translate(-33,-65);
+   g.save();g.shadowColor='rgba(0,0,0,.16)';g.shadowOffsetY=1.3*u;rr(g,X,Y,W,H,5);g.fillStyle=f[1][0];g.fill();g.restore();
+   g.save();rr(g,X,Y,W,H,5);g.clip();f[1].forEach((c,i)=>{g.fillStyle=c;g.fillRect(X+W*i/5,Y,W/5+.5,H)});g.restore();
+   rr(g,X+.3,Y+.3,W-.6,H-.6,4.7);g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=.6;g.stroke();g.restore()});
+  g.save();g.shadowColor='rgba(0,0,0,.38)';g.shadowOffsetY=1.6*u;g.shadowBlur=1.8*u;rr(g,X,Y,W,H,5);g.fillStyle='#FFFFFF';g.fill();g.restore();
+  g.save();rr(g,X,Y,W,H,5);g.clip();let lg=g.createLinearGradient(0,Y,0,Y+H);lg.addColorStop(0,'#FFFFFF');lg.addColorStop(1,'#F1EEE7');g.fillStyle=lg;g.fillRect(X,Y,L.lab,H);
+  if(L.ph){let cx=X+L.lab;g.fillStyle='#1A1C21';g.fillRect(cx,Y,L.chip+1,H);g.fillStyle='#E2B04A';g.fillRect(cx,Y,2.4,H)}g.restore();
+  rr(g,X,Y,W,H,5);g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=.6;g.stroke();
+  let x0=X+57;tx(g,L.nm,x0,59.75,FN(800,17),'#17171C');if(L.sub)tx(g,L.sub,x0,76,FT(500,9.5),'#6A6A72');
+  if(L.ph){let px=X+L.lab+2.4+12;phone(g,px,65,'#F0C35A');g.save();try{g.direction='ltr'}catch(z){}tx(g,L.ph,px+13,65,FN(700,15),'#F4C860');g.restore()}
+  g.save();g.shadowColor='rgba(0,0,0,.38)';g.shadowOffsetY=1.6*u;g.shadowBlur=1.8*u;g.beginPath();g.arc(33,65,31.5,0,Math.PI*2);g.fillStyle='#111';g.fill();g.restore();
+  let rg=g.createLinearGradient(33-31,65-31,33+31,65+31);rg.addColorStop(0,'#FBE29A');rg.addColorStop(.5,'#E2B04A');rg.addColorStop(1,'#A97A1E');g.beginPath();g.arc(33,65,31.2,0,Math.PI*2);g.fillStyle=rg;g.fill();
+  logo(g,o.lg,33,65,28.4,L.nm,'#E2B04A')}
+ /* size(kind,g,info) in CSS px; draw(kind,g,cx,cy,u,info,p) centred on cx,cy */
+ window.__BDG={kinds:['metre','nuanc'],
+  size:(k,g,o)=>{let L=lay(k,g,o);return{w:L.w,h:L.h}},
+  draw:(k,g,cx,cy,u,o,p)=>{let L=lay(k,g,o);g.save();g.translate(cx-L.w*u/2,cy-L.h*u/2);g.scale(u,u);try{(k==='metre'?metre:nuanc)(g,L,o,p==null?1:p,u)}catch(e){}g.restore();return{w:L.w*u,h:L.h*u}}};
+}catch(e){(window.__iErr=window.__iErr||[]).push('step208bdg:'+e)}})();

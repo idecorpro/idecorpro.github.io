@@ -1,3 +1,22 @@
+/*
+iDecor PRO
+Copyright (c) 2026 Zineddine Lefafta. All rights reserved.
+
+[AR]
+المالك: زين الدين لفافتة
+جميع الحقوق محفوظة © 2026.
+هذا البرنامج وشيفرته المصدرية ملك حصري لمالكه، ويُمنع نسخه أو تعديله أو توزيعه أو بيعه، كلياً أو جزئياً، دون إذن كتابي مسبق من المالك.
+
+[EN]
+Owner: Zineddine Lefafta
+Copyright (c) 2026. All rights reserved.
+This software and its source code are the exclusive property of its owner. Any copying, modification, distribution or sale, in whole or in part, without the prior written permission of the owner is strictly prohibited.
+
+[FR]
+Propriétaire : Zineddine Lefafta
+© 2026. Tous droits réservés.
+Ce logiciel et son code source sont la propriété exclusive de son propriétaire. Toute reproduction, modification, distribution ou vente, totale ou partielle, sans l'autorisation écrite préalable du propriétaire est strictement interdite.
+*/
 
 /* step 92: isolate start-up helpers so one bad value can't stop the app; record where it failed */
 (function(){const heal=()=>{try{if(!Array.isArray(selC)||selC[0]==null){if(!COLLECTIONS[CUR]||!COLLECTIONS[CUR].c||!COLLECTIONS[CUR].c.length)CUR=0;selC=COLLECTIONS[CUR].c[0];selCol=hex2rgb(selC[1])}}catch(e){}};const log=(n,e)=>{(window.__iErr=window.__iErr||[]).push(n+':'+((e&&e.stack)?String(e.stack).split('\n').slice(0,4).join('\n'):e))};
@@ -375,11 +394,11 @@ let LF='all';window.pjLF=k=>{LF=k;list()};
 /* ---------- projects list ---------- */
 let DELQ=null;
 function list(){
- let a0=idx(),a=LF==='all'?a0:a0.filter(x=>(x.st||'new')===LF),h='<div class="sh"><span>'+ui(U.projects)+'</span><button class="ib" onclick="closeSheet()">✕</button></div><div class="sb">';
+ let aa=idx(),a0=window.pjTrOk?aa.filter(pjTrOk):aa,a=LF==='all'?a0:a0.filter(x=>(x.st||'new')===LF),h='<div class="sh"><span>'+ui(U.projects)+'</span><button class="ib" onclick="closeSheet()">✕</button></div><div class="sb">'+(window.pjTrHead?pjTrHead(aa):'');/*step224 paint | plaster tabs*/
  h+='<div class="pjtop"><button class="btn act" onclick="pjImportPick()">'+icx('download',16)+' '+ui(U.imp)+'</button><button class="btn" onclick="stCodeUI()">'+icx('refresh',16)+' '+ui(UPC)+'</button></div>';
  if(a0.length)h+='<div class="pjfl"><button class="'+(LF==='all'?'on':'')+'" onclick="pjLF(\'all\')">'+ui(STALL)+' <b>'+a0.length+'</b></button>'+STS.map(x=>{let n=a0.filter(y=>(y.st||'new')===x[0]).length;return n?'<button class="'+(LF===x[0]?'on':'')+'" style="--c:'+x[1]+'" onclick="pjLF(\''+x[0]+'\')">'+stName(x[0])+' <b>'+n+'</b></button>':''}).join('')+'</div>';
- if(!a.length)h+='<p class="mut">'+ui(U.noProj)+'</p>';
- h+=a.map(x=>'<div class="pjr">'+(x.thumb?'<img src="'+x.thumb+'" onclick="pjOpen(\''+x.id+'\')">':'<div class="pjnoimg" onclick="pjOpen(\''+x.id+'\')">'+icx('image',26)+'</div>')+'<div onclick="pjOpen(\''+x.id+'\')"><b>'+stBadge(x.st||'new',x.kind)+esc(x.name||'—')+'</b><span>'+(x.kind==='req'?icx('send',12)+' '+ui(U.fromC):icx('receipt',12)+' '+ui(U.quoteR)+(x.total?' · '+esc(x.total):''))+' · '+esc(x.client||'')+'</span><small>'+(isNaN(new Date(x.date))?'':new Date(x.date).toLocaleDateString())+'</small></div><button class="btn" title="PDF" onclick="pjQuick(\''+x.id+'\')">PDF</button><button class="btn" onclick="pjDelUI(\''+x.id+'\',this)">✕</button></div>').join('');
+ if(!a.length)h+='<p class="mut">'+(window.pjTrEmpty&&pjTrEmpty()||ui(U.noProj))+'</p>';
+ h+=a.map(x=>'<div class="pjr">'+(x.thumb?'<img src="'+x.thumb+'" onclick="pjOpen(\''+x.id+'\')">':'<div class="pjnoimg" onclick="pjOpen(\''+x.id+'\')">'+icx('image',26)+'</div>')+'<div onclick="pjOpen(\''+x.id+'\')"><b>'+stBadge(x.st||'new',x.kind)+esc(x.name||'—')+'</b><span>'+(x.kind==='req'?icx('send',12)+' '+ui(U.fromC):x.kind==='gyp'&&window.pjTrSub?pjTrSub(x):icx('receipt',12)+' '+ui(U.quoteR)+(x.total?' · '+esc(x.total):''))+' · '+esc(x.client||'')+'</span><small>'+(isNaN(new Date(x.date))?'':new Date(x.date).toLocaleDateString())+'</small></div><button class="btn" title="PDF" onclick="pjQuick(\''+x.id+'\')">PDF</button><button class="btn" onclick="pjDelUI(\''+x.id+'\',this)">✕</button></div>').join('');
  h+='<button class="btn pjg" onclick="openSheet(\'gal\')">'+ui(U.gallery)+'</button></div>';
  $('sheet').innerHTML=h;$('sheet').style.display='block';
 }
@@ -1174,7 +1193,7 @@ window.roleSet=roleSet;window.roleAsk=roleAsk;window.pjImportPick=pjImportPick;w
 
 /* ---------- wiring ---------- */
 window.pjSaveUI=()=>pjSaveUI(false);window.pjSaveSilent=()=>pjSaveUI(true);window.pjExport=pjExportUI;window.pjLogo=pjLogo;window.pjLogoRm=pjLogoRm;window.pjOpen=pjOpen;window.pjQuick=pjQuick;window.pjDelUI=pjDelUI;
-window.pjLoadX=pjLoad;window.pjSaveP=pjSave;window.pjIdxX=idx;window.pjListUI=list;window.pjMoney=money;
+window.pjLoadX=pjLoad;window.pjSaveP=pjSave;window.pjIdxX=idx;window.pjListUI=list;window.pjMoney=money;window.pjCapture=capture;window.pjCalcRoom=calcRoom;/*step222*/
 window.pjNew=newProject;window.pjExportPdf=exportPdf;window.pjBuildPages=buildPages;window.pjPdfBytes=pdfBytes;window.pjCompute=compute;
 const _os23=openSheet;
 openSheet=function(k){if(k==='proj'){list();return}_os23(k)};
@@ -3321,7 +3340,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=220;window.APP_VER='1.6.7.013';
+ window.APP_BUILD=226;window.APP_VER='1.6.7.019';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
 /* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
 window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
@@ -9826,6 +9845,7 @@ const RM=[
      (S.gpz?'<div class="px"><span>'+L(T.up)+'</span><input inputmode="numeric" data-px="'+esc(gKey(x))+'" value="'+(gPrice(x)||'')+'" placeholder="0"><span>'+L(T.da)+'</span></div>':'')+
      '</div><div class="qt">'+x.q+'<small>'+esc(U(x.q,x.u))+'</small></div></div>').join('')+
      (S.gpz?'<div class="gtot"><span>'+L(T.tot)+'</span><b id="qcTot">'+fDA(gTotal(c))+'</b></div>':''):'')+
+   (c&&window.gpOpen?'<button class="gpB" type="button" onclick="gpOpen()">'+(window.__gpIc||'')+'<span>'+(window.__gpLb?__gpLb():'Devis')+'</span></button>':'')+
    '<div class="note">'+L(T.est)+'</div>'}
  function body(){return '<div class="hd"><button class="bk" aria-label="back">'+I.back+'</button><h2>'+L(LOCK?(S.tab==='p'?T.tP:T.tG):T.title)+'</h2></div>'+
    (LOCK?'<div style="height:12px"></div>':'<div class="sg"><button data-tab="p" class="'+(S.tab==='p'?'on':'')+'">'+L(T.paint)+'</button><button data-tab="g" class="'+(S.tab==='g'?'on':'')+'">'+L(T.gyp)+'</button></div>')+
@@ -9853,7 +9873,10 @@ const RM=[
   o.addEventListener('click',e=>{if(e.target.closest('#qcE'))return;let t=e.target.closest('button');if(!t)return;let d=t.dataset;
    if(t.classList.contains('bk')){o.remove();return}
    if(t.classList.contains('sd')){share();return}
-   if(t.classList.contains('cl')){let tx=listText();if(!tx){try{toast(L(T.empty))}catch(x){}return}clPick(pid=>{setWho(pid,1);clAddNote(pid,tx.split('\n')[0],tx,{qc:JSON.parse(JSON.stringify(S))})},S.who);return}if(t.classList.contains('cp')){copy();return}if(t.classList.contains('pf')){pdf();return}
+   if(t.classList.contains('cl')){let tx=listText();if(!tx){try{toast(L(T.empty))}catch(x){}return}
+    /* step 224: the calculation also goes into the client's project (paint or plaster, each its own project); a work started from a plaster project goes straight back to it */
+    if(S.tab==='g'&&window.__gyTarget&&window.qcToProject){let tg=__gyTarget;try{clAddNote(tg,tx.split('\n')[0],tx,{qc:JSON.parse(JSON.stringify(S))})}catch(x){}qcToProject(tg,'g',1);return}
+    clPick(pid=>{setWho(pid,1);clAddNote(pid,tx.split('\n')[0],tx,{qc:JSON.parse(JSON.stringify(S))});try{window.qcToProject&&qcToProject(pid,S.tab)}catch(x){}},S.who);return}if(t.classList.contains('cp')){copy();return}if(t.classList.contains('pf')){pdf();return}
    if(d.tab){S.tab=d.tab;save();o.innerHTML=body();return}
    if(d.un){if(d.un!==S.un){let f=d.un==='cm'?100:.01;UL.forEach(k=>{let x=num(S[k]);if(String(S[k]).trim()!==''&&isFinite(x))S[k]=String(Math.round(x*f*100)/100)});S.un=d.un;hp();save();refresh(1)}return}
    if(d.oad){let z=d.oad.split(':'),K=z.length>1?z[0]:'ops',t=z[z.length-1];S[K]=S[K]||[];S[K].push(t==='d'?{k:'d',w:.9,h:2.1,n:1}:{k:'w',w:1.2,h:1.2,n:1});opsSync();S.pd={};S.exq={};hp();save();refresh(1);return}
@@ -9867,7 +9890,21 @@ const RM=[
    if(d.xq){let pc=paintCalc(),cur=(pc.ex.find(x=>x.e.k===d.xq)||{}).q||0;S.exq=S.exq||{};S.exq[d.xq]=Math.max(0,cur+(+d.d));hp();save();refresh();return}
    if(d.ed){editPr(d.ed);return}})};
  {const _ob=window.onBackJS;window.onBackJS=function(){let q=$('pdaO');if(q){q.remove();return true}let o=$('qcO');if(o){o.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
- window.__qc={paintCalc,gypCalc,listText,set:o=>{load();Object.assign(S,o);save()}};
+ window.__qc={paintCalc,gypCalc,listText,set:o=>{load();Object.assign(S,o);save()},
+  /* step 223: what the plasterer pricing screen needs */
+  S:()=>{if(!S)load();return S},save:()=>save(),refresh:a=>refresh(a),gItems,gPrice,gTotal,fDA,LN,num,f1,U,
+  kind:()=>S.gm,kindName:()=>L(S.gm==='c'?T.sc:S.gm==='d'?T.db:T.pt),
+  /* area that is priced per m²: a flat ceiling without its decorative box, a lining as is, a partition per m² of wall (not per face) */
+  surf:()=>{let c=gypCalc();if(!c)return 0;if(S.gm==='c')return (LN('gL')||0)*(LN('gW')||0);return S.gm==='p'?c.A/2:c.A},
+  box:()=>S.gm==='c'?(LN('gdl')||0):0,
+  who:pid=>setWho(pid),opsTxt:()=>S.gm!=='c'?opsTxt('gops'):'',opsA:()=>S.gm!=='c'?opA('gops'):0,
+  kindNameOf:k=>L(k==='c'?T.sc:k==='d'?T.db:T.pt),
+  /* step 224: the paint calculation as a room of a paint project */
+  paintRoom:()=>{let pc=paintCalc();if(!(pc.a>0))return null;let l=LN('L')||0,w=LN('W')||0,h=LN('H')||2.8,r2=v=>String(Math.round(v*100)/100);
+   let tag=L(T.paint)+' · '+(S.pm==='r'?r2(l)+'×'+r2(w)+'×'+r2(h):r2(l)+'×'+r2(h))+(pc.ce?' + '+L(T.ceil):'');
+   if(S.pm==='r'&&!pc.ce)return{ptype:'',label:tag,L:r2(l),Wd:r2(w),H:r2(h),O:r2(pc.op),area:'',coats:2,surf:'',oldp:'',flags:[]};
+   return{ptype:'',label:tag,L:'',Wd:'',H:'',O:'',area:r2(pc.a),coats:2,surf:'',oldp:'',flags:[]}},
+  setGyp:o=>{Object.assign(S,o,{tab:'g'});save()}};
  /* entry points: the services page and the tools button */
  const TT={qc:["حاسبة الدهان","Paint calculator","Calcul peinture"],qg:["حاسبة الجبس","Plaster board calculator","Calcul placo"]};
  const IC2={qc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="6" rx="1.5"/><path d="M16 7h3v5h-8v3"/><rect x="9.5" y="15" width="3" height="6" rx="1"/></svg>',
@@ -9915,8 +9952,11 @@ const RM=[
  /* ================= client files ================= */
  function clients(){let out=[],seen={};
   try{let os=window.__notesAPI&&__notesAPI.owners?__notesAPI.owners():[];os.forEach(o=>{if(!seen[o.pid]){seen[o.pid]=1;out.push({pid:o.pid,n:o.n,p:o.p||''})}})}catch(e){}
-  try{(window.pjIdxX?pjIdxX():[]).forEach(z=>{if(z.kind==='req'||seen[z.id])return;seen[z.id]=1;out.push({pid:z.id,n:z.client||z.name||'—',p:''})})}catch(e){}
-  return out}
+  try{(window.pjIdxX?pjIdxX():[]).forEach(z=>{if(z.kind==='req'||seen[z.id])return;seen[z.id]=1;out.push({pid:z.id,n:z.client||z.name||'—',p:'',k:z.kind})})}catch(e){}
+  /* step 224: one client can have a paint project and a plaster project: show the name once (the paint one first) */
+  let byN={},res=[];const nk=c=>String(c.n||'').trim().toLowerCase().replace(/\s+/g,' ');
+  out.forEach(c=>{let k=nk(c),i=byN[k];if(i==null){byN[k]=res.length;res.push(c);return}let o=res[i];if(o.k==='gyp'&&c.k!=='gyp')res[i]=Object.assign({},c,{p:c.p||o.p});else if(!o.p&&c.p)o.p=c.p});
+  return res}
  /* a client created here is an empty quote project: it shows in Projects and every tool can link to it */
  function newClient(n,ph){let d={};try{d=JSON.parse(localStorage.getItem('pjDef')||'{}')}catch(e){}let now=new Date().toISOString();
   let p={id:'p'+Date.now(),created:now,updated:now,kind:'quote',status:'new',name:n,client:n,cphone:ph||'',l1:LANG,l2:LANG,
@@ -9925,6 +9965,7 @@ const RM=[
    L:'',Wd:'',H:'',O:'',coats:2,cov:'',colours:[],rooms:[],before:'',after:'',thumb:'',designs:[]};
   try{let m=JSON.parse(localStorage.getItem('pjMeta')||'{}');m[p.id]=Object.assign({},m[p.id]||{},{n:n,ph:ph||''});localStorage.setItem('pjMeta',JSON.stringify(m))}catch(e){}
   return window.pjSaveP&&pjSaveP(p)?p.id:''}
+ window.__clNew=newClient; /* step 222: «+ new client» in Projects */
  window.clPick=function(cb,hint){let k=$('clS');if(k)k.remove();k=document.createElement('div');k.id='clS';k.dir=rtl()?'rtl':'ltr';
   k.innerHTML='<div class="q-bx"><h3>'+L(T.pick)+'</h3><div class="q-sr">'+I.srch+'<input id="clQ" placeholder="'+esc(L(T.srch))+'"></div><div class="q-ls" id="clL"></div>'+
    '<div class="q-nw" id="clN"><button class="q-tg">'+I.add+L(T.nw)+'</button><div class="q-fm"><input id="clNm" placeholder="'+esc(L(T.nm))+'" value="'+esc(hint||'')+'"><input id="clPh" inputmode="tel" placeholder="'+esc(L(T.ph))+'"><button class="q-ok">'+L(T.add)+'</button></div></div></div>';
@@ -12199,7 +12240,15 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.6.7.013',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+ const NEWS={v:'1.6.7.019',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["تسعير الجبس: «+ سبوتات» بالعدد بجانب الكيسون وLED، وسعر السبوت يُحفظ","Plaster pricing: «+ Spots» by count next to boxes and LED, the spot price is remembered","Chiffrage placo : « + Spots » à l'unité à côté des caissons et LED, prix mémorisé"],
+  ["المشاريع: قسمان «الدهان» و«الجبس»، ولكل زبون مشروع دهان ومشروع جبس منفصلان","Projects: two tabs, «Paint» and «Plaster», each client gets a separate paint and plaster project","Projets : deux onglets « Peinture » et « Placo », un projet séparé pour chaque métier"],
+  ["الحاسبة ← «حفظ للزبون»: الجبس يُضاف كعمل في مشروع الجبس، والدهان كغرفة في مشروع الدهان، ويبقى في الملاحظات","Calculator «Save for a client»: plaster goes into the plaster project as a work, paint into the paint project as a room, and it stays in the notes","Calcul « Enregistrer pour un client » : le placo va dans le projet placo, la peinture dans le projet peinture, et reste dans les notes"],
+  ["حاسبة الجبس: «التسعير وعرض السعر» — بالمتر المربع (يد عاملة فقط أو سلعة ويد عاملة)، بالمتر الطولي للكيسون وLED، وجزافي للـMeuble TV والأقواس","Plaster calculator: «Pricing and quote» — per m² (labour only or supply and fit), per linear metre for boxes and LED, lump sum for TV units and arches","Calcul placo : « Chiffrage et devis » — au m² (main d'œuvre ou fourniture et pose), au ml pour caissons et LED, au forfait pour meubles TV et arches"],
+  ["إضافات الموقع: الهدر، السقالة، العزل، السبوتات، النقل، وDevis PDF بشعارك وتوقيعك","Site options: waste, scaffold, insulation, spots, transport, and a Devis PDF with your logo and signature","Options : chute, échafaudage, isolation, spots, transport, et un devis PDF avec logo et signature"],
+  ["المشاريع: زر «زبون جديد» يفتح مشروعاً فارغاً باسمه مباشرة، بدون المرور على الأستوديو","Projects: «New client» opens an empty project right away, no studio needed","Projets : « Nouveau client » ouvre un projet vide directement, sans passer par le studio"],
+  ["الأستوديو: «مشروع + PDF» يسألك: زبون جديد أو زبون موجود، وتُضاف الصورة لملفه","Studio: «Project + PDF» asks new or existing client, and adds the picture to their file","Studio : « Projet + PDF » demande nouveau ou client existant et ajoute l'image à son dossier"],
+  ["التلوين المباشر: أُلغي تسجيل الفيديو وصار الزر يلتقط صورة. لفيديو أجمل استعمل Reel قبل/بعد","Live colouring: video recording removed, the button takes a photo. Use the before/after Reel for videos","Couleur en direct : l'enregistrement vidéo est retiré, le bouton prend une photo. Utilisez le Reel avant/après"],
   ["ملفي: زر «إزالة خلفية الشعار»، فيظهر شعارك نظيفاً في البطاقات والـPDF والفيديو","My profile: «Remove the logo background», so your logo looks clean on cards, PDF and videos","Mon profil : « Retirer le fond du logo », un logo net sur les cartes, PDF et vidéos"],
   ["اشتراك سنة كاملة بـ8000 دج: تدفع 8 أشهر وتعمل 12","Yearly plan 8000 DA: pay 8 months, work 12","Abonnement annuel 8000 DA : 8 mois payés, 12 mois d'usage"],
   ["حاسبة الجبس: كل باب ونافذة بمقاسه وعدده، والخصم دقيق","Plaster calculator: every door and window with its size and count","Calcul plâtre : chaque porte et fenêtre à sa taille"],
@@ -15082,3 +15131,376 @@ window.__micGet=window.__micGet||(()=>new Promise(async res=>{let d=false;const 
     INIT=true;LAST=d.pLogo||''}catch(e){}
    return r}}
 }catch(e){(window.__iErr=window.__iErr||[]).push('step220:'+e)}})();
+
+/* ---------- step 222: clients and projects
+   1) Projects: «+ new client» creates an empty client project (name + phone) and opens it, without going through the studio.
+   2) Studio «project + PDF»: choose «new client» (as before) or «existing client»; the studio picture is added to that
+      client's file (as the main photo if it has none, otherwise as a suggested design A/B/C).
+   3) Live colouring: the video recording is removed (it was 15-18 fps on phones); the shutter takes a photo instead.
+      The live colouring on the screen stays. Videos are made with the Reel (before/after). ---------- */
+(function(){try{
+ const $=id=>document.getElementById(id);
+ const LI3={ar:0,en:1,fr:2};const L=a=>{try{return a[LI3[LANG]]!=null?a[LI3[LANG]]:a[1]}catch(e){return a[1]}};
+ const rtl=()=>{try{return LANG==='ar'}catch(e){return false}};
+ const tst=m=>{try{toast(m)}catch(e){}};
+ const hp=()=>{try{hap&&hap(1)}catch(e){}};
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const T={
+  nc:["زبون جديد","New client","Nouveau client"],ncS:["مشروع فارغ باسمه، تكمله متى شئت","An empty project in their name, fill it in any time","Un projet vide à son nom, à compléter quand vous voulez"],
+  nm:["اسم الزبون","Client name","Nom du client"],ph:["الهاتف (اختياري)","Phone (optional)","Téléphone (facultatif)"],
+  mk:["إنشاء المشروع","Create the project","Créer le projet"],cancel:["إلغاء","Cancel","Annuler"],
+  who:["لمن هذا المشروع؟","Who is this project for?","Pour quel client ?"],
+  nw:["زبون جديد","New client","Nouveau client"],nwS:["مشروع جديد بصورة الأستوديو","A new project with the studio picture","Nouveau projet avec l'image du studio"],
+  ex:["زبون موجود","Existing client","Client existant"],exS:["تُضاف صورة الأستوديو إلى ملفه","The studio picture is added to their file","L'image du studio est ajoutée à son dossier"],
+  okM:["أُضيفت صورة الأستوديو لملف","Studio picture added to the file of","Image du studio ajoutée au dossier de"],
+  full:["ملف الزبون فيه 3 تصاميم: استُبدل الأقدم","The file had 3 designs: the oldest was replaced","3 designs déjà : le plus ancien a été remplacé"],
+  big:["الذاكرة ممتلئة: تعذّر الحفظ","Storage is full: could not save","Mémoire pleine : enregistrement impossible"],
+  lvP:["التسجيل المباشر أُلغي: لفيديو أجمل استعمل Reel قبل/بعد","Live recording was removed: use the before/after Reel for a better video","Enregistrement direct retiré : utilisez le Reel avant/après"]};
+ const SV=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+ const IC={user:SV('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.4 3.4-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path d="M18 14v6M15 17h6"/>'),
+  file:SV('<path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5"/><circle cx="12" cy="13.5" r="2.2"/><path d="M8.5 19.5c.6-1.6 1.9-2.6 3.5-2.6s2.9 1 3.5 2.6"/>'),
+  x:SV('<path d="M7 7l10 10M17 7L7 17"/>')};
+ function css(){if($('c222Css'))return;let s=document.createElement('style');s.id='c222Css';s.textContent=
+  '.pjtop .c222b{background:#FFD200!important;color:#1A1400!important;border-color:#FFD200!important;font-weight:800;display:inline-flex;align-items:center;gap:6px}.pjtop .c222b svg{width:16px;height:16px}'+
+  '#c222O{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}'+
+  '#c222O .cb{width:100%;max-width:520px;background:#121216;border-radius:24px 24px 0 0;border-top:1px solid rgba(255,210,0,.25);padding:16px 16px max(16px,env(safe-area-inset-bottom));color:#E2E8F0;font-family:inherit}'+
+  '#c222O .chd{display:flex;align-items:center;gap:10px;margin-bottom:14px}#c222O .chd b{flex:1;font-size:16.5px;color:#FFD200}#c222O .chd button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#CBD5E1;display:flex;align-items:center;justify-content:center}'+
+  '#c222O .cin{width:100%;box-sizing:border-box;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#0B0B0F;color:#F1F5F9;font:inherit;font-size:15px;padding:0 14px;margin-bottom:10px}#c222O .cin:focus{outline:none;border-color:#FFD200}'+
+  '#c222O .cop{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:14px;margin-bottom:10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#E2E8F0;font:inherit}#c222O .cop i{width:44px;height:44px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,210,0,.1);color:#FFD200}#c222O .cop span{display:flex;flex-direction:column;gap:3px}#c222O .cop b{font-size:15px}#c222O .cop small{font-size:12px;color:#94A3B8}'+
+  '#c222O .cbt{display:flex;gap:8px;margin-top:6px}#c222O .cbt button{flex:1;height:50px;border-radius:15px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#E2E8F0;font:inherit;font-size:14.5px;font-weight:800}#c222O .cbt .ok{flex:1.6;background:#FFD200;border-color:#FFD200;color:#1A1400}'+
+  '#recB{display:none!important}';
+  document.head.appendChild(s)}
+ function sheet(title,body){css();let o=$('c222O');if(o)o.remove();o=document.createElement('div');o.id='c222O';o.dir=rtl()?'rtl':'ltr';
+  o.innerHTML='<div class="cb"><div class="chd"><b>'+title+'</b><button data-a="x" aria-label="close">'+IC.x+'</button></div>'+body+'</div>';
+  document.body.appendChild(o);let t0=Date.now();o.addEventListener('click',e=>{if((e.target===o&&Date.now()-t0>400)||e.target.closest('[data-a="x"]'))o.remove()});return o}
+
+ /* 1) Projects: «+ new client» */
+ window.pjNewClient=function(){hp();let o=sheet(L(T.nc),'<div style="font-size:12.5px;color:#94A3B8;margin:-6px 0 12px">'+L(T.ncS)+'</div><input class="cin" id="c222N" placeholder="'+esc(L(T.nm))+'"><input class="cin" id="c222P" inputmode="tel" dir="ltr" placeholder="'+esc(L(T.ph))+'"><div class="cbt"><button data-a="x">'+L(T.cancel)+'</button><button class="ok" data-a="ok">'+L(T.mk)+'</button></div>');
+  setTimeout(()=>{let i=$('c222N');i&&i.focus()},60);
+  o.querySelector('[data-a="ok"]').onclick=()=>{let n=$('c222N').value.trim();if(!n){$('c222N').focus();return}
+   let g=window.pjTr&&pjTr()==='g',id=g&&window.gyNew?gyNew(n,$('c222P').value.trim()):window.__clNew?__clNew(n,$('c222P').value.trim()):'';if(!id){tst(L(T.big));return}o.remove();
+   try{closeSheet()}catch(e){}setTimeout(()=>{try{g&&window.gpOpen?gpOpen({pid:id}):pjOpen(id)}catch(e){}},60)}};
+ const addBtn=()=>{let t=document.querySelector('.pjtop');if(!t||t.querySelector('.c222b'))return;css();t.querySelectorAll('.btn.act').forEach(x=>x.classList.remove('act'));let b=document.createElement('button');b.className='btn act c222b';b.type='button';b.innerHTML=IC.user+' '+L(T.nc);b.onclick=window.pjNewClient;t.insertBefore(b,t.firstChild)};
+ if(typeof window.pjListUI==='function'){const _l=window.pjListUI;window.pjListUI=function(){let r=_l.apply(this,arguments);try{addBtn()}catch(e){}return r}}
+ try{new MutationObserver(()=>{if(document.querySelector('.pjtop')&&!document.querySelector('.pjtop .c222b'))addBtn()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+
+ /* 2) Studio «project + PDF»: new client or existing client */
+ function toClient(pid){let p=window.pjLoadX&&pjLoadX(pid);if(!p){tst('—');return}
+  /* step 224: a studio picture goes to the client's PAINT project (a plaster project stays apart) */
+  if(p.kind&&p.kind!=='quote'){let nm=String(p.client||p.name||'').trim().toLowerCase(),a=[];try{a=JSON.parse(localStorage.getItem('pjIdx')||'[]')}catch(e){}
+   let h=a.find(x=>x.kind==='quote'&&String(x.client||'').trim().toLowerCase()===nm),q=h&&pjLoadX(h.id);
+   if(!q&&window.__clNew){let id=__clNew(p.client||p.name||'—',p.cphone||'');q=id&&pjLoadX(id)}if(!q){tst('—');return}p=q;pid=q.id}let c=null;try{c=window.pjCapture&&pjCapture()}catch(e){}if(!c){try{tst(ui(U.noPaint))}catch(e){}return}
+  let rep=false;
+  if(!p.after){p.before=c.before;p.after=c.after;p.thumb=c.thumb;p.colours=c.colours;if(c.light)p.light=c.light}
+  else{let a=(Array.isArray(p.designs)?p.designs:[]).filter(Boolean);a.push({img:c.after,thumb:c.thumb,colours:c.colours||[]});if(a.length>3){a.shift();rep=true}p.designs=a}
+  try{if(!Array.isArray(p.rooms)||!p.rooms.length){let r=pjCalcRoom().room;if(r){p.rooms=[r];try{let m=window.msTake&&msTake();if(m)p.rooms[0].ms=m}catch(e){}}}}catch(e){}
+  p.updated=new Date().toISOString();
+  if(!(window.pjSaveP&&pjSaveP(p))){tst(L(T.big));return}
+  tst(rep?L(T.full):L(T.okM)+' '+(p.client||p.name||''));setTimeout(()=>{try{pjOpen(pid)}catch(e){}},80)}
+ const isCl=()=>{try{return localStorage.getItem('role')==='client'}catch(e){return false}};
+ function choose(go){try{if(window.prfNeed&&prfNeed())return;if(window.monGate&&!monGate('proj'))return}catch(e){}
+  let has=false;try{has=!!(baseData&&mask&&mask.some(Boolean))}catch(e){}
+  if(!has||typeof window.clPick!=='function'){go();return}
+  let o=sheet(L(T.who),'<button class="cop" data-a="nw"><i>'+IC.user+'</i><span><b>'+L(T.nw)+'</b><small>'+L(T.nwS)+'</small></span></button><button class="cop" data-a="ex"><i>'+IC.file+'</i><span><b>'+L(T.ex)+'</b><small>'+L(T.exS)+'</small></span></button>');
+  o.querySelector('[data-a="nw"]').onclick=()=>{hp();o.remove();go()};
+  o.querySelector('[data-a="ex"]').onclick=()=>{hp();o.remove();clPick(pid=>{if(pid)toClient(pid)})}}
+ /* the studio button calls the project module directly, so it is caught before its own click handler */
+ document.addEventListener('click',e=>{let b=e.target&&e.target.closest&&e.target.closest('#pjBtn');if(!b||isCl()||typeof window.pjNew!=='function')return;
+  e.preventDefault();e.stopImmediatePropagation();choose(()=>pjNew())},true);
+ window.pjNewChoose=()=>choose(()=>window.pjNew&&pjNew());
+ /* 3) Live colouring: no video recording; the shutter takes a photo (freeze) instead */
+ css();
+ const photo=()=>{let f=$('b_fz');if(f){f.click();return true}try{if(typeof freezeCam==='function'){freezeCam();return true}}catch(e){}return false};
+ if(typeof recStart==='function'){recStart=function(){if(!photo())tst(L(T.lvP))}}
+ if(typeof window.nShut==='function'){const _ns=window.nShut;window.nShut=function(){let lv=false;try{lv=typeof LV!=='undefined'&&LV.on}catch(e){}if(lv){photo();return}return _ns.apply(this,arguments)}}
+}catch(e){(window.__iErr=window.__iErr||[]).push('step222:'+e)}})();
+
+/* ---------- step 223: plasterer pricing (Plaquiste / BA13) and Devis PDF, its own screen opened from the plaster calculator.
+   - per m²: flat ceiling (without its decorative box), wall lining, partition (per m² of wall).
+     «labour only» = area × price per m²; «supply and fit» = materials of the calculator × their prices + labour + transport.
+   - per linear metre: decorative boxes (caisson) and hidden LED edges.
+   - lump sum (forfait): TV units, complex arches, small detailed areas.
+   - site options: waste % on materials, high ceiling / scaffold (+% on labour), insulation (wool + labour per m²),
+     delivery level (boards only / full finish with tape and joint compound: materials and price per m² follow), spots (count × price).
+   - Devis PDF: painter header with logo, client, work, pricing type, materials, labour, total, signature.
+   Reference prices are only starting values: every price can be changed and is remembered. ---------- */
+(function(){try{
+ const $=id=>document.getElementById(id);
+ const LI3={ar:0,en:1,fr:2};const L=a=>{try{return a[LI3[LANG]]!=null?a[LI3[LANG]]:a[1]}catch(e){return a[1]}};
+ const rtl=()=>{try{return LANG==='ar'}catch(e){return false}};
+ const tst=m=>{try{toast(m)}catch(e){}};
+ const hp=()=>{try{hap&&hap(1)}catch(e){}};
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const Q=()=>window.__qc;
+ const N=v=>{let x=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));return isFinite(x)?x:0};
+ const T={
+  works:["أعمال الجبس","Plaster works","Travaux placo"],noW:["لا توجد أعمال بعد: أضف عملاً من حاسبة الجبس","No work yet: add one from the plaster calculator","Aucun ouvrage : ajoutez-en un depuis le calcul placo"],
+  addW:["عمل جديد من الحاسبة","New work from the calculator","Nouvel ouvrage depuis le calcul"],addG:["أُضيف لمشروع الجبس","Added to the plaster project","Ajouté au projet placo"],addP:["أُضيف كغرفة لمشروع الدهان","Added as a room to the paint project","Ajouté comme pièce au projet peinture"],
+  big:["الذاكرة ممتلئة: تعذّر الحفظ","Storage is full: could not save","Mémoire pleine : enregistrement impossible"],
+  btn:["التسعير وعرض السعر (Devis)","Pricing and quote (Devis)","Chiffrage et devis"],
+  ttl:["تسعير الجبس","Plaster pricing","Chiffrage placo"],
+  work:["الأعمال","The work","Les travaux"],area:["المساحة المسعّرة","Priced area","Surface chiffrée"],
+  arC:["سقف مسطح بدون الكيسون (الكيسون يُسعّر بالمتر الطولي)","Flat ceiling without the box (the box is priced per linear metre)","Plafond plat sans le caisson (le caisson est au mètre linéaire)"],
+  arP:["بالمتر المربع من الحاجز (وجهان)","Per m² of partition (both faces)","Au m² de cloison (2 faces)"],
+  mode:["طريقة التسعير","Pricing type","Type de prix"],mo:["يد عاملة فقط","Labour only","Main d'œuvre seule"],fp:["سلعة ويد عاملة","Supply and fit","Fourniture et pose"],
+  moS:["Main d'œuvre","Main d'œuvre","Main d'œuvre"],fpS:["Fourniture et pose","Fourniture et pose","Fourniture et pose"],
+  lv:["مستوى التسليم","Delivery level","Niveau de finition"],lvP:["تركيب ألواح فقط","Boards fitted only","Pose des plaques seule"],lvF:["فينيسيون كامل","Full finish","Finition complète"],
+  lvPS:["بدون بوند ولاندوي","No tape, no joint compound","Sans bandes ni enduit"],lvFS:["Bandes + Enduit، جاهز للصباغة","Tape + compound, ready to paint","Bandes + enduit, prêt à peindre"],
+  rate:["سعر اليد العاملة للمتر المربع","Labour price per m²","Main d'œuvre au m²"],refM2:["مرجعي: 800 – 1,400 دج/m²","Reference: 800 – 1,400 DA/m²","Repère : 800 – 1 400 DA/m²"],
+  ml:["بالمتر الطولي والعدد","Per linear metre and by count","Au mètre linéaire et à l'unité"],mlH:["كيسون وحواف LED بالمتر الطولي (مرجعي: 1,000 – 1,800 دج/ml)، والسبوتات بالعدد","Boxes and LED edges per linear metre (reference: 1,000 – 1,800 DA/ml), spots by count","Caissons et bandeaux LED au ml (repère : 1 000 – 1 800 DA/ml), spots à l'unité"],
+  spt:["سبوتات","Spots","Spots"],spU:["سعر السبوت (دج)","Price per spot","Prix par spot"],qtyL:["الطول / العدد","Length / count","Longueur / nombre"],prL:["السعر","Price","Prix"],
+  cais:["كيسون","Box (caisson)","Caisson"],led:["حافة LED","LED edge","Bandeau LED"],len:["الطول (ml)","Length (ml)","Longueur (ml)"],pml:["السعر / ml","Price / ml","Prix / ml"],
+  ff:["جزافي (Forfait)","Lump sum (forfait)","Forfait"],ffH:["مكتبات، Meuble TV، أقواس معقّدة، مساحات صغيرة كثيرة التفاصيل","Shelves, TV unit, complex arches, small detailed areas","Bibliothèques, meuble TV, arches, petites zones détaillées"],
+  tv:["Meuble TV","TV unit","Meuble TV"],arch:["قوس","Arch","Arche"],oth:["عمل آخر","Other work","Autre ouvrage"],amt:["المبلغ","Amount","Montant"],nm:["الوصف","Description","Désignation"],
+  site:["إضافات الموقع","Site options","Options du chantier"],
+  chute:["نسبة الهدر على المواد (Chute)","Waste on materials (chute)","Chute sur les matériaux"],chH:["تزيد كمية الألواح والفورور في الحاسبة","Raises the boards and furring in the calculator","Augmente plaques et fourrures dans le calcul"],
+  spots:["فتحات الإضاءة (Spots)","Light holes (spots)","Trous de spots"],cnt:["العدد","Count","Nombre"],pu:["سعر الوحدة","Unit price","Prix unitaire"],
+  scaf:["سقف عالي / سقالة (Échafaudage)","High ceiling / scaffold","Hauteur / échafaudage"],scafH:["نسبة تُضاف على اليد العاملة","Percentage added to the labour","Pourcentage ajouté à la main d'œuvre"],
+  iso:["عزل صوتي / حراري (Laine)","Sound / heat insulation (wool)","Isolation (laine)"],isoH:["يضيف الصوف في المواد، وسعر تركيبه للمتر المربع","Adds the wool to the materials, and its fitting price per m²","Ajoute la laine aux matériaux et sa pose au m²"],
+  tr:["النقل","Transport","Transport"],
+  sum:["المجموع","Total","Total"],mat:["المواد","Materials","Matériaux"],lab:["اليد العاملة","Labour","Main d'œuvre"],ext:["الإضافات","Extras","Options"],
+  nopr:["أسعار المواد غير مدخلة: فعّل «الأسعار» في الحاسبة وأدخل سعر كل مادة","Material prices are missing: turn on «prices» in the calculator and enter each one","Prix des matériaux manquants : activez « prix » dans le calcul et saisissez-les"],
+  setPr:["إدخال أسعار المواد","Enter material prices","Saisir les prix"],
+  pdf:["عرض السعر PDF","Quote PDF","Devis PDF"],back:["رجوع","Back","Retour"],add:["إضافة","Add","Ajouter"],
+  none:["أدخل القياسات في الحاسبة أولاً","Enter the measurements in the calculator first","Saisissez d'abord les mesures"],
+  wq:["لمن عرض السعر؟","Who is this quote for?","Pour qui est ce devis ?"],wp:["اختر الزبون","Choose the client","Choisir le client"],wn:["بدون اسم","No name","Sans nom"],
+  /* PDF */
+  dv:["عرض سعر","Quote","Devis"],dvS:["أشغال الجبس (Placo BA13)","Plasterboard work (BA13)","Travaux de plâtrerie (placo BA13)"],no:["رقم","No.","N°"],date:["التاريخ","Date","Date"],
+  cli:["الزبون","Client","Client"],valid:["صالح لمدة","Valid for","Valable"],days:["يوماً","days","jours"],
+  qty:["الكمية","Qty","Qté"],tot:["المبلغ","Amount","Montant"],
+  sig:["توقيع الحرفي","Craftsman's signature","Signature de l'artisan"],ok:["موافقة الزبون","Client's approval","Bon pour accord"],
+  saved:["تم حفظ ملف PDF","PDF saved","PDF enregistré"],err:["تعذّر إنشاء PDF: ","Could not make the PDF: ","PDF impossible : "]};
+ window.__gpLb=()=>L(T.btn);
+ const SV=d=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+ const IC={doc:SV('<path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 12.5h6M9.5 16h4"/>'),back:SV('<path d="M15 5l-7 7 7 7"/>'),
+  del:SV('<path d="M5 7h14M10 7V5h4v2M7 7l1 12.5h8L17 7"/>'),add:SV('<path d="M12 6v12M6 12h12"/>'),pdf:SV('<path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M12 11v6M9.5 14.5L12 17l2.5-2.5"/>')};
+ window.__gpIc=IC.doc;
+
+ /* ---- settings: prices are kept for next time; the job lines (ml, forfait, spots, transport, scaffold) belong to one client.
+    step 224: a plaster PROJECT keeps its own settings and its list of works (each work = one calculation: ceiling, lining or partition). ---- */
+ const DEF={mo:'fp',lv:'f',rP:'800',rF:'1200',isoP:'',scP:'10',ml:[],ff:[],spN:'',spP:'',sc:0,tr:'',who:null};
+ const RATES=['rP','rF','isoP','scP','mo','lv'];
+ let GG=null,G=null,P=null,SETQ=0;
+ function load(){if(!GG){let o={};try{o=JSON.parse(localStorage.getItem('gpS')||'{}')}catch(e){}GG=Object.assign({},DEF,o);GG.ml=Array.isArray(GG.ml)?GG.ml:[];GG.ff=Array.isArray(GG.ff)?GG.ff:[]}if(!P)G=GG;return GG}
+ function saveG(){try{localStorage.setItem('gpS',JSON.stringify(GG))}catch(e){}}
+ function save(){if(P){saveProj(P);return}saveG()}
+ function jobCheck(){let w=String((Q().S().who||'')).trim();if(GG.who!==null&&GG.who!==w){GG.ml=[];GG.ff=[];GG.spN='';GG.sc=0;GG.tr=''}GG.who=w;saveG()}
+ /* projects */
+ const LD=id=>{try{return window.pjLoadX&&pjLoadX(id)}catch(e){return null}};
+ function saveProj(p){p.updated=new Date().toISOString();if(!(window.pjSaveP&&pjSaveP(p)))return false;
+  /* the projects list shows the total of the quote */
+  try{let keep=G,kp=P;P=p;G=p.gp;let r=calc();P=kp;G=keep;let a=JSON.parse(localStorage.getItem('pjIdx')||'[]'),e=a.find(x=>x.id===p.id);if(e){e.total=r&&r.tot>0?fD(r.tot):'';e.kind='gyp';localStorage.setItem('pjIdx',JSON.stringify(a))}}catch(e){}return true}
+ function gyNew(n,ph){load();let now=new Date().toISOString(),gp={};RATES.forEach(k=>gp[k]=GG[k]);Object.assign(gp,{ml:[],ff:[],spN:'',spP:GG.spP||'',sc:0,tr:''});
+  let p={id:'g'+Date.now(),kind:'gyp',created:now,updated:now,status:'new',name:n,client:n,cphone:ph||'',works:[],gp:gp,thumb:''};
+  return saveProj(p)?p.id:''}
+ window.gyNew=gyNew;
+ const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+ function gyFind(n,ph){let a=[];try{a=JSON.parse(localStorage.getItem('pjIdx')||'[]')}catch(e){}let hit=a.filter(x=>x.kind==='gyp'&&norm(x.client)===norm(n));
+  if(ph&&hit.length>1){let h2=hit.find(x=>{let p=LD(x.id);return p&&String(p.cphone||'').replace(/\D/g,'')===String(ph).replace(/\D/g,'')});if(h2)return h2.id}return hit.length?hit[0].id:''}
+ /* the current plaster calculation as a work */
+ function snapNow(){let q=Q(),c=q.gypCalc();if(!c)return null;let S=q.S(),st={};Object.keys(S).forEach(k=>{if(/^g/.test(k)||k==='un')st[k]=JSON.parse(JSON.stringify(S[k]))});
+  return{id:'w'+Date.now().toString(36),at:Date.now(),k:q.kind(),A:q.surf(),box:q.box(),gw:S.gw?1:0,ops:q.opsTxt(),opsA:q.opsA(),
+   R:q.gItems(c).map(x=>({n:x.n,u:x.u,q:x.q,sub:x.sub||null,h:x.h||0})),st:st}}
+ function addWork(p,w){p.works=Array.isArray(p.works)?p.works:[];p.works.push(w);p.gp=p.gp||{};p.gp.ml=Array.isArray(p.gp.ml)?p.gp.ml:[];p.gp.ff=Array.isArray(p.gp.ff)?p.gp.ff:[];
+  if(w.box>0)p.gp.ml.push({t:L(T.cais),l:String(Math.round(w.box*100)/100),p:'1400',auto:w.id})}
+ /* «save for the client» in the calculators: plaster → the client's plaster project (made if needed); paint → a room in the client's paint project */
+ window.qcToProject=function(pid,tab,direct){try{load();let q=Q(),S=q.S(),n=String(S.who||'').trim(),ph=String(S.whoPh||'').trim();
+  if(tab==='g'){let w=snapNow();if(!w)return;let id=direct?pid:'';
+   if(!id){let src=LD(pid);if(src&&src.kind==='gyp')id=src.id;else{if(src){n=src.client||src.name||n;ph=src.cphone||ph}id=gyFind(n,ph)||gyNew(n||'—',ph)}}
+   let p=LD(id);if(!p)return;addWork(p,w);if(!saveProj(p)){tst(L(T.big));return}
+   tst(L(T.addG)+' · '+(p.client||''));if(direct){window.__gyTarget=null;let o=document.getElementById('qcO');if(o)o.remove();setTimeout(()=>gpOpen({pid:id}),120)}return}
+  let room=q.paintRoom&&q.paintRoom();if(!room)return;let src=LD(pid),p=null;
+  if(src&&src.kind==='quote')p=src;else{if(src){n=src.client||src.name||n;ph=src.cphone||ph}let a=[];try{a=JSON.parse(localStorage.getItem('pjIdx')||'[]')}catch(e){}
+   let hit=a.find(x=>x.kind==='quote'&&norm(x.client)===norm(n));if(hit)p=LD(hit.id);if(!p&&window.__clNew){let id=__clNew(n||'—',ph);p=id&&LD(id)}}
+  if(!p)return;p.rooms=Array.isArray(p.rooms)?p.rooms.filter(r=>r&&(r.L||r.area||r.ph)):[];p.rooms.push(room);p.updated=new Date().toISOString();
+  if(window.pjSaveP&&pjSaveP(p))tst(L(T.addP)+' · '+(p.client||''))}catch(e){tst(''+e)}};
+
+ /* ---- the money: every work of the project (or the calculation on screen) ---- */
+ const NOFIN={'Paper joint tape':1,'Joint compound':1,'Reinforced corner tape':1,'Finishing filler':1,'Primer':1,'Paint':1};
+ function works(){if(P)return Array.isArray(P.works)?P.works:[];let w=snapNow();return w?[w]:[]}
+ function calc(){let q=Q(),W=works();if(!W.length)return null;let rate=N(G.lv==='p'?G.rP:G.rF),A=0;
+  let mm={},mt=0;
+  if(G.mo==='fp')W.forEach(w=>(w.R||[]).forEach(x=>{if(G.lv==='p'&&NOFIN[x.n[1]])return;let k=x.n[1]+'|'+x.u[1];if(!mm[k])mm[k]={x:{n:x.n,u:x.u,q:0,sub:W.length>1?null:x.sub},p:q.gPrice(x)};mm[k].x.q+=x.q}));
+  let mats=Object.values(mm).map(m=>({x:m.x,p:m.p,s:m.p*m.x.q}));mats.forEach(m=>mt+=m.s);
+  let lab=[],lt=0,lb=0;const L1=(t,v,base)=>{if(!(v>0))return;lab.push({t:t,v:v});lt+=v;if(base)lb+=v};
+  W.forEach(w=>{A+=w.A;L1(q.kindNameOf(w.k)+' — '+iso(q.f1(w.A)+' m² × '+fN(rate)),w.A*rate,1)});
+  (G.ml||[]).forEach(r=>{let l=N(r.l),p=N(r.p);if(!(l>0&&p>0))return;if(r.u==='n')L1((r.t||L(T.spt))+' — '+iso(Math.round(l)+' × '+fN(p)),Math.round(l)*p,1);else L1((r.t||L(T.cais))+' — '+iso(q.f1(l)+' ml × '+fN(p)),l*p,1)});
+  W.forEach(w=>{let on=P?w.gw:q.S().gw;if(on&&N(G.isoP)>0)L1(L(T.iso)+' — '+iso(q.f1(w.A)+' m² × '+fN(N(G.isoP))),w.A*N(G.isoP),1)});
+  (G.ff||[]).forEach(r=>{let a=N(r.a);if(a>0)L1((r.t||L(T.oth))+' — '+L(T.ff).split(' (')[0],a,0)});
+  if(G.sc&&N(G.scP)>0&&lb>0)L1(L(T.scaf)+' — '+iso(N(G.scP)+'%'),lb*N(G.scP)/100,0);
+  let tr=N(G.tr);
+  return{W:W,A:A,rate:rate,mats:mats,mt:mt,lab:lab,lt:lt,tr:tr,tot:mt+lt+tr,miss:G.mo==='fp'&&mats.length&&mats.every(m=>!m.p)}}
+ const fN=n=>Math.round(n).toLocaleString('fr-FR');
+ const iso=s=>'\u2066'+s+'\u2069'; /* keeps «24.5 m² × 1 200» in one piece inside Arabic text */
+ const fD=n=>fN(n)+' '+(rtl()?'دج':'DA');
+
+ /* ---- the screen ---- */
+ function css(){if($('gpCss'))return;let s=document.createElement('style');s.id='gpCss';s.textContent=
+  '#qcO .gpB{width:100%;margin-top:14px;height:52px;border-radius:16px;border:1px solid rgba(255,210,0,.55);background:rgba(255,210,0,.08);color:#FFD200;font:inherit;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}'+
+  '#gpO{position:fixed;inset:0;z-index:2147481000;background:#0B0B0F;color:#E2E8F0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:inherit}'+
+  '#gpO .gh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#0B0B0F;border-bottom:1px solid rgba(255,210,0,.18)}#gpO .gh b{flex:1;font-size:17px;color:#FFD200}#gpO .gh button{width:42px;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#E2E8F0;display:flex;align-items:center;justify-content:center}'+
+  '#gpO[dir=rtl] .gh button svg{transform:scaleX(-1)}#gpO .gb{padding:14px 16px 150px;max-width:560px;margin:0 auto}'+
+  '#gpO .gc{background:#14141A;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px;margin-bottom:12px}#gpO .gc h4{margin:0 0 10px;font-size:14px;color:#FFD200;font-weight:800}#gpO .gc .hn{font-size:11.5px;color:#94A3B8;line-height:1.6;margin:-4px 0 10px}'+
+  '#gpO .wr2{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}#gpO .wr2 span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}#gpO .wr2 span b{font-size:14px}#gpO .wr2 span small{font-size:11px;color:#94A3B8}#gpO .wr2 .a{font-size:18px;white-space:nowrap}#gpO .wr2 .a small{font-size:11px;color:#94A3B8;margin-inline-start:3px}#gpO .wr2 button{width:40px;height:40px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:none;color:#94A3B8;display:flex;align-items:center;justify-content:center}#gpO .gh b small{display:block;font-size:12px;color:#94A3B8;font-weight:600}'+
+  '#gpO .wk{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}#gpO .wk span{font-size:13.5px;font-weight:700}#gpO .wk b{font-size:28px;color:#F8FAFC;white-space:nowrap}#gpO .wk b small{font-size:14px;color:#94A3B8;margin-inline-start:4px}'+
+  '#gpO .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}#gpO .sg button{min-height:58px;padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#CBD5E1;font:inherit;font-size:13.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}#gpO .sg button small{font-size:10.5px;font-weight:600;color:#94A3B8}#gpO .sg button.on{border-color:#FFD200;background:rgba(255,210,0,.1);color:#FFD200}'+
+  '#gpO .fl{display:flex;align-items:center;gap:8px}#gpO .fl label{flex:1;font-size:13px;font-weight:700}#gpO input{height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#0B0B0F;color:#F1F5F9;font:inherit;font-size:15px;padding:0 12px;box-sizing:border-box;min-width:0}#gpO input:focus{outline:none;border-color:#FFD200}#gpO .num{width:120px;text-align:center}#gpO .cur{font-size:12px;color:#94A3B8}'+
+  '#gpO .rw{display:grid;grid-template-columns:1fr 76px 96px 40px;gap:6px;align-items:center;margin-bottom:8px}#gpO .rw.f{grid-template-columns:1fr 120px 40px}#gpO .rw input{height:42px;font-size:14px;padding:0 8px}#gpO .rw .n{text-align:center}#gpO .rw button{height:42px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:none;color:#94A3B8;display:flex;align-items:center;justify-content:center}'+
+  '#gpO .sph{margin:14px 0 6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:13px;font-weight:800;color:#E2E8F0}#gpO .rw.s,#gpO .rh.s{grid-template-columns:1fr 1fr 40px}'+
+  '#gpO .rh{display:grid;grid-template-columns:1fr 76px 96px 40px;gap:6px;font-size:10.5px;color:#94A3B8;margin-bottom:4px;text-align:center}#gpO .rh span:first-child{text-align:start}#gpO .rh.f{grid-template-columns:1fr 120px 40px}'+
+  '#gpO .ad{display:flex;gap:8px;flex-wrap:wrap}#gpO .ad button{height:40px;padding:0 12px;border-radius:12px;border:1px dashed rgba(255,210,0,.45);background:none;color:#FFD200;font:inherit;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:4px}#gpO .ad button svg{width:16px;height:16px}'+
+  '#gpO .ch{display:flex;gap:8px}#gpO .ch button{flex:1;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:none;color:#CBD5E1;font:inherit;font-weight:800}#gpO .ch button.on{border-color:#FFD200;color:#FFD200;background:rgba(255,210,0,.08)}'+
+  '#gpO .op{border-top:1px solid rgba(255,255,255,.07);padding-top:12px;margin-top:12px}#gpO .op:first-of-type{border-top:0;margin-top:0;padding-top:0}#gpO .op .t{display:flex;align-items:center;gap:10px}#gpO .op .t span{flex:1;font-size:13.5px;font-weight:700}#gpO .op .t small{display:block;font-size:11px;color:#94A3B8;font-weight:500;margin-top:2px}'+
+  '#gpO .sw{width:50px;height:30px;border-radius:15px;border:0;background:#2A2A33;position:relative;flex:none}#gpO .sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#94A3B8;transition:.15s}#gpO .sw.on{background:#FFD200}#gpO .sw.on:after{background:#1A1400;inset-inline-start:23px}'+
+  '#gpO .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#gpO .two label{display:block;font-size:11px;color:#94A3B8;margin-bottom:4px}#gpO .two input{width:100%}'+
+  '#gpO .wr{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#FCD34D;font-size:12.5px;line-height:1.6}#gpO .wr button{margin-top:8px;height:38px;padding:0 12px;border-radius:10px;border:1px solid #FCD34D;background:none;color:#FCD34D;font:inherit;font-weight:800}'+
+  '#gpO .ln{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;color:#CBD5E1}#gpO .ln b{color:#F1F5F9;white-space:nowrap}#gpO .tt{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:14px;border-radius:14px;background:rgba(255,210,0,.1);border:1px solid rgba(255,210,0,.4)}#gpO .tt span{font-weight:800}#gpO .tt b{font-size:24px;color:#FFD200;white-space:nowrap}'+
+  '#gpO .bt{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#0B0B0F 30%)}#gpO .bt button{flex:1;height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:#16161C;color:#E2E8F0;font:inherit;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}#gpO .bt .y{flex:1.7;background:#FFD200;border-color:#FFD200;color:#1A1400}'+
+  '#gpW{position:fixed;inset:0;z-index:2147482500;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}#gpW .bx{width:100%;max-width:520px;background:#121216;border-radius:22px 22px 0 0;padding:18px 16px max(16px,env(safe-area-inset-bottom));color:#E2E8F0}#gpW b{display:block;font-size:16px;color:#FFD200;margin-bottom:14px}#gpW .bs{display:flex;gap:8px}#gpW .bs button{flex:1;height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:none;color:#E2E8F0;font:inherit;font-weight:800}#gpW .bs .ok{background:#FFD200;border-color:#FFD200;color:#1A1400}';
+  document.head.appendChild(s)}
+ function seg(k,a,b){return '<div class="sg"><button data-sg="'+k+':'+a[0]+'" class="'+(G[k]===a[0]?'on':'')+'">'+a[1]+(a[2]?'<small>'+a[2]+'</small>':'')+'</button><button data-sg="'+k+':'+b[0]+'" class="'+(G[k]===b[0]?'on':'')+'">'+b[1]+(b[2]?'<small>'+b[2]+'</small>':'')+'</button></div>'}
+ const inp=(k,ph,cls)=>'<input class="'+(cls||'num')+'" inputmode="decimal" data-g="'+k+'" value="'+esc(G[k])+'" placeholder="'+esc(ph||'0')+'">';
+ function html(){let q=Q(),S=q.S(),r=calc(),A=r?r.A:0,kd=q.kind();
+  let h='<div class="gh"><button data-a="back" aria-label="back">'+IC.back+'</button><b>'+(P?esc(P.client||P.name||L(T.ttl))+(P.cphone?'<small dir="ltr">'+esc(P.cphone)+'</small>':''):L(T.ttl))+'</b></div><div class="gb">';
+  if(P){h+='<div class="gc"><h4>'+L(T.works)+'</h4>'+(r?r.W.map((w,i)=>'<div class="wr2"><span><b>'+esc(q.kindNameOf(w.k))+'</b><small>'+(w.ops?esc(w.ops):'')+'</small></span><b class="a">'+q.f1(w.A)+'<small>m²</small></b><button data-wd="'+i+'" aria-label="delete">'+IC.del+'</button></div>').join(''):'<div class="hn" style="margin:0 0 10px">'+L(T.noW)+'</div>')+
+   '<div class="ad"><button data-a="addw">'+IC.add+L(T.addW)+'</button></div></div>';if(!r)return h+'</div><div class="bt"><button data-a="back">'+L(T.back)+'</button></div>'}
+  if(!r)return h+'<div class="gc"><div class="hn" style="margin:0">'+L(T.none)+'</div></div></div>';
+  if(!P)h+='<div class="gc"><h4>'+L(T.work)+'</h4><div class="wk"><span>'+esc(q.kindName())+(S.who&&S.who.trim()?' · '+esc(S.who.trim()):'')+'</span><b>'+q.f1(A)+'<small>m²</small></b></div>'+
+   (kd==='c'?'<div class="hn" style="margin:8px 0 0">'+L(T.arC)+'</div>':kd==='p'?'<div class="hn" style="margin:8px 0 0">'+L(T.arP)+'</div>':'')+'</div>';
+  h+='<div class="gc"><h4>'+L(T.mode)+'</h4>'+seg('mo',['mo',L(T.mo),L(T.moS)],['fp',L(T.fp),L(T.fpS)])+
+   (r.miss?'<div class="wr">'+L(T.nopr)+'<br><button data-a="prices">'+L(T.setPr)+'</button></div>':'')+'</div>';
+  h+='<div class="gc"><h4>'+L(T.lv)+'</h4>'+seg('lv',['p',L(T.lvP),L(T.lvPS)],['f',L(T.lvF),L(T.lvFS)])+
+   '<div class="fl" style="margin-top:12px"><label>'+L(T.rate)+'<small style="display:block;font-size:11px;color:#94A3B8;font-weight:500;margin-top:2px">'+L(T.refM2)+'</small></label>'+inp(G.lv==='p'?'rP':'rF','1000')+'<span class="cur">'+(rtl()?'دج':'DA')+'</span></div></div>';
+  {let A2=G.ml.map((x,i)=>({x,i})),M=A2.filter(o=>o.x.u!=='n'),SP=A2.filter(o=>o.x.u==='n');
+  h+='<div class="gc"><h4>'+L(T.ml)+'</h4><div class="hn">'+L(T.mlH)+'</div>'+
+   (M.length?'<div class="rh"><span>'+L(T.nm)+'</span><span>'+L(T.len)+'</span><span>'+L(T.pml)+'</span><span></span></div>':'')+
+   M.map(({x,i})=>'<div class="rw"><input data-r="ml:'+i+':t" value="'+esc(x.t)+'"><input class="n" inputmode="decimal" data-r="ml:'+i+':l" value="'+esc(x.l)+'" placeholder="0"><input class="n" inputmode="decimal" data-r="ml:'+i+':p" value="'+esc(x.p)+'" placeholder="1400"><button data-del="ml:'+i+'" aria-label="delete">'+IC.del+'</button></div>').join('')+
+   /* spots: by count only, in their own part */
+   (SP.length?'<div class="sph">'+L(T.spt)+'</div><div class="rh s"><span>'+L(T.cnt)+'</span><span>'+L(T.spU)+'</span><span></span></div>'+
+    SP.map(({x,i})=>'<div class="rw s"><input class="n" inputmode="numeric" data-r="ml:'+i+':l" value="'+esc(x.l)+'" placeholder="0"><input class="n" inputmode="decimal" data-r="ml:'+i+':p" value="'+esc(x.p)+'" placeholder="0"><button data-del="ml:'+i+'" aria-label="delete">'+IC.del+'</button></div>').join(''):'')+
+   '<div class="ad"><button data-add="ml:c">'+IC.add+L(T.cais)+'</button><button data-add="ml:l">'+IC.add+L(T.led)+'</button><button data-add="ml:s">'+IC.add+L(T.spt)+'</button></div></div>'}
+  h+='<div class="gc"><h4>'+L(T.ff)+'</h4><div class="hn">'+L(T.ffH)+'</div>'+(G.ff.length?'<div class="rh f"><span>'+L(T.nm)+'</span><span>'+L(T.amt)+'</span><span></span></div>':'')+
+   G.ff.map((x,i)=>'<div class="rw f"><input data-r="ff:'+i+':t" value="'+esc(x.t)+'"><input class="n" inputmode="decimal" data-r="ff:'+i+':a" value="'+esc(x.a)+'" placeholder="0"><button data-del="ff:'+i+'" aria-label="delete">'+IC.del+'</button></div>').join('')+
+   '<div class="ad"><button data-add="ff:tv">'+IC.add+L(T.tv)+'</button><button data-add="ff:ar">'+IC.add+L(T.arch)+'</button><button data-add="ff:o">'+IC.add+L(T.oth)+'</button></div></div>';
+  let wp=String(Math.round(N(S.gwp)||5)),isoOn=P?P.works.some(w=>w.gw):S.gw;
+  h+='<div class="gc"><h4>'+L(T.site)+'</h4>'+
+   (P?'':'<div class="op"><div class="t"><span>'+L(T.chute)+'<small>'+L(T.chH)+'</small></span></div><div class="ch" style="margin-top:8px">'+['5','10','15'].map(v=>'<button data-wp="'+v+'" class="'+(wp===v?'on':'')+'">'+v+'%</button>').join('')+'</div></div>')+
+   '<div class="op"><div class="t"><span>'+L(T.scaf)+'<small>'+L(T.scafH)+'</small></span><button class="sw'+(G.sc?' on':'')+'" data-sw="sc" aria-label="scaffold"></button></div>'+(G.sc?'<div class="fl" style="margin-top:8px"><label></label>'+inp('scP','10')+'<span class="cur">%</span></div>':'')+'</div>'+
+   '<div class="op"><div class="t"><span>'+L(T.iso)+'<small>'+L(T.isoH)+'</small></span><button class="sw'+(isoOn?' on':'')+'" data-sw="iso" aria-label="insulation"></button></div>'+(isoOn?'<div class="fl" style="margin-top:8px"><label style="font-weight:500;font-size:12px;color:#94A3B8">'+L(T.rate)+'</label>'+inp('isoP','0')+'<span class="cur">'+(rtl()?'دج':'DA')+'</span></div>':'')+'</div>'+
+   '<div class="op"><div class="fl"><label>'+L(T.tr)+'</label>'+inp('tr','0')+'<span class="cur">'+(rtl()?'دج':'DA')+'</span></div></div></div>';
+  h+='<div class="gc" id="gpSum">'+sumH(r)+'</div></div>'+
+   '<div class="bt"><button data-a="back">'+L(T.back)+'</button><button class="y" data-a="pdf">'+IC.pdf+L(T.pdf)+'</button></div>';
+  return h}
+ function sumH(r){if(!r)return'';return '<h4>'+L(T.sum)+'</h4>'+(G.mo==='fp'?'<div class="ln"><span>'+L(T.mat)+'</span><b>'+fD(r.mt)+'</b></div>':'')+
+  '<div class="ln"><span>'+L(T.lab)+'</span><b>'+fD(r.lt)+'</b></div>'+(r.tr>0?'<div class="ln"><span>'+L(T.tr)+'</span><b>'+fD(r.tr)+'</b></div>':'')+
+  '<div class="tt"><span>'+L(T.sum)+'</span><b>'+fD(r.tot)+'</b></div>'}
+ function spMig(){if(G&&N(G.spN)>0){G.ml=G.ml||[];G.ml.push({t:L(T.spt),l:String(G.spN),p:String(G.spP||''),u:'n'});G.spN='';save()}}
+ function draw(keep){let o=$('gpO');if(!o)return;let y=keep?o.scrollTop:0;o.innerHTML=html();o.scrollTop=y}
+ function sumOnly(){let e=$('gpSum');if(e)e.innerHTML=sumH(calc())}
+ window.gpOpen=function(opt){if(!Q()||!Q().gypCalc){tst('—');return}hp();css();P=null;load();
+  if(opt&&opt.pid){let p=LD(opt.pid);if(!p){tst('—');return}P=p;window.__gyTarget=null;p.works=Array.isArray(p.works)?p.works:[];p.gp=Object.assign({},DEF,{who:null},p.gp||{});p.gp.ml=Array.isArray(p.gp.ml)?p.gp.ml:[];p.gp.ff=Array.isArray(p.gp.ff)?p.gp.ff:[];G=p.gp}
+  else{G=GG;jobCheck();
+  /* a decorative box of the ceiling becomes a linear-metre line, once */
+  try{let bx=Q().box();if(bx>0&&!G.ml.some(r=>r.auto)){G.ml.unshift({t:L(T.cais),l:String(Math.round(bx*100)/100),p:'1400',auto:1});save()}}catch(e){}}
+  spMig();let o=$('gpO');if(o)o.remove();o=document.createElement('div');o.id='gpO';o.dir=rtl()?'rtl':'ltr';document.body.appendChild(o);draw();
+  o.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+   if(d.a==='back'){hp();close();return}
+   if(d.a==='pdf'){makePdf();return}
+   if(d.a==='addw'&&P){let p=P;window.__gyTarget=p.id;try{Q().setGyp({who:p.client||'',whoPh:p.cphone||'',gL:'',gW:'',gdl:'',go:'',gops:[]})}catch(x){}o.remove();P=null;G=GG;setTimeout(()=>{try{SETQ=1;qcOpen('g')}catch(x){}SETQ=0},60);return}
+   if(d.wd!=null&&P){let w=P.works[+d.wd];if(!w)return;P.works.splice(+d.wd,1);if(w.id)P.gp.ml=P.gp.ml.filter(r=>r.auto!==w.id);hp();save();draw(1);return}
+   if(d.a==='prices'){let S=Q().S();S.gpz=1;Q().save();let wasP=!!P;close();if(wasP||!document.getElementById('qcO')){try{SETQ=1;qcOpen('g')}catch(x){}SETQ=0}setTimeout(()=>{let x=document.querySelector('#qcO .px input');if(x){x.scrollIntoView({block:'center'});x.focus()}},250);return}
+   if(d.sg){let z=d.sg.split(':');G[z[0]]=z[1];if(P){GG[z[0]]=z[1];saveG()}hp();save();draw(1);return}
+   if(d.wp){let S=Q().S();S.gwp=d.wp;Q().save();hp();draw(1);return}
+   if(d.sw==='sc'){G.sc=G.sc?0:1;hp();save();draw(1);return}
+   if(d.sw==='iso'){if(P){let on=!P.works.some(w=>w.gw);P.works.forEach(w=>w.gw=on?1:0);hp();save();draw(1);return}let S=Q().S();S.gw=S.gw?0:1;Q().save();hp();draw(1);return}
+   if(d.add){let z=d.add.split(':');if(z[0]==='ml')G.ml.push(z[1]==='s'?{t:L(T.spt),l:'',p:GG.spP||'',u:'n'}:{t:L(z[1]==='l'?T.led:T.cais),l:'',p:'1400'});else G.ff.push({t:L(z[1]==='tv'?T.tv:z[1]==='ar'?T.arch:T.oth),a:''});hp();save();draw(1);
+    setTimeout(()=>{let a=o.querySelectorAll(z[0]==='ml'?'[data-r$=":l"]':'[data-r$=":a"]');let x=a[a.length-1];if(x)x.focus()},40);return}
+   if(d.del){let z=d.del.split(':');G[z[0]].splice(+z[1],1);hp();save();draw(1);return}});
+  o.addEventListener('input',e=>{let t=e.target,d=t.dataset;if(d.g){G[d.g]=t.value;if(P&&RATES.indexOf(d.g)>=0){GG[d.g]=t.value;saveG()}save();sumOnly();return}
+   if(d.r){let z=d.r.split(':');let row=G[z[0]][+z[1]];if(row){row[z[2]]=t.value;if(z[2]!=='t')delete row.auto;if(row.u==='n'&&z[2]==='p'){GG.spP=t.value;saveG()}save();sumOnly()}}})};
+ function close(){let o=$('gpO');if(o)o.remove();let wasP=!!P;P=null;G=GG;if(wasP){try{if(document.getElementById('sheet')&&document.getElementById('sheet').style.display==='block')pjListUI()}catch(e){}return}try{Q().refresh(1)}catch(e){}}
+ {const _ob=window.onBackJS;window.onBackJS=function(){let w=$('gpW');if(w){w.remove();return true}if($('gpO')){close();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
+
+ /* ---- the Devis PDF ---- */
+ function who(go){if(P){go();return}let S=Q().S();if(S.who&&S.who.trim()||!window.clPick||localStorage.getItem('role')==='client'){go();return}
+  let e=document.createElement('div');e.id='gpW';e.dir=rtl()?'rtl':'ltr';e.innerHTML='<div class="bx"><b>'+L(T.wq)+'</b><div class="bs"><button class="no">'+L(T.wn)+'</button><button class="ok">'+L(T.wp)+'</button></div></div>';
+  document.body.appendChild(e);e.onclick=ev=>{if(ev.target===e)e.remove()};
+  e.querySelector('.no').onclick=()=>{e.remove();go()};e.querySelector('.ok').onclick=()=>{e.remove();clPick(pid=>{try{Q().who(pid)}catch(x){}go()},'')}}
+ async function makePdf(){let r=calc();if(!r){tst(L(T.none));return}hp();who(async()=>{
+  try{if(document.fonts)await Promise.all(['500 20px AppFont','800 20px AppFont','700 20px AppLatin'].map(f=>document.fonts.load(f,'أبجد Abc 123')))}catch(e){}
+  try{let pages=await pages_(calc()),bytes=window.pjPdfBytes(pages,null),S=Q().S(),nm='devis_placo_'+(String(P?P.client:S.who||'').trim().replace(/[^\w؀-ۿ]+/g,'_').slice(0,24)||'iDecor')+'_'+new Date().toISOString().slice(0,10)+'.pdf';
+   if(window.AndroidBridge&&AndroidBridge.savePdf){let b='';for(let i=0;i<bytes.length;i+=0x8000)b+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+    let res=''+AndroidBridge.savePdf(btoa(b),nm);if(res.indexOf('ok')!==0){tst(L(T.err)+res);return}tst(L(T.saved));try{AndroidBridge.sharePdf(nm)}catch(e){}}
+   else{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);tst(L(T.saved))}
+   window.__gpLastPages=pages.length}catch(e){tst(L(T.err)+(e.message||e))}})}
+ const img=src=>new Promise(ok=>{if(!src){ok(null);return}let i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+ async function pages_(r){const W=1240,H=1754,MG=80,ar=rtl(),q=Q(),S0=q.S(),S=P?{who:P.client||'',whoPh:P.cphone||''}:S0;let d={};try{d=JSON.parse(localStorage.getItem('pjDef')||'{}')}catch(e){}
+  let lg=await img(d.pLogo),sg=await img(d.pSig),out=[],c,g,y;
+  const X=x=>ar?W-x:x,AF=(w,z)=>w+' '+z+'px AppFont,AppLatin,system-ui,sans-serif';
+  const t=(s,x,yy,o)=>{o=o||{};if(s==null||s==='')return;s=String(s);g.save();g.font=AF(o.w||500,o.s||24);g.fillStyle=o.c||'#15151C';g.textBaseline='alphabetic';try{g.direction=o.ltr?'ltr':(ar?'rtl':'ltr')}catch(e){}
+   let al=o.a||'start';g.textAlign=al==='center'?'center':((al==='end')!==ar?'right':'left');let z=o.s||24;while(o.mw&&g.measureText(s).width>o.mw&&z>12){z-=1;g.font=AF(o.w||500,z)}g.fillText(s,al==='center'?x:X(x),yy);g.restore()};
+  const rr=(x,yy,w,h,rd)=>{g.beginPath();g.moveTo(x+rd,yy);g.arcTo(x+w,yy,x+w,yy+h,rd);g.arcTo(x+w,yy+h,x,yy+h,rd);g.arcTo(x,yy+h,x,yy,rd);g.arcTo(x,yy,x+w,yy,rd);g.closePath()};
+  const box=(x,yy,w,h,rd,f)=>{g.fillStyle=f;rr(ar?W-x-w:x,yy,w,h,rd);g.fill()};
+  const nm=String(d.pName||d.pOwner||'iDecor PRO').trim(),ph=String(d.pPhone||d.pWa||'').trim();
+  const now=new Date(),pad=n=>String(n).padStart(2,'0'),no='D'+String(now.getFullYear()).slice(2)+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes());
+  function page(first){c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');out.push(c);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+   let hh=first?190:120;g.fillStyle='#0B0B0F';g.fillRect(0,0,W,hh);let gb=g.createLinearGradient(0,0,W,0);gb.addColorStop(0,'#8A6D1F');gb.addColorStop(.5,'#F2C94C');gb.addColorStop(1,'#8A6D1F');g.fillStyle=gb;g.fillRect(0,hh,W,6);
+   let lx=MG;if(lg&&first){let rd=58,cx=X(MG+rd),cy=95;g.save();g.beginPath();g.arc(cx,cy,rd,0,7);g.fillStyle='#fff';g.fill();g.clip();let s2=Math.min(2*rd*.86/lg.width,2*rd*.86/lg.height);g.drawImage(lg,cx-lg.width*s2/2,cy-lg.height*s2/2,lg.width*s2,lg.height*s2);g.restore();lx=MG+2*rd+28}
+   if(first){t(nm,lx,88,{s:40,w:800,c:'#fff',mw:640});t([d.pOwner&&d.pOwner!==nm?d.pOwner:'',d.pCity].filter(Boolean).join(' · '),lx,134,{s:24,c:'#C9CDD6',mw:640});if(ph)t(ph,W-MG,112,{s:34,w:800,c:'#F2C94C',a:'end',ltr:1})}
+   else{t(nm,MG,72,{s:30,w:800,c:'#fff',mw:700});t(L(T.dv)+' '+no,W-MG,72,{s:24,w:700,c:'#F2C94C',a:'end',ltr:1})}
+   t('iDecor PRO',W/2,H-44,{s:20,w:700,c:'#A8A29E',a:'center'});y=first?280:200}
+  const room=h=>{if(y+h>H-120){page(false);return true}return false};
+  page(true);
+  /* title */
+  t(L(T.dv),MG,y,{s:56,w:800});t(L(T.dvS),MG,y+50,{s:28,w:700,c:'#B8901E'});
+  t(L(T.no)+' '+no,W-MG,y-4,{s:24,w:700,c:'#15151C',a:'end'});t(L(T.date)+' : '+now.toLocaleDateString(ar?'ar-DZ':LANG==='fr'?'fr-FR':'en-GB'),W-MG,y+36,{s:22,c:'#6b6f7a',a:'end'});y+=100;
+  /* client + work */
+  let cw=(W-2*MG-30)/2,ch=150;box(MG,y,cw,ch,20,'#F6F4EF');box(MG+cw+30,y,cw,ch,20,'#F6F4EF');
+  t(L(T.cli),MG+28,y+46,{s:22,w:700,c:'#B8901E'});if(S.whoPh){t(String(S.who||'').trim()||'—',MG+28,y+92,{s:32,w:700,mw:cw-56});t(S.whoPh,MG+28,y+128,{s:22,c:'#6b6f7a',mw:cw-56,ltr:1})}else t(String(S.who||'').trim()||'—',MG+28,y+104,{s:32,w:700,mw:cw-56});
+  t(r.W.length>1?r.W.map(w=>q.kindNameOf(w.k)).filter((v,i,a)=>a.indexOf(v)===i).join(' + '):q.kindNameOf(r.W[0].k),MG+cw+58,y+46,{s:22,w:700,c:'#B8901E',mw:cw-56});t(q.f1(r.A)+' m²',MG+cw+58,y+108,{s:46,w:800,mw:cw-56,ltr:1});y+=ch+30;
+  let t1=L(G.mo==='fp'?T.fp:T.mo),t2=L(G.mo==='fp'?T.fpS:T.moS),typ=t1+(t1===t2?'':' ('+t2+')')+'  ·  '+L(G.lv==='p'?T.lvP:T.lvF);
+  t(L(T.mode)+' : '+typ,MG,y,{s:23,w:700,c:'#15151C',mw:W-2*MG});y+=34;
+  r.W.forEach(w=>{if(w.ops){t((r.W.length>1?q.kindNameOf(w.k)+' : ':'')+w.ops+' = '+q.f1(w.opsA)+' m²',MG,y,{s:20,c:'#6b6f7a',mw:W-2*MG});y+=30}});
+  y+=20;
+  const tw=W-2*MG;
+  /* a table: header + rows, split across pages */
+  function table(title,cols,rows,foot){if(!rows.length)return;room(64+70*Math.min(2,rows.length));
+   t(title,MG,y+4,{s:26,w:800,c:'#B8901E'});y+=22;
+   const head=()=>{box(MG,y,tw,58,12,'#0B0B0F');cols.forEach(cl=>t(cl.h,MG+20+cl.x+(cl.a==='end'?cl.w-30:0),y+38,{s:20,w:700,c:'#F2C94C',mw:cl.w-24,a:cl.a}));y+=58};head();
+   rows.forEach((rw,i)=>{if(room(62)){head()}box(MG,y,tw,62,0,i%2?'#FFFFFF':'#FAF8F3');cols.forEach((cl,k)=>t(rw[k],MG+20+cl.x+(cl.a==='end'?cl.w-30:0),y+41,{s:k?22:22,w:k===cols.length-1?700:500,mw:cl.w-30,ltr:k>0,a:cl.a}));y+=62});
+   if(foot){room(64);box(MG,y,tw,60,0,'#F1ECDD');t(foot[0],MG+20,y+40,{s:22,w:800});t(foot[1],W-MG-20,y+40,{s:24,w:800,a:'end',ltr:1});y+=60}
+   y+=34}
+  if(G.mo==='fp'){let rows=r.mats.map(m=>[L(m.x.n)+(m.x.sub?' — '+L(m.x.sub):''),m.x.q+' '+q.U(m.x.q,m.x.u),m.p?fN(m.p):'—',m.p?fN(m.s):'—']);
+   table(L(T.mat)+(LANG==='fr'?'':' (Fourniture)'),[{h:L(T.mat),x:0,w:560},{h:L(T.qty),x:560,w:200},{h:L(T.pu),x:760,w:160,a:'end'},{h:L(T.tot),x:920,w:160,a:'end'}],rows,[L(T.mat),fD(r.mt)])}
+  table(L(T.lab)+(LANG==='fr'?'':' (Main d\'œuvre)'),[{h:L(T.nm),x:0,w:840},{h:L(T.tot),x:840,w:240,a:'end'}],r.lab.map(l=>[l.t,fN(l.v)]),[L(T.lab),fD(r.lt)]);
+  /* totals */
+  room(260);let bw=560,bx=MG+tw-bw;
+  let lines=[];if(G.mo==='fp')lines.push([L(T.mat),r.mt]);lines.push([L(T.lab),r.lt]);if(r.tr>0)lines.push([L(T.tr),r.tr]);
+  lines.forEach(l=>{t(l[0],bx+24,y+30,{s:22,c:'#4b5060'});t(fD(l[1]),W-MG-24,y+30,{s:24,w:700,a:'end',ltr:1});y+=44});
+  box(bx,y+4,bw,92,18,'#0B0B0F');t(L(T.sum),bx+28,y+62,{s:24,w:800,c:'#C9CDD6',mw:240});t(fD(r.tot),W-MG-28,y+64,{s:40,w:800,c:'#F2C94C',a:'end',ltr:1,mw:300});y+=130;
+  let vd=d.pValid==null?'15':String(d.pValid);if(N(vd)>0){t(L(T.valid)+' '+N(vd)+' '+L(T.days),MG,y,{s:21,c:'#6b6f7a'});y+=40}
+  /* signatures */
+  room(230);let sw=(tw-40)/2;box(MG,y,sw,190,18,'#F6F4EF');box(MG+sw+40,y,sw,190,18,'#F6F4EF');
+  t(L(T.sig),MG+24,y+40,{s:21,w:700,c:'#B8901E'});t(L(T.ok),MG+sw+64,y+40,{s:21,w:700,c:'#B8901E'});
+  if(sg){let s2=Math.min((sw-60)/sg.width,120/sg.height),w2=sg.width*s2,h2=sg.height*s2,x0=MG+24;g.drawImage(sg,ar?W-x0-w2:x0,y+56,w2,h2)}
+  return out}
+ /* ---- step 224: the projects list in two tabs, paint and plaster; plaster projects open on their own screen ---- */
+ const TT={p:["الدهان","Paint","Peinture"],g:["الجبس","Plaster","Placo"],emG:["لا توجد مشاريع جبس بعد: «زبون جديد»، أو احسب في حاسبة الجبس ثم «حفظ للزبون»","No plaster projects yet: «New client», or use the plaster calculator then «Save for a client»","Aucun projet placo : « Nouveau client », ou le calcul placo puis « Enregistrer pour un client »"]};
+ const trGet=()=>{try{return localStorage.getItem('pjTrade')==='g'?'g':'p'}catch(e){return'p'}};
+ window.pjTr=trGet;
+ window.pjTrOk=x=>trGet()==='g'?x.kind==='gyp':x.kind!=='gyp';
+ window.pjTrSet=k=>{try{localStorage.setItem('pjTrade',k)}catch(e){}hp();try{pjLF&&pjLF('all')}catch(e){}try{pjListUI()}catch(e){}};
+ window.pjTrHead=aa=>{css();let n=aa.filter(x=>x.kind==='gyp').length,m=aa.length-n,k=trGet();
+  return '<div class="pjtr"><button class="'+(k==='p'?'on':'')+'" onclick="pjTrSet(\'p\')">'+L(TT.p)+' <b>'+m+'</b></button><button class="'+(k==='g'?'on':'')+'" onclick="pjTrSet(\'g\')">'+L(TT.g)+' <b>'+n+'</b></button></div>'};
+ window.pjTrEmpty=()=>trGet()==='g'?L(TT.emG):'';
+ window.pjTrSub=x=>IC.doc.replace('width="20" height="20"','width="12" height="12"')+' '+L(TT.g)+(x.total?' · '+esc(x.total):'');
+ {let s2=document.createElement('style');s2.textContent='.pjtr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.pjtr button{height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#CBD5E1;font:inherit;font-size:14.5px;font-weight:800}.pjtr button b{display:inline-block;min-width:22px;padding:0 6px;margin-inline-start:4px;border-radius:9px;background:rgba(255,255,255,.08);font-size:12px}.pjtr button.on{border-color:#FFD200;background:rgba(255,210,0,.1);color:#FFD200}.pjtr button.on b{background:#FFD200;color:#1A1400}';document.head.appendChild(s2)}
+ {const _po=window.pjOpen;if(typeof _po==='function')window.pjOpen=function(id){let p=LD(id);if(p&&p.kind==='gyp'){gpOpen({pid:id});return}return _po.apply(this,arguments)}}
+ {const _pq=window.pjQuick;if(typeof _pq==='function')window.pjQuick=function(id){let p=LD(id);if(p&&p.kind==='gyp'){load();P=p;p.gp=Object.assign({},DEF,{who:null},p.gp||{});G=p.gp;makePdf().finally(()=>{});setTimeout(()=>{if(!$('gpO')){P=null;G=GG}},4000);return}return _pq.apply(this,arguments)}}
+ /* a work started from a plaster project: the calculator says so, and its pricing button puts the work in the project */
+ {const _qo=window.qcOpen;if(typeof _qo==='function')window.qcOpen=function(){if(!SETQ)window.__gyTarget=null;return _qo.apply(this,arguments)}}
+ {const _lb=window.__gpLb;window.__gpLb=()=>window.__gyTarget?L(TT.toP):_lb()}
+ TT.toP=["أضف للمشروع وسعّر","Add to the project and price it","Ajouter au projet et chiffrer"];
+ {const _go=window.gpOpen;window.gpOpen=function(opt){if(!opt&&window.__gyTarget){let tg=__gyTarget;try{let S=Q().S();let tx=Q().listText();if(tx&&window.clAddNote)clAddNote(tg,tx.split('\n')[0],tx,{qc:JSON.parse(JSON.stringify(S))})}catch(e){}qcToProject(tg,'g',1);return}return _go.apply(this,arguments)}}
+window.__gp={calc:()=>{load();return calc()},pages:async()=>{load();return pages_(calc())}};
+}catch(e){(window.__iErr=window.__iErr||[]).push('step223:'+e)}})();

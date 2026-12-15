@@ -3340,7 +3340,7 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=240;window.APP_VER='1.6.7.030';
+ window.APP_BUILD=241;window.APP_VER='1.6.7.031';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
 /* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
 window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
@@ -12409,9 +12409,10 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.6.7.030',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+ const NEWS={v:'1.6.7.031',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["نافذة «ما الجديد» صارت بحجم عادي، والقائمة الطويلة تنزل وتصعد بداخلها","The «What's new» window keeps a normal size; a long list scrolls inside it","La fenêtre « Nouveautés » garde une taille normale ; une longue liste défile à l'intérieur","1.6.7.031"],
   ["الشعار في الفيديو يحافظ على مقاسه الحقيقي (كان يضيق في بعض الهواتف)، وإطار السحب على قدّه","The logo in the video keeps its real proportions (it was squeezed on some phones), and the drag frame fits it","Le logo dans la vidéo garde ses proportions (il était écrasé sur certains téléphones), et le cadre lui correspond","1.6.7.030"],
-  ["جدار الديكور: «بديل الحجر» (ألواح PU 0.60 × 1.20 و 0.60 × 2.90) في التصميم والحاسبة، بدل الجدار النباتي","Decorative wall: «Stone alternative» (PU panels 0.60 × 1.20 and 0.60 × 2.90) in the designer and the calculator, in place of the green wall","Mur déco : « Pierre PU » (panneaux 0,60 × 1,20 et 0,60 × 2,90) dans le design et le calcul, à la place du mur végétal","1.6.7.029"],
+  ["جدار الديكور: «بديل الحجر» (ألواح PU 0.60 × 1.20 و 0.60 × 2.90) في التصميم والحاسبة","Decorative wall: «Stone alternative» (PU panels 0.60 × 1.20 and 0.60 × 2.90) in the designer and the calculator","Mur déco : « Pierre PU » (panneaux 0,60 × 1,20 et 0,60 × 2,90) dans le design et le calcul","1.6.7.029"],
   ["إضاءة الجدار: سبوت يضيء الجدار و LED على الجوانب في «عناصر»، وفي الحاسبة بالعدد والمتر","Wall lights: a spot that washes the wall and side LED in «Items», and in the calculator by count and metre","Éclairage : spot mural et LED latéral dans « Éléments », et dans le calcul à la pièce et au mètre","1.6.7.029"],
   ["التجميد صار أسرع","Freeze is faster","Figer est plus rapide","1.6.7.029"],
   ["تعديل الفيديو: زر «تجميد» يوقف الصورة ثانيتين في اللحظة التي تختارها","Video editor: a «Freeze» button holds the picture for 2 seconds at the moment you choose","Montage : un bouton « Figer » arrête l'image 2 secondes au moment choisi","1.6.7.028"],
@@ -12426,8 +12427,8 @@ const RM=[
   ["جدار ديكور: نيش MDF، رفوف طائرة مع LED، القسطة (Tasseaux)، والمرايا بكل أشكالها، بالعدد ويد عاملة للقطعة","Decorative wall: MDF niches, floating shelves with LED, slats (tasseaux) and mirrors of every shape, by count with labour per piece","Mur déco : niches MDF, étagères flottantes LED, tasseaux et miroirs de toutes formes, à la pièce avec main d'œuvre par pièce","1.6.7.023"],
   ["تصميم جدار الديكور: زر «عناصر» يضع مرآة أو نيش أو رف LED أو قسطة بمقاسها الحقيقي على الجدار","Decor wall designer: an «Items» button puts a mirror, niche, LED shelf or slats on the wall at real size","Mur déco : bouton « Éléments » pour poser miroir, niche, étagère LED ou tasseaux à taille réelle","1.6.7.023"],
   ["تصميم جدار الديكور: زر «المواد» يعرض كل مادة بصورتها، تختار الجزء ثم المادة","Decor wall designer: a «Materials» button shows each material as a sample, pick the part then the material","Mur déco : bouton « Matériaux » avec un aperçu de chaque matière","1.6.7.022"],
-  ["تصميم جدار الديكور: رخام، حجر، هاي غلوس، خيزران / WPC مسطّح، جدار نباتي، بجانب WPC المضلّع والخشب","Decor wall designer: marble, stone, high gloss, bamboo / flat WPC, green wall, next to fluted WPC and wood","Mur déco : marbre, pierre, haute brillance, bambou / WPC plat, mur végétal, avec WPC riflé et bois","1.6.7.021"],
-  ["جدار ديكور: WPC Riflé، الخيزران، بديل الرخام، High Gloss، الحجر، الجدار النباتي، مع قاعدة BA13 اختيارية","Decorative wall: WPC riflé, bamboo, marble effect, high gloss, stone, green wall, with an optional BA13 base","Mur décoratif : WPC riflé, bambou, PVC marbre, haute brillance, pierre, mur végétal, base BA13 en option","1.6.7.020"],
+  ["تصميم جدار الديكور: رخام، حجر، بديل الحجر، هاي غلوس، خيزران / WPC مسطّح، بجانب WPC المضلّع والخشب","Decor wall designer: marble, stone, high gloss, bamboo / flat WPC, stone alternative, next to fluted WPC and wood","Mur déco : marbre, pierre, haute brillance, bambou / WPC plat, pierre PU, avec WPC riflé et bois","1.6.7.021"],
+  ["جدار ديكور: WPC Riflé، الخيزران، بديل الرخام، High Gloss، الحجر، بديل الحجر، مع قاعدة BA13 اختيارية","Decorative wall: WPC riflé, bamboo, marble effect, high gloss, stone, stone alternative, with an optional BA13 base","Mur décoratif : WPC riflé, bambou, PVC marbre, haute brillance, pierre, pierre PU, base BA13 en option","1.6.7.020"],
   ["كل عنصر يحسب القطع واللواحق، والأسعار تُحفظ، وDevis PDF، وقسم «الديكور» في المشاريع","Each element counts pieces and accessories, prices are remembered, Devis PDF, and a «Decor» tab in projects","Chaque élément calcule pièces et accessoires, prix mémorisés, devis PDF et onglet « Déco »","1.6.7.020"],
   ["تسعير الجبس: «+ سبوتات» بالعدد بجانب الكيسون وLED، وسعر السبوت يُحفظ","Plaster pricing: «+ Spots» by count next to boxes and LED, the spot price is remembered","Chiffrage placo : « + Spots » à l'unité à côté des caissons et LED, prix mémorisé","1.6.7.019"],
   ["المشاريع: قسمان «الدهان» و«الجبس»، ولكل زبون مشروع دهان ومشروع جبس منفصلان","Projects: two tabs, «Paint» and «Plaster», each client gets a separate paint and plaster project","Projets : deux onglets « Peinture » et « Placo », un projet séparé pour chaque métier","1.6.7.019"],
@@ -12453,7 +12454,9 @@ const RM=[
   let LS=/^\d+(\.\d+)+$/.test(seen)?NEWS.l.filter(x=>x[3]&&vc(x[3],seen)>0):NEWS.l.slice(0,6);if(!LS.length)return;
   let o=document.createElement('div');o.id='nwO';o.dir=rtl()?'rtl':'ltr';
   o.innerHTML='<div class="nw-bx"><div class="tu-ic">'+SV(I.spark,40)+'</div><b>'+L(NEWS.t)+' '+esc(window.APP_VER||'')+'</b><ul>'+LS.map(x=>'<li><i></i><span>'+L(x)+'</span></li>').join('')+'</ul><button class="tu-g">'+L(NEWS.ok)+'</button></div>';
-  document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.closest('button')){o.remove()}}}
+  if(!$('nwCss')){let c=document.createElement('style');c.id='nwCss';c.textContent='#nwO .nw-bx{display:flex;flex-direction:column;max-height:min(76vh,620px)}#nwO .nw-bx>ul{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:4px;margin-bottom:12px;padding-bottom:18px;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 34px),transparent)}#nwO .nw-bx>ul.end{-webkit-mask-image:none;mask-image:none}#nwO .nw-bx>.tu-ic,#nwO .nw-bx>b,#nwO .nw-bx>button{flex:none}';document.head.appendChild(c)}
+  document.body.appendChild(o);{let u=o.querySelector('ul');if(u){const f=()=>u.classList.toggle('end',u.scrollTop+u.clientHeight>=u.scrollHeight-4);u.addEventListener('scroll',f,{passive:true});f()}}
+  o.onclick=e=>{if(e.target===o||e.target.closest('button')){o.remove()}}}
  setTimeout(news,4500);
  {const _ob=window.onBackJS;window.onBackJS=function(){let n=$('nwO');if(n){n.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 

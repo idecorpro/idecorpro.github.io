@@ -18,6 +18,9 @@ Propriétaire : Zineddine Lefafta
 Ce logiciel et son code source sont la propriété exclusive de son propriétaire. Toute reproduction, modification, distribution ou vente, totale ou partielle, sans l'autorisation écrite préalable du propriétaire est strictement interdite.
 */
 
+/* step 242: short repeating timers rest while the app is hidden */
+(function(){try{const si=window.setInterval;if(si.__idz)return;const w=function(f,ms){if(typeof f==='function'&&+ms>0&&+ms<=1000){const g=f,a=[].slice.call(arguments,2);return si.call(window,function(){if(document.hidden)return;return g.apply(this,a)},ms)}return si.apply(window,arguments)};w.__idz=1;window.setInterval=w}catch(e){}})();
+
 /* step 92: isolate start-up helpers so one bad value can't stop the app; record where it failed */
 (function(){const heal=()=>{try{if(!Array.isArray(selC)||selC[0]==null){if(!COLLECTIONS[CUR]||!COLLECTIONS[CUR].c||!COLLECTIONS[CUR].c.length)CUR=0;selC=COLLECTIONS[CUR].c[0];selCol=hex2rgb(selC[1])}}catch(e){}};const log=(n,e)=>{(window.__iErr=window.__iErr||[]).push(n+':'+((e&&e.stack)?String(e.stack).split('\n').slice(0,4).join('\n'):e))};
  ['applyLang','buildSw','updCol','showNear','calc','favRefresh'].forEach(n=>{try{let f=window[n];if(typeof f!=='function'||f.__g92)return;let g=function(){heal();let hid=[];if(n==='applyLang'){try{document.querySelectorAll('[data-k]').forEach(e=>{let k=e.dataset.k;if(typeof S==='undefined'||!S[k]||!Array.isArray(S[k])){hid.push([e,k]);e.removeAttribute('data-k')}})}catch(e){}}
@@ -1161,7 +1164,7 @@ window.rolePick=rolePick;window.roleOk=roleOk;
    if(document.activeElement!==t)return;
    let resized=window.innerHeight<FH*.85,vis=resized?window.innerHeight:FH*.45;
    let r=t.getBoundingClientRect(),lb=t.closest('label')||t,lr=lb.getBoundingClientRect();
-   if(sc){let top=Math.max(0,sc.getBoundingClientRect().top),want=top+Math.min(90,vis*.15);sc.scrollTop+=lr.top-want;r=t.getBoundingClientRect()}
+   if(sc&&!resized&&r.bottom>vis-8){let top=Math.max(0,sc.getBoundingClientRect().top),d=Math.min(r.bottom-(vis-16),lr.top-(top+100));if(d>0){sc.scrollTop+=d;r=t.getBoundingClientRect()}}
    if(r.bottom>vis-8){let f=fixedAnc(t);if(f&&!MOV){MOV=f;f.dataset.kbt=f.style.transform||'';f.style.transform='translateY('+(-(r.bottom-vis+16))+'px)'}}
   },380);
  });
@@ -3340,13 +3343,14 @@ var QRCode=M.index,ECL=M.QRErrorCorrectLevel;return function(txt,lvl){var q=new 
  const $=id=>document.getElementById(id);
  const L=a=>a[LI[LANG]]||a[1];
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.APP_BUILD=241;window.APP_VER='1.6.7.031';
+ window.APP_BUILD=242;window.APP_VER='1.6.7.032';
 /* step 199: the profile (with its logo picture) is read once every 0.8 s, not at every drawing of the editor */
 /* step 200: «خبرة 10 سنوات» — Arabic number agreement: 1 سنة, 2 سنتين, 3-10 سنوات, 11+ سنة */
 window.__yrA=n=>{let k=parseInt(String(n).replace(/[^\d]/g,''),10);if(!(k>0))return String(n);if(k===1)return 'سنة';if(k===2)return 'سنتين';let m=k%100;return k+(m>=3&&m<=10?' سنوات':' سنة')};
 window.__yrX=n=>{let a=0;try{a=LANG==='ar'}catch(e){}return a?'خبرة '+__yrA(n):null};
 window.__pjD=(()=>{let t=0,v={};return()=>{let n=performance.now();if(n-t>800){t=n;try{v=JSON.parse(localStorage.getItem('pjDef')||'{}')||{}}catch(e){v={}}}return v}})();const VER=window.APP_VER;
  const LNS=[['ar','العربية'],['en','English'],['fr','Français']];
+ {const _lo=window.langOpen;if(typeof _lo==='function')window.langOpen=function(){try{if(typeof LANGS==='undefined')window.LANGS=LNS;if(typeof S==='object'&&S&&!S.chLang)S.chLang=['اختر اللغة','Choose language','Choisir la langue','Elegir idioma','Dil seçin','Sprache wählen','Escolher idioma']}catch(e){}return _lo.apply(this,arguments)}}
  const T={
   set:["الإعدادات","Settings","Paramètres","Ajustes","Ayarlar","Einstellungen","Definições"],
   gen:["عام","General","Général","General","Genel","Allgemein","Geral"],
@@ -12409,7 +12413,8 @@ const RM=[
  {const _ob=window.onBackJS;window.onBackJS=function(){let t=$('tu2');if(t){lss('tutDone','1');t.remove();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 
  /* ===== 7) what's new, once after an update ===== */
- const NEWS={v:'1.6.7.031',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+ const NEWS={v:'1.6.7.032',t:["ما الجديد في","What's new in","Nouveautés de"],l:[
+  ["جدار الديكور: الكتابة في الخانات صارت سلسة، الصفحة ما تقفزش ولوحة المفاتيح ما تختفيش","Decorative wall: typing in the fields is smooth, the page no longer jumps and the keyboard stays","Mur déco : la saisie est fluide, la page ne saute plus et le clavier reste","1.6.7.032"],
   ["نافذة «ما الجديد» صارت بحجم عادي، والقائمة الطويلة تنزل وتصعد بداخلها","The «What's new» window keeps a normal size; a long list scrolls inside it","La fenêtre « Nouveautés » garde une taille normale ; une longue liste défile à l'intérieur","1.6.7.031"],
   ["الشعار في الفيديو يحافظ على مقاسه الحقيقي (كان يضيق في بعض الهواتف)، وإطار السحب على قدّه","The logo in the video keeps its real proportions (it was squeezed on some phones), and the drag frame fits it","Le logo dans la vidéo garde ses proportions (il était écrasé sur certains téléphones), et le cadre lui correspond","1.6.7.030"],
   ["جدار الديكور: «بديل الحجر» (ألواح PU 0.60 × 1.20 و 0.60 × 2.90) في التصميم والحاسبة","Decorative wall: «Stone alternative» (PU panels 0.60 × 1.20 and 0.60 × 2.90) in the designer and the calculator","Mur déco : « Pierre PU » (panneaux 0,60 × 1,20 et 0,60 × 2,90) dans le design et le calcul","1.6.7.029"],
@@ -16169,8 +16174,28 @@ window.__gp={calc:()=>{load();return calc()},pages:async()=>{load();return pages
   h+='<div class="hn" style="margin:2px 4px 10px">'+L(T.els)+'</div>'+ORDER.map(elCard).join('');
   h+='<div class="gc" id="dcSum">'+sumH()+'</div></div><div class="bt"><button data-a="back">'+L(T.back)+'</button>'+(P?'':'<button data-a="save">'+IC.user+L(T.save)+'</button>')+'<button class="y" data-a="pdf">'+IC.pdf+L(T.pdf)+'</button></div>';
   return h}
- function draw(keep){let o=$('dcO');if(!o)return;let y=o.scrollTop,fc=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.p;o.innerHTML=html();if(keep)o.scrollTop=y;
-  if(fc){let i=o.querySelector('[data-p="'+fc+'"]');if(i){i.focus();try{let v=i.value.length;i.setSelectionRange(v,v)}catch(e){}}}}
+ /* step 242: while a field is being typed in, the screen is patched in place (same nodes), never rebuilt:
+    the field keeps its focus, the keyboard does not close and reopen, the page does not jump */
+ let PEND=0;
+ function morph(A,B){let ae=document.activeElement,ac=[].slice.call(A.childNodes).filter(n=>!(n.classList&&n.classList.contains('kbsp'))),bc=[].slice.call(B.childNodes);
+  for(let i=0;i<bc.length;i++){let x=ac[i],y=bc[i];if(!x){let sp=A.querySelector(':scope>.kbsp');A.insertBefore(y.cloneNode(true),sp);continue}
+   let keep=x.nodeType===1&&x.contains(ae);
+   if(!keep&&(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||(x.nodeType===1&&(x.getAttribute('data-p')||'')!==(y.getAttribute('data-p')||'')))){A.replaceChild(y.cloneNode(true),x);continue}
+   if(x.nodeType!==1){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;continue}
+   if(x.nodeName!==y.nodeName){continue}
+   for(let at of [].slice.call(x.attributes))if(!y.hasAttribute(at.name))x.removeAttribute(at.name);
+   for(let at of [].slice.call(y.attributes))if(x.getAttribute(at.name)!==at.value)x.setAttribute(at.name,at.value);
+   if(x.tagName==='INPUT'&&x!==ae){let v=y.getAttribute('value')||'';if(x.value!==v)x.value=v}
+   morph(x,y)}
+  for(let i=ac.length-1;i>=bc.length;i--)A.removeChild(ac[i]);let sp=A.querySelector(':scope>.kbsp');if(sp&&sp!==A.lastChild)A.appendChild(sp)}
+ function draw(keep){let o=$('dcO');if(!o)return;let ae=document.activeElement,typing=ae&&o.contains(ae)&&ae.dataset&&ae.dataset.p&&/^(INPUT|TEXTAREA)$/.test(ae.tagName);
+  if(!typing){PEND=0;let y=o.scrollTop;o.innerHTML=html();if(keep)o.scrollTop=y;return}
+  let t=document.createElement('div');t.innerHTML=html();
+  /* the field must sit at the same place in the new screen, else wait until it is left */
+  let path=[],el=ae;while(el&&el!==o){path.unshift([].indexOf.call(el.parentNode.children,el));el=el.parentNode}
+  let n=t;for(let i=0;i<path.length&&n;i++)n=n.children[path[i]];
+  if(!n||n.getAttribute('data-p')!==ae.dataset.p){PEND=1;return}
+  PEND=0;let r0=ae.getBoundingClientRect().top;o.style.overflowAnchor='none';morph(o,t);let d=ae.getBoundingClientRect().top-r0;if(Math.abs(d)>.5)o.scrollTop+=d}
  let tmr=0;const later=()=>{clearTimeout(tmr);tmr=setTimeout(()=>draw(1),450)};
  function setPath(p,v){let z=p.split('.');if(z.length===1){S[z[0]]=v;return}let o=S.el[z[0]];for(let i=1;i<z.length-1;i++)o=o[z[i]]=o[z[i]]||{};o[z[z.length-1]]=v}
  window.dcOpen=function(opt){hp();css();P=null;
@@ -16189,7 +16214,8 @@ window.__gp={calc:()=>{load();return calc()},pages:async()=>{load();return pages
    if(d.a==='madd'){let e=S.el.mir;e.rows=e.rows||[];e.rows.push({sh:'round',sz:'0.6',w:'',h:'',th:'4',col:'silv',lt:'0',ab:0,n:'1',p:''});hp();persist();draw(1);return}
    if(d.mrdel!=null){S.el.mir.rows.splice(+d.mrdel,1);hp();persist();draw(1);return}
    if(d.c){let z=d.c.split('=');setPath(z[0],z[1]);hp();persist();draw(1);return}});
-  o.addEventListener('input',ev=>{let t=ev.target;if(!t.dataset.p)return;setPath(t.dataset.p,t.value);persist();let sm=$('dcSum');if(sm)sm.innerHTML=sumH();later()})};
+  o.addEventListener('input',ev=>{let t=ev.target;if(!t.dataset.p)return;setPath(t.dataset.p,t.value);persist();let sm=$('dcSum');if(sm)sm.innerHTML=sumH();later()});
+  o.addEventListener('focusout',()=>{setTimeout(()=>{let a=document.activeElement;if(PEND&&!(a&&o.contains(a)&&a.dataset&&a.dataset.p)){draw(1)}},30)})};
  function close(){let o=$('dcO');if(o)o.remove();let wasP=!!P;P=null;if(wasP){try{if($('sheet')&&$('sheet').style.display==='block')pjListUI()}catch(e){}}}
  {const _ob=window.onBackJS;window.onBackJS=function(){let w=$('dcW');if(w){w.remove();return true}if($('dcO')){close();return true}return typeof _ob==='function'?_ob.apply(this,arguments):false}}
 

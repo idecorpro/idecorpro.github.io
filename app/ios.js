@@ -28,7 +28,7 @@
  function b64blob(b64,type){var s=atob(b64),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:type})}
  function typeOf(n){n=String(n).toLowerCase();return /\.png$/.test(n)?'image/png':/\.mp4$/.test(n)?'video/mp4':/\.webm$/.test(n)?'video/webm':/\.pdf$/.test(n)?'application/pdf':/\.json$/.test(n)?'application/json':'image/jpeg'}
  var css=document.createElement('style');css.textContent=
-  '#iosSv{position:fixed;inset:0;z-index:2147483600;background:rgba(5,5,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));font-family:system-ui,-apple-system,sans-serif;color:#F1F5F9;-webkit-user-select:none;user-select:none}'+
+  '#iosSv{position:fixed;inset:0;z-index:2147483600;background:#050508;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));font-family:system-ui,-apple-system,sans-serif;color:#F1F5F9;-webkit-user-select:none;user-select:none}'+
   '#iosSv .pv{max-width:100%;max-height:58vh;border-radius:16px;border:1px solid rgba(224,177,0,.45);-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}'+
   '#iosSv .fi{width:120px;height:150px;border-radius:16px;border:1px solid rgba(224,177,0,.45);display:flex;align-items:center;justify-content:center;font-weight:800;color:#F5D06A;font-size:20px}'+
   '#iosSv b{font-size:17px;margin:16px 0 4px;text-align:center}#iosSv p{font-size:13px;color:#94A3B8;text-align:center;line-height:1.6;margin:0 0 14px;max-width:420px}'+
